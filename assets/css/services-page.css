@@ -985,3 +985,42 @@ span.card-btn {
 .process-section .step-desc + .step-desc {
   margin-top: 0.5rem;
 }
+
+/* ---------- PASEK „GOTOWE NARZĘDZIE DLA DRUKARNI” — link do landingu /raz-dwa-druk ---------- */
+.rd-band {
+  padding: var(--space-10) 0;
+  background: var(--color-text-primary);
+  color: var(--color-text-inverse);
+}
+
+.rd-band-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-5);
+}
+
+.rd-band-eyebrow {
+  margin: 0 0 var(--space-1);
+  font-size: 0.8125rem;
+  font-weight: var(--font-weight-bold);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--color-text-accent-on-dark);
+}
+
+.rd-band-title {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: clamp(1.375rem, 2.6vw, 1.75rem);
+  color: #fff;
+}
+
+.rd-band-text {
+  margin: var(--space-1) 0 0;
+  color: #cbd5e1;
+}
+.proof-link + .proof-link {
+    margin-left: 1.25rem;
+}
