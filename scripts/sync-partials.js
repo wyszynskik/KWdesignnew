@@ -23,6 +23,7 @@ const PARTIALS = {
 const TARGETS = [
   { file: 'index.html', route: null },
   { file: 'uslugi.html', route: '/uslugi' },
+  { file: 'raz-dwa-druk.html', route: null },
   { file: 'portfolio.html', route: '/portfolio' },
   { file: 'narzedzie.html', route: null },
   { file: 'polityka-prywatnosci.html', route: null },
