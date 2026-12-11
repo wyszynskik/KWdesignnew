@@ -343,21 +343,6 @@
     line-height: 1.6;
 }
 
-.popular-badge {
-    position: absolute;
-    top: -12px;
-    left: 50%;
-    transform: translateX(-50%);
-    background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-dark) 100%);
-    color: var(--color-text-inverse);
-    padding: 6px 20px;
-    border-radius: 20px;
-    font-size: 0.8125rem;
-    font-weight: 600;
-    box-shadow: 0 4px 12px rgba(6, 182, 212, 0.3);
-    z-index: 10;
-}
-
 /* Pricing Grid */
 .services-pricing {
     padding: 80px 0;
@@ -386,11 +371,6 @@
 .pricing-card:hover {
     transform: translateY(-8px);
     box-shadow: 0 12px 40px rgba(0, 0, 0, 0.12);
-}
-
-.pricing-card.featured {
-    border-color: var(--color-primary);
-    background: linear-gradient(180deg, rgba(6, 182, 212, 0.03) 0%, #ffffff 100%);
 }
 
 .card-header {
@@ -511,56 +491,6 @@
 }
 
 /* Comparison Table */
-.services-comparison {
-    padding: 80px 0;
-    background: #ffffff;
-}
-
-.comparison-table-wrapper {
-    overflow-x: auto;
-    border-radius: 16px;
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
-}
-
-.comparison-table {
-    width: 100%;
-    background: #ffffff;
-    border-collapse: collapse;
-    min-width: 700px;
-}
-
-.comparison-table thead {
-    background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-dark) 100%);
-}
-
-.comparison-table th {
-    padding: 20px;
-    font-weight: 600;
-    color: var(--color-text-inverse);
-    text-align: center;
-    font-size: 1.125rem;
-}
-
-.comparison-table th:first-child {
-    text-align: left;
-}
-
-.comparison-table tbody tr {
-    border-bottom: 1px solid #f0f0f0;
-}
-
-.comparison-table td {
-    padding: 16px 20px;
-    text-align: center;
-    font-size: 0.9375rem;
-    color: var(--color-text-body);
-}
-
-.comparison-table td:first-child {
-    text-align: left;
-    font-weight: 500;
-    color: var(--color-text-body);
-}
 
 /* ========== FAQ ========== */
 .services-faq {
@@ -799,18 +729,6 @@
         font-size: 1rem;
     }
 
-    .services-comparison {
-        padding: 60px 0;
-    }
-
-    .comparison-table {
-        font-size: 0.875rem;
-    }
-
-    .comparison-table th,
-    .comparison-table td {
-        padding: 12px;
-    }
 }
 
 /* ========== KLIKALNE KARTY NAWIGACYJNE ========== */
@@ -1061,4 +979,9 @@ span.card-btn {
         width: 100%;
         justify-content: center;
     }
+}
+
+/* Współpraca (komponent .process-* z index-styles.css): odstęp przed „Po Twojej stronie” */
+.process-section .step-desc + .step-desc {
+  margin-top: 0.5rem;
 }
