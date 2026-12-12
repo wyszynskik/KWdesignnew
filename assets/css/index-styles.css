@@ -3140,7 +3140,7 @@ html:not(.reveal-ready) .service-card { opacity: 1; transform: none; }
     .reveal-ready .reveal { opacity: 1; translate: none; }
 }
 
-/* ========== PASEK „Właśnie skończyłem: <tytuł>” pod menu (najnowszy wpis Aktualności) ==========
+/* ========== PASEK „Nowo dodane: <tytuł>” pod menu (najnowszy wpis Aktualności) ==========
    Statyczny HTML z scripts/sync-aktualnosci.js. Poza treścią hero (decyzja Karola: pigułka
    w hero odciągała od przekazu). Nie jest przyklejony: przewija się z hero. */
 .news-bar {

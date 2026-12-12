@@ -2,7 +2,7 @@
 // Renders assets/data/aktualnosci.json into index.html and portfolio.html
 // between <!-- aktualnosci:NAME --> markers, as static HTML (no JS, no fetch),
 // so the entries are visible to search engines.
-// The index hero also gets a thin "Właśnie skończyłem: <title>" bar under the
+// The index hero also gets a thin "Nowo dodane: <title>" bar under the
 // menu, linking straight to the newest entry's case study (or to the section), rendered here rather than by JS so it causes no layout shift.
 // Empty list = no section and no hero link.
 //
@@ -134,7 +134,7 @@ function renderHero(entries) {
     `    <div class="news-bar">`,
     `        <a href="${esc(href)}" class="news-bar-link" data-track="hero_fresh_aktualnosci"${ext}>` +
       `<span class="hero-fresh-dot" aria-hidden="true"></span>` +
-      `<span class="news-bar-label">Właśnie skończyłem:</span> ` +
+      `<span class="news-bar-label">Nowo dodane:</span> ` +
       `<span class="news-bar-title">${esc(w.tytul)}</span>` +
       `<span class="news-bar-more">Zobacz</span>` +
       `<span class="news-bar-arrow" aria-hidden="true">→</span></a>`,
