@@ -1218,3 +1218,20 @@ body.portfolio-page #design-archive .section-subtitle {
 @media print{
   .reveal-ready #portfolio-section .portfolio-new-card{opacity:1;translate:none;}
 }
+
+/* CTA zaraz pod kartami: dla tych, którzy nie znaleźli podobnego projektu. */
+.portfolio-mid-cta{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  justify-content:center;
+  gap:12px 20px;
+  margin:56px 0 0;
+  font-size:1.125rem;
+  font-weight:600;
+  color:var(--color-text-primary);
+  text-align:center;
+}
+@media (max-width:768px){
+  .portfolio-mid-cta{margin-top:40px;flex-direction:column;}
+}
