@@ -1,0 +1,31 @@
+{
+  "wpisy": [
+    {
+      "data": "2026-12-12",
+      "kategoria": "Logo · Praca z grupą",
+      "tytul": "Logo dla klubu Vistula Toastmasters Leaders",
+      "opis": "Logo wybrane wspólnie z klubem w 5 rundach głosowań, w każdej 9–15 osób.",
+      "link": "/portfolio#toastmasters-vistula",
+      "linkTekst": "Zobacz case study",
+      "linkedin": ""
+    },
+    {
+      "data": "2026-12-12",
+      "kategoria": "Produkt",
+      "tytul": "Nakład: kalkulator wycen dla drukarni",
+      "opis": "Kalkulator z Raz Dwa Druk jako gotowy produkt, który wdrażam w innych drukarniach.",
+      "link": "/naklad",
+      "linkTekst": "Zobacz Nakład",
+      "linkedin": ""
+    },
+    {
+      "data": "2026-12-12",
+      "kategoria": "Strona",
+      "tytul": "Nowa strona Usług",
+      "opis": "Trzy obszary, ceny netto od razu na stronie i jeden prosty kontakt.",
+      "link": "/uslugi",
+      "linkTekst": "Zobacz usługi",
+      "linkedin": ""
+    }
+  ]
+}
