@@ -1602,3 +1602,10 @@ Gałąź `claude/project-thread-x0c90l` od `origin/main` (`3a16b82`). Jeden PR, 
 - Formularz landingu: payload przechwycony w Playwright (bez wysyłki do GAS) — pola i treść poprawne. Kalkulator: min/max suwaków sprawdzone.
 - `sync:check` i `sitemap:check` OK.
 - Ryzyko: kwoty na landingu to decyzja biznesowa z 2026-12-11 — przy zmianie trzeba poprawić HTML i JSON-LD (`offers`).
+
+## Runda — /uslugi v2: 3 rodzaje współpracy z cenami (2026-12-12)
+
+- Karty „Od czego chcesz zacząć?” = 3 rodzaje współpracy w kolejności progu wejścia: Grafika (już od 199 zł) → Automatyzacja (od 1 500 zł, wyróżniona „Najszybszy efekt”) → Produkty cyfrowe (od 8 000 zł). Sekcje 01–03 w tej samej kolejności.
+- Dopiski Karola: CTA kart „Zobacz, jakie mam rozwiązanie →”, automatyzacje (koszt utrzymania, „Twoim systemie obliczania”), stack + Photoshop, GitHub, Claude, „Jak to wygląda, gdy się zdecydujesz”, bio „Od 10 lat pracuję…”. Grafika: punkt o poprawianiu grafik z AI.
+- CTA w sekcjach: „Zapytaj o …” z `data-project-type` (ustawia temat w formularzu, `index-scripts.js`). Dowody: miniatura obok tekstu bez ucinania kadru (≥768 px). FAQ i JSON-LD z cenami startowymi.
+- Wyniki: axe = 0 (1440, 1024, 390); Lighthouse /uslugi: Perf 90 (bez regresji), A11y 100, SEO 100. Test CTA → select: grafika/automatyzacja/aplikacja OK.
