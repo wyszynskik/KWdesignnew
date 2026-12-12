@@ -1641,3 +1641,10 @@ Gałąź `claude/project-thread-x0c90l` od `origin/main` (`3a16b82`). Jeden PR, 
 
 - Formularz kontaktowy (/, /uslugi, /naklad; wspólny `index-scripts.js`): zamiast dymka w rogu, który znikał po 5 s, komunikat `.form-status` pod przyciskiem zostaje, aż użytkownik wyśle formularz ponownie. Sukces (`role="status"`): „Dziękuję, wiadomość dotarła. Odpiszę w ciągu 24 godzin na adres …”, z podpowiedzią o spamie. Błąd (`role="alert"`): po polsku, bez surowego komunikatu serwera (dalej logowany w `logFormError`), dane zostają w polach, klikalny mailto. Komunikat dostaje focus. Przy błędach walidacji focus idzie do pierwszego błędnego pola zamiast dymka.
 - Wyniki: test z atrapą GAS (SUCCESS, ERROR:, brak sieci, puste pola) na /, /uslugi, /naklad: komunikat widoczny po 7 s, axe = 0 w formularzu. Lighthouse mobile /: Perf 89, A11y 100, LCP 3,5 s, identycznie jak main w tym samym środowisku (bez regresji).
+
+## Runda — spójne liczby i abonament Nakładu (2026-12-12)
+
+- Liczby wyceny (decyzja Karola: najtrudniejsza wycena trwała 60 min, teraz 5 min): /, /portfolio, /uslugi mówią „najtrudniejsza wycena 60 → 5 min” zamiast sugerować, że tyle trwała każda; H1 /naklad „nawet o 90%” (60 → 5 = −92%). Case study Raz Dwa bez zmian (w PR 177).
+- /uslugi „0 zł za serwer” zamiast „0 zł kosztów stałych utrzymania”; FAQ /naklad „Co obejmuje abonament?” zgodnie z tekstem zatwierdzonym przez Karola (aplikacja na koncie klienta, abonament = aktualizacje i wsparcie).
+- Kontrast: aktywny link menu w przewiniętym nagłówku na desktopie miał 4,18:1 (błąd istniejący na main, wychodził w axe dopiero po przewinięciu). Tło `.header.scrolled` 0,88 → 0,94 krycia (≈4,9:1).
+- Wyniki: axe = 0 (/, /uslugi, /naklad, /portfolio; 1366 i 390, po przewinięciu całej strony).
