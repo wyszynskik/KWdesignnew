@@ -1609,3 +1609,10 @@ Gałąź `claude/project-thread-x0c90l` od `origin/main` (`3a16b82`). Jeden PR, 
 - Dopiski Karola: CTA kart „Zobacz, jakie mam rozwiązanie →”, automatyzacje (koszt utrzymania, „Twoim systemie obliczania”), stack + Photoshop, GitHub, Claude, „Jak to wygląda, gdy się zdecydujesz”, bio „Od 10 lat pracuję…”. Grafika: punkt o poprawianiu grafik z AI.
 - CTA w sekcjach: „Zapytaj o …” z `data-project-type` (ustawia temat w formularzu, `index-scripts.js`). Dowody: miniatura obok tekstu bez ucinania kadru (≥768 px). FAQ i JSON-LD z cenami startowymi.
 - Wyniki: axe = 0 (1440, 1024, 390); Lighthouse /uslugi: Perf 90 (bez regresji), A11y 100, SEO 100. Test CTA → select: grafika/automatyzacja/aplikacja OK.
+
+## Runda — stopka, hero /uslugi, analityka zdarzeń (2026-12-12)
+
+- Stopka (partial + sync): „Grafika, automatyzacje i narzędzia dla firm / Jedna osoba od rozmowy po wdrożenie.”; logo w nagłówku `alt=""` (link ma aria-label); `og:site_name` = „Karol Wyszyński”.
+- Hero /uslugi jak na / i /naklad: tło `hero-bg-animation`, H1 Playfair w 2 liniach (2. w `--hero-title-accent`), eyebrow, przycisk `kw-btn--primary`.
+- Analityka: `assets/js/track.js` wysyła do Cloudflare Zaraz (`zaraz.track`) kliknięcia `[data-track]` i `form_submit` (strona + projectType, bez danych osobowych). Bez Zaraza skrypt nic nie robi. Polityka prywatności uzupełniona.
+- Wyniki: axe = 0 (/, /uslugi, /naklad); Lighthouse /uslugi Perf 90, A11y 100. Test zdarzeń z atrapą `zaraz`: naklad_cta_hero, form_submit(pokaz-naklad), cta_quote OK.
