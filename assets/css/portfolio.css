@@ -1189,7 +1189,11 @@ body.portfolio-page #design-archive .section-subtitle {
 }
 @media (max-width:768px){
   .about-me-section.about-me-section--compact{
+    padding-top:32px !important;
     padding-bottom:8px !important;
+  }
+  .about-me-section--compact .about-me-text h1{
+    font-size:clamp(1.5rem,6.4vw,2rem) !important;
   }
   .about-me-section--compact + #portfolio-section{
     padding-top:32px;
