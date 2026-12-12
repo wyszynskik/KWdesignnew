@@ -1,4 +1,4 @@
-// Landing /raz-dwa-druk: kalkulator oszczędności + przeniesienie wyniku do formularza.
+// Landing /naklad: kalkulator oszczędności + przeniesienie wyniku do formularza.
 (function () {
     'use strict';
 

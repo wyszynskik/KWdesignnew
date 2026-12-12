@@ -1,5 +1,5 @@
 /* =============================================================================
-   Landing /raz-dwa-druk — tylko to, czego nie dają istniejące komponenty.
+   Landing /naklad — tylko to, czego nie dają istniejące komponenty.
    Bazuje na: tokens.css, layout.css, index-styles.css (process-*, about-*,
    contact-*), services-page.css (pricing-*, service*, block*, proof-*,
    faq-items), kw-buttons.css.
@@ -7,11 +7,16 @@
 
 /* ---------- HERO ---------- */
 .rd-hero {
-  padding: calc(var(--space-20) + 40px) 0 var(--space-12);
-  background:
-    radial-gradient(ellipse at 85% 10%, rgba(6, 182, 212, 0.14), transparent 45%),
-    radial-gradient(ellipse at 0% 60%, rgba(14, 116, 144, 0.08), transparent 45%),
-    var(--color-primary-50);
+  /* jak .hero-section na stronie głównej: jasne tło + animowana siatka gradientów */
+  position: relative;
+  overflow: hidden;
+  background: #f8fafc;
+  padding: 150px 0 var(--space-16);
+}
+
+.rd-hero > .container {
+  position: relative;
+  z-index: 2;
 }
 
 .rd-hero-grid {
@@ -21,21 +26,28 @@
   align-items: center;
 }
 
-.rd-hero .hero-badge {
-  margin-bottom: var(--space-5);
-}
-
+/* H1 jak na stronie głównej: Playfair 700, druga linia w kolorze akcentu */
 .rd-hero-title {
   font-family: var(--font-heading);
-  font-size: clamp(2.25rem, 4.6vw, 3.5rem);
-  line-height: 1.08;
+  font-weight: 700;
+  font-size: clamp(2.125rem, 4.2vw, 3.375rem);
+  line-height: 1.1;
   letter-spacing: -0.02em;
   color: var(--color-text-primary);
-  margin: 0 0 var(--space-5);
+  margin: 0;
+}
+
+.rd-hero-line {
+  display: block;
 }
 
 .rd-accent {
-  color: var(--color-text-accent);
+  color: var(--hero-title-accent);
+}
+
+.rd-hero-eyebrow {
+  margin-top: var(--space-4);
+  margin-bottom: var(--space-5);
 }
 
 .rd-hero-lead {
@@ -384,10 +396,24 @@
   content-visibility: visible;
 }
 
+.rd-eyebrow {
+  margin: 0 0 var(--space-2);
+  text-align: center;
+  font-size: 0.8125rem;
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--color-text-accent);
+}
+
+.rd-about-title {
+  margin-top: 0;
+}
+
 /* ---------- RESPONSYWNOŚĆ ---------- */
 @media (max-width: 1023px) {
   .rd-hero {
-    padding-top: calc(var(--space-16) + 40px);
+    padding-top: 130px;
   }
 
   .rd-hero-grid {
