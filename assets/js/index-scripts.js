@@ -53,6 +53,7 @@ function initContactForm() {
     contactForm.addEventListener('submit', async (e) => {
         e.preventDefault();
 
+        clearFormStatus(contactForm);
         if (!validateContactForm(contactForm)) return;
         setSubmitButtonState(true, submitBtn, btnText, btnLoader);
 
@@ -76,7 +77,7 @@ function initContactForm() {
             const result = await response.text();
 
             if (result === 'SUCCESS') {
-                showNotification('🎉 Dziękuję za wiadomość! Odezwę się w ciągu 24h.', 'success');
+                showFormStatus(contactForm, 'success', data.email);
                 document.dispatchEvent(new CustomEvent('kw:lead', { detail: { projectType: data.projectType } }));
                 contactForm.reset();
             } else if (result.startsWith('ERROR:')) {
@@ -87,7 +88,7 @@ function initContactForm() {
             
         } catch (error) {
             window.logFormError?.('contactForm', error.message);
-            showNotification(`❌ Błąd: ${error.message}. Spróbuj ponownie lub napisz bezpośrednio na email.`, 'error');
+            showFormStatus(contactForm, 'error');
         } finally {
             setSubmitButtonState(false, submitBtn, btnText, btnLoader);
         }
@@ -95,6 +96,50 @@ function initContactForm() {
 }
 
 
+
+// Komunikat po wysyłce zostaje pod formularzem, aż użytkownik wyśle go ponownie:
+// znikający dymek łatwo przegapić na telefonie (i ponownie wysłać formularz),
+// a błąd znikający po czasie łamie WCAG 2.2.1.
+const CONTACT_EMAIL = 'wyszynski.k@onet.pl';
+
+function clearFormStatus(form) {
+    form.querySelector('.form-status')?.remove();
+}
+
+function showFormStatus(form, type, email) {
+    clearFormStatus(form);
+    const box = document.createElement('div');
+    box.className = `form-status form-status--${type}`;
+    box.setAttribute('role', type === 'error' ? 'alert' : 'status');
+    box.tabIndex = -1;
+
+    const title = document.createElement('p');
+    title.className = 'form-status-title';
+    const body = document.createElement('p');
+
+    if (type === 'success') {
+        title.textContent = 'Dziękuję, wiadomość dotarła.';
+        body.append('Odpiszę w ciągu 24 godzin');
+        if (email) {
+            const strong = document.createElement('strong');
+            strong.textContent = email;
+            body.append(' na adres ', strong);
+        }
+        body.append('. Potwierdzenie wysłałem na Twoją skrzynkę. Jeśli go nie widzisz, zajrzyj do spamu.');
+    } else {
+        title.textContent = 'Nie udało się wysłać wiadomości.';
+        const link = document.createElement('a');
+        link.href = `mailto:${CONTACT_EMAIL}`;
+        link.textContent = CONTACT_EMAIL;
+        body.append('Twoje dane zostały w formularzu. Spróbuj ponownie za chwilę albo napisz bezpośrednio na ', link, '.');
+    }
+
+    box.append(title, body);
+    const anchor = form.querySelector('.submit-btn');
+    (anchor || form.lastElementChild).insertAdjacentElement('afterend', box);
+    box.focus({ preventScroll: true });
+    box.scrollIntoView({ block: 'nearest', behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+}
 
 // Opcjonalny prefiks (data-message-prefix) i pole teamSize (landing /naklad)
 // dopisywane do treści, bo GAS przyjmuje tylko stały zestaw pól i wymaga message.
@@ -116,7 +161,7 @@ function validateContactForm(form) {
     });
 
     if (!isValid) {
-        showNotification('❌ Sprawdź pola oznaczone jako błędne', 'error');
+        form.querySelector('[aria-invalid="true"]')?.focus();
     }
 
     return isValid;
