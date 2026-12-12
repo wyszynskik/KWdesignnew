@@ -4140,8 +4140,7 @@ body { overflow-x: hidden; }
   background: #fef2f2;
   text-align: center;
 }
-#case-toastmasters-vistula-pelne .tmv-ph p,
-#case-toastmasters-vistula-pelne .tmv-round-side .tmv-ph p { margin: 0; color: var(--color-text-error); }
+#case-toastmasters-vistula-pelne .tmv-ph p { margin: 0; color: var(--color-text-error); }
 #case-toastmasters-vistula-pelne .tmv-ph-label {
   color: var(--color-text-error);
   font-weight: 700;
@@ -4154,10 +4153,6 @@ body { overflow-x: hidden; }
   line-height: 1.4;
 }
 #case-toastmasters-vistula-pelne .tmv-ph-file { font-family: ui-monospace, monospace; word-break: break-all; }
-#case-toastmasters-vistula-pelne .tmv-ph--small { padding: 0.5rem; }
-#case-toastmasters-vistula-pelne .tmv-ph--small .tmv-ph-label { font-size: 0.8rem; }
-#case-toastmasters-vistula-pelne .tmv-ph--small .tmv-ph-desc,
-#case-toastmasters-vistula-pelne .tmv-ph--small .tmv-ph-file { font-size: 0.7rem; }
 #case-toastmasters-vistula-pelne .tmv-todo {
   color: var(--color-text-error);
   font-weight: 600;
@@ -4209,28 +4204,39 @@ body { overflow-x: hidden; }
 /* Logo klubu jest poziome (ok. 2,4:1), więc zwycięzca idzie nad opisem, nie obok. */
 #case-toastmasters-vistula-pelne .tmv-winner { margin: 0 auto; width: 100%; max-width: 720px; }
 #case-toastmasters-vistula-pelne .tmv-winner img { width: 100%; height: auto; border-radius: 0.75rem; }
-#case-toastmasters-vistula-pelne .tmv-round-side p {
+#case-toastmasters-vistula-pelne .tmv-round-text,
+#case-toastmasters-vistula-pelne .tmv-why {
   color: var(--color-text-body);
   line-height: 1.6;
-  margin: 0 0 1rem;
+  margin: 0;
 }
-#case-toastmasters-vistula-pelne .tmv-round-side .tmv-rejected-label {
-  margin: 0 0 0.5rem;
+#case-toastmasters-vistula-pelne .tmv-group-label {
+  margin: 0.5rem 0 -0.5rem;
   font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--color-text-subtle);
 }
+#case-toastmasters-vistula-pelne .tmv-accepted,
 #case-toastmasters-vistula-pelne .tmv-rejected {
   list-style: none;
-  margin: 0 0 1rem;
+  margin: 0;
   padding: 0;
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
   gap: 1rem;
 }
 /* Odrzucone wersje celowo przygaszone: tło dla zwycięzcy, nie konkurencja. */
+#case-toastmasters-vistula-pelne .tmv-accepted { grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
+#case-toastmasters-vistula-pelne .tmv-accepted img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--color-border, #e2e8f0);
+  border-radius: 0.5rem;
+  cursor: zoom-in;
+}
 #case-toastmasters-vistula-pelne .tmv-rejected img {
   display: block;
   width: 100%;
@@ -4243,7 +4249,7 @@ body { overflow-x: hidden; }
   transition: filter 0.2s ease, opacity 0.2s ease;
 }
 #case-toastmasters-vistula-pelne .tmv-rejected img:hover { filter: none; opacity: 1; }
-#case-toastmasters-vistula-pelne .tmv-round-side .tmv-why { margin: 0; font-size: 0.9rem; }
+#case-toastmasters-vistula-pelne .tmv-why { font-size: 0.9rem; }
 
 #case-toastmasters-vistula-pelne .tmv-uses { grid-template-columns: repeat(3, 1fr); }
 
