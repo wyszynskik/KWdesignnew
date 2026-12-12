@@ -25,6 +25,16 @@ function initContactForm() {
     const contactForm = document.getElementById('contactForm');
     if (!contactForm) return;
 
+    // Linki z data-project-type (np. CTA sekcji na /uslugi) ustawiają temat w formularzu
+    document.querySelectorAll('a[data-project-type]').forEach((link) => {
+        link.addEventListener('click', () => {
+            const select = contactForm.querySelector('#projectType');
+            if (select && select.querySelector(`option[value="${link.dataset.projectType}"]`)) {
+                select.value = link.dataset.projectType;
+            }
+        });
+    });
+
     const submitBtn = contactForm.querySelector('.submit-btn');
     const btnText = submitBtn?.querySelector('.btn-text');
     const btnLoader = submitBtn?.querySelector('.btn-loader');
