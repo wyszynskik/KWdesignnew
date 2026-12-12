@@ -76,6 +76,7 @@ function initContactForm() {
 
             if (result === 'SUCCESS') {
                 showNotification('🎉 Dziękuję za wiadomość! Odezwę się w ciągu 24h.', 'success');
+                document.dispatchEvent(new CustomEvent('kw:lead', { detail: { projectType: data.projectType } }));
                 contactForm.reset();
             } else if (result.startsWith('ERROR:')) {
                 throw new Error(result.replace('ERROR: ', ''));
