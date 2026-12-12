@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Nakład: kalkulator wycen i obsługi zleceń dla drukarni. Wycena w 5 minut zamiast godziny, Twój cennik w jednym miejscu. Umów 15-minutowy pokaz.">
+  <meta name="theme-color" content="#06b6d4">
+  <title>Nakład – kalkulator wycen dla drukarni | Karol Wyszyński</title>
+
+  <!-- Canonical -->
+  <link rel="canonical" href="https://kwyszynski.pl/naklad" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://kwyszynski.pl/naklad" />
+  <meta property="og:title" content="Nakład – kalkulator wycen dla drukarni | Karol Wyszyński" />
+  <meta property="og:description" content="Nakład: kalkulator wycen i obsługi zleceń dla drukarni. Wycena w 5 minut zamiast godziny, Twój cennik w jednym miejscu. Umów 15-minutowy pokaz." />
+  <meta property="og:image" content="https://kwyszynski.pl/assets/images/razdwa/ekran-razdwa-1140.webp" />
+  <meta property="og:image:width" content="1140" />
+  <meta property="og:image:height" content="1027" />
+  <meta property="og:locale" content="pl_PL" />
+  <meta property="og:site_name" content="Karol Wyszyński – Product & Delivery Manager" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Nakład – kalkulator wycen dla drukarni | Karol Wyszyński" />
+  <meta name="twitter:description" content="Nakład: kalkulator wycen i obsługi zleceń dla drukarni. Wycena w 5 minut zamiast godziny, Twój cennik w jednym miejscu. Umów 15-minutowy pokaz." />
+  <meta name="twitter:image" content="https://kwyszynski.pl/assets/images/razdwa/ekran-razdwa-1140.webp" />
+
+  <!-- JSON-LD -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Nakład",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "Web",
+    "description": "Kalkulator wycen i obsługi zleceń dla drukarni: koszyk wielopozycyjny, tryb EXPRESS, rabaty, baza zleceń i Dokument Odbiorowy.",
+    "url": "https://kwyszynski.pl/naklad",
+    "inLanguage": "pl",
+    "author": {"@type": "Person", "name": "Karol Wyszyński", "url": "https://kwyszynski.pl"},
+    "offers": [
+      {"@type": "Offer", "name": "Pilotaż", "price": "1900", "priceCurrency": "PLN", "description": "Wdrożenie w programie pilotażowym, abonament 149 zł netto miesięcznie"},
+      {"@type": "Offer", "name": "Wdrożenie standard", "price": "2900", "priceCurrency": "PLN", "description": "Wdrożenie od 2900 zł netto, abonament od 199 zł netto miesięcznie"}
+    ]
+  }
+  </script>
+
+  <!-- Favicon Setup -->
+  <link rel="icon" type="image/x-icon" href="assets/images/favicon.ico">
+  <link rel="icon" type="image/png" sizes="16x16" href="assets/images/favicon-16x16.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/images/favicon-32x32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/images/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/images/android-chrome-192x192.png">
+  <link rel="icon" type="image/png" sizes="512x512" href="assets/images/android-chrome-512x512.png">
+
+  <!-- Kroje lokalne (zero Google Fonts); preload nagłówkowego Playfair (LCP H1) -->
+  <link rel="preload" href="assets/fonts/Playfair-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/Playfair-latinext.woff2" as="font" type="font/woff2" crossorigin>
+
+  <!-- Main CSS -->
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/layout.css">
+  <link rel="stylesheet" href="assets/css/index-styles.css" />
+  <link rel="stylesheet" href="assets/css/kw-buttons.css" />
+  <link rel="stylesheet" href="assets/css/services-page.css" />
+  <link rel="stylesheet" href="assets/css/landing-naklad.css" />
+
+  <!-- Cloudflare Web Analytics -->
+</head>
+
+<body>
+  <a href="#main" class="skip-link">Przejdź do treści</a>
+
+  <!-- ========== HEADER ========== -->
+  <!-- partial:header -->
+<header class="header">
+  <div class="container header-inner">
+    <a href="/" class="logo-link" aria-label="Karol Wyszyński – strona główna">
+      <img src="/assets/images/kw-design-logo-160w.webp" alt="Karol Wyszyński – Product & Delivery Manager" class="logo-img" width="160" height="96">
+    </a>
+    <nav class="nav">
+      <ul class="nav-list" id="nav-list">
+        <li><a href="/portfolio">Portfolio</a></li>
+        <li><a href="/uslugi">Usługi</a></li>
+        <li><a href="/#about">O&nbsp;mnie</a></li>
+        <li><a href="/#contact">Kontakt</a></li>
+      </ul>
+      <button type="button" class="hamburger" aria-expanded="false" aria-controls="nav-list" aria-label="Otwórz menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </nav>
+  </div>
+</header>
+<!-- /partial:header -->
+
+  <main id="main">
+
+
+  <!-- ========== HERO ========== -->
+  <section class="rd-hero" aria-labelledby="rd-hero-title">
+    <div class="hero-bg-animation" aria-hidden="true"></div>
+    <div class="container rd-hero-grid">
+      <div class="rd-hero-copy">
+        <h1 class="rd-hero-title" id="rd-hero-title"><span class="rd-hero-line">Z&nbsp;Nakładem wyceny przyspieszą</span> <span class="rd-hero-line rd-accent">o&nbsp;90%</span></h1>
+        <p class="hero-eyebrow rd-hero-eyebrow">Kalkulator wycen · Dla drukarni</p>
+        <p class="rd-hero-lead">Nakład to kalkulator do wycen zamówień. Papierowy cennik i&nbsp;arkusze Excela w&nbsp;jednym miejscu, a&nbsp;ceny zmieniasz i&nbsp;aktualizujesz, kiedy tylko chcesz.</p>
+
+        <div class="hero-benefits rd-hero-benefits" role="list">
+          <span role="listitem">
+            <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M16.667 5L7.5 14.167L3.333 10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Działa w&nbsp;przeglądarce, bez instalacji
+          </span>
+          <span role="listitem">
+            <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M16.667 5L7.5 14.167L3.333 10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Twój cennik, Twoje kategorie
+          </span>
+        </div>
+
+        <div class="rd-hero-actions">
+          <a href="#kontakt" class="kw-btn kw-btn--primary kw-btn--lg" data-track="naklad_cta_hero">Umów 15-minutowy pokaz</a>
+          <a href="#kalkulator" class="rd-link">Policz, ile czasu tracisz na wyceny ↓</a>
+        </div>
+      </div>
+
+      <figure class="rd-hero-shot">
+        <img src="assets/images/razdwa/ekran-razdwa-760.webp"
+             srcset="assets/images/razdwa/ekran-razdwa-400.webp 400w, assets/images/razdwa/ekran-razdwa-760.webp 760w, assets/images/razdwa/ekran-razdwa-1140.webp 1140w"
+             sizes="(max-width: 1023px) 92vw, 560px"
+             width="1140" height="1027" fetchpriority="high"
+             alt="Ekran główny Nakładu: kafelki kategorii druku i podsumowanie koszyka">
+        <figcaption>
+          Nakład w&nbsp;drukarni Raz Dwa, używany na co dzień.
+          <a href="https://wyszynskik.github.io/RAZDWA/" target="_blank" rel="noopener" class="rd-link">Otwórz demo<span class="visually-hidden"> (otwiera się w&nbsp;nowej karcie)</span> ↗</a>
+        </figcaption>
+      </figure>
+    </div>
+
+    <div class="container">
+      <div class="proof-metrics rd-stats">
+        <span class="proof-stat"><strong>~60 → 5 min</strong>najdłuższa wycena trwała ok. 60 minut, dziś trwa 5</span>
+        <span class="proof-stat"><strong>Wszystkie kategorie</strong>w&nbsp;jednym miejscu, bez chaotycznego szukania</span>
+        <span class="proof-stat"><strong>Historia i&nbsp;PDF</strong>zamówienia w&nbsp;jednym miejscu i&nbsp;podsumowanie w&nbsp;PDF dla Ciebie i&nbsp;klienta</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== PROBLEM ========== -->
+  <section class="services-pricing" id="problem" aria-labelledby="rd-problem-title">
+    <div class="container">
+      <h2 class="section-title" id="rd-problem-title">Brzmi znajomo?</h2>
+      <p class="section-subtitle">Najwięcej czasu w&nbsp;drukarni nie ucieka przy maszynach, tylko między telefonem, mailem a&nbsp;karteczką dla produkcji.</p>
+
+      <div class="pricing-grid rd-problems">
+        <article class="pricing-card rd-problem">
+          <h3 class="card-title">Zapytania rozsypane po mailu, telefonie i&nbsp;karteczkach</h3>
+          <p class="card-subtitle">Klient dzwoni po wizytówki, za chwilę przychodzi ktoś z&nbsp;ulicy, a&nbsp;godzinę temu obiecałeś ksero kilku dokumentów.</p>
+          <p class="rd-solution"><strong>W&nbsp;Nakładzie:</strong> sprawniej zarządzasz zamówieniami, szybciej je realizujesz i&nbsp;masz mniej spóźnionych zleceń.</p>
+        </article>
+        <article class="pricing-card rd-problem">
+          <h3 class="card-title">Ręczne liczenie nakładów, rabatów i&nbsp;„na jutro rano”</h3>
+          <p class="card-subtitle">„A&nbsp;ile taniej dla stałego klienta?” Znowu otwierasz arkusz i&nbsp;ryzykujesz pomyłkę w&nbsp;cenie.</p>
+          <p class="rd-solution"><strong>W&nbsp;Nakładzie:</strong> cennik liczy się sam, rabat albo doliczenie wybierasz z&nbsp;listy, a&nbsp;EXPRESS +20% to jedno kliknięcie.</p>
+        </article>
+        <article class="pricing-card rd-problem">
+          <h3 class="card-title">Przepisywanie danych i&nbsp;zamieszanie przy odbiorze</h3>
+          <p class="card-subtitle">Szukanie NIP-u po starych fakturach, brak potwierdzenia, co wydano, i&nbsp;brak historii wycen.</p>
+          <p class="rd-solution"><strong>W&nbsp;Nakładzie:</strong> dane klienta przy koszyku, zapis w&nbsp;bazie zleceń i&nbsp;Dokument Odbiorowy jednym kliknięciem.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== FUNKCJE ========== -->
+  <section class="service service--alt" id="funkcje">
+    <div class="container">
+      <div class="service-head">
+        <div class="service-title-wrap">
+          <div class="service-eyebrow">Co jest w&nbsp;środku</div>
+          <h2 class="service-title">Konkretne narzędzie, zrobione pod obieg pracy w&nbsp;drukarni</h2>
+          <p class="service-lead">Od pierwszego pytania klienta aż po wydanie gotowej paczki. Wszystko jest proste i&nbsp;intuicyjne.</p>
+        </div>
+      </div>
+
+      <div class="blocks">
+        <div class="block">
+          <h3><span class="dot" aria-hidden="true"></span>Trzy kolumny na jednym ekranie</h3>
+          <ul>
+            <li>Wszystkie kategorie w&nbsp;zasięgu wzroku</li>
+            <li>Formularz liczenia produktu z&nbsp;aktualnymi cenami i&nbsp;tym, jak liczona jest cena</li>
+            <li>Podsumowanie zamówienia z&nbsp;miejscem na wszystkie informacje o&nbsp;kliencie</li>
+          </ul>
+        </div>
+        <div class="block">
+          <h3><span class="dot" aria-hidden="true"></span>Cena pod każdą rozmowę</h3>
+          <ul>
+            <li>Tryb EXPRESS z&nbsp;automatycznym doliczeniem % do całej kwoty</li>
+            <li>Rabat albo doliczenie wybierane z&nbsp;listy</li>
+            <li>Koszyk wielopozycyjny z&nbsp;sumą liczoną na bieżąco</li>
+          </ul>
+        </div>
+        <div class="block">
+          <h3><span class="dot" aria-hidden="true"></span>Baza zleceń i&nbsp;Dokument Odbiorowy</h3>
+          <ul>
+            <li>Podgląd zapisanych wycen i&nbsp;zamówień</li>
+            <li>Dane B2B przy koszyku: firma, NIP, telefon</li>
+            <li>Czytelne potwierdzenie odbioru jednym kliknięciem</li>
+          </ul>
+        </div>
+        <div class="block">
+          <h3><span class="dot" aria-hidden="true"></span>Twój cennik, wszystko pod Ciebie</h3>
+          <ul>
+            <li>Twoje stawki i&nbsp;progi nakładowe</li>
+            <li>Tylko te produkty, które naprawdę sprzedajesz, zero zbędnych funkcji</li>
+            <li>Ceny, materiały i&nbsp;warianty zmieniasz sam w&nbsp;panelu</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="rd-gallery">
+        <figure>
+          <img src="assets/images/razdwa/tryb_express_RAZDWA.webp" width="383" height="853" loading="lazy"
+               alt="Podsumowanie koszyka z włączonym trybem EXPRESS i polami rabatu oraz doliczenia">
+          <figcaption>Koszyk z&nbsp;EXPRESS i&nbsp;rabatem</figcaption>
+        </figure>
+        <figure>
+          <img src="assets/images/razdwa/ustawienia_cen_RAZDWA.webp" width="676" height="519" loading="lazy"
+               alt="Panel ustawień cen podzielony na kategorie produktów">
+          <figcaption>Panel cen podzielony na kategorie</figcaption>
+        </figure>
+        <figure>
+          <img src="assets/images/razdwa/dodawanie_wariantu_RAZDWA.webp" width="342" height="569" loading="lazy"
+               alt="Formularz dodawania nowego wariantu produktu z ceną">
+          <figcaption>Kreator wariantów cenowych, kategorii i&nbsp;podgrup</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== KALKULATOR OSZCZĘDNOŚCI ========== -->
+  <section class="rd-roi-section" id="kalkulator" aria-labelledby="rd-roi-title">
+    <div class="container">
+      <h2 class="section-title" id="rd-roi-title">Ile kosztuje Cię ręczna wycena?</h2>
+      <p class="section-subtitle">Przesuń suwaki i&nbsp;zobacz, ile godzin w&nbsp;miesiącu zabiera liczenie cen i&nbsp;przepisywanie zamówień.</p>
+
+      <div class="rd-roi">
+        <div class="rd-roi-inputs">
+          <div class="rd-range">
+            <label for="rd-quotes">Wycen dziennie <output id="rd-quotes-out" for="rd-quotes">25</output></label>
+            <input type="range" id="rd-quotes" min="5" max="80" step="1" value="25">
+          </div>
+          <div class="rd-range">
+            <label for="rd-minutes">Minut na jedną wycenę <output id="rd-minutes-out" for="rd-minutes">20</output></label>
+            <input type="range" id="rd-minutes" min="6" max="60" step="1" value="20">
+          </div>
+          <div class="rd-range">
+            <label for="rd-rate">Koszt godziny pracy (zł) <output id="rd-rate-out" for="rd-rate">65</output></label>
+            <input type="range" id="rd-rate" min="35" max="150" step="5" value="65">
+          </div>
+          <p class="rd-assumption">Założenie: 21 dni roboczych w&nbsp;miesiącu i&nbsp;ok. 5&nbsp;minut na wycenę po wdrożeniu, tak jak w&nbsp;drukarni Raz Dwa, gdzie Nakład działa na co dzień.</p>
+        </div>
+
+        <div class="rd-roi-result" aria-live="polite">
+          <p class="rd-roi-label">Dziś na wyceny idzie</p>
+          <p class="rd-roi-big"><span id="rd-hours">175</span>&nbsp;h / mies.</p>
+          <p class="rd-roi-note" id="rd-hours-note">To więcej niż pełen etat jednej osoby.</p>
+          <div class="rd-roi-saved">
+            <p class="rd-roi-label">Z&nbsp;Nakładem odzyskujesz</p>
+            <p class="rd-roi-big"><span id="rd-saved-h">131</span>&nbsp;h</p>
+            <p class="rd-roi-note">czyli ok. <strong id="rd-saved-zl">8&nbsp;515&nbsp;zł</strong> miesięcznie</p>
+          </div>
+          <button type="button" class="kw-btn kw-btn--inverse kw-btn--block" id="rd-roi-transfer">Wyślij mi ten wynik i&nbsp;umów pokaz</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== DLA KOGO ========== -->
+  <section class="service" id="dla-kogo" aria-labelledby="rd-who-title">
+    <div class="container">
+      <h2 class="section-title" id="rd-who-title">Dla jakich drukarni to działa najlepiej?</h2>
+      <p class="section-subtitle">Najwięcej zyskują firmy, w&nbsp;których powtarzalne wyceny zajmują za dużo czasu, a&nbsp;zwrot jest niewielki.</p>
+
+      <div class="blocks rd-who">
+        <div class="block">
+          <h3><span class="dot" aria-hidden="true"></span>Cyfrowe i&nbsp;offsetowe</h3>
+          <ul><li>Wizytówki, ulotki, katalogi i&nbsp;materiały firmowe B2B, gdzie liczy się szybka odpowiedź</li></ul>
+        </div>
+        <div class="block">
+          <h3><span class="dot" aria-hidden="true"></span>Wielkoformatowe i&nbsp;reklamowe</h3>
+          <ul><li>Bannery, folie, roll-upy, naklejki, canvas i&nbsp;CAD, czyli kilka technologii w&nbsp;jednym zleceniu</li></ul>
+        </div>
+        <div class="block">
+          <h3><span class="dot" aria-hidden="true"></span>Małe i&nbsp;średnie zakłady</h3>
+          <ul><li>Od 2 do 15 osób, które chcą obsłużyć więcej zleceń bez zatrudniania kolejnej osoby do biura</li></ul>
+        </div>
+        <div class="block muted">
+          <h3><span class="dot" aria-hidden="true"></span>Kiedy to nie dla Ciebie</h3>
+          <ul>
+            <li>punkt ksero z&nbsp;kilkoma wydrukami dziennie (wystarczy zwykły cennik)</li>
+            <li>duży zakład z&nbsp;rozbudowanym systemem ERP</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== WDROŻENIE + CENA ========== -->
+  <section id="wdrozenie" class="process-section" aria-labelledby="rd-steps-title">
+    <div class="container">
+      <h2 class="section-title" id="rd-steps-title"><span class="highlight">Od rozmowy do działającego kalkulatora</span></h2>
+      <p class="section-subtitle">Bez blokowania pracy drukarni i&nbsp;bez przestoju na wdrożenie.</p>
+
+      <div class="process-timeline-compact">
+        <div class="timeline-step">
+          <div class="step-marker"><span class="step-num">01</span></div>
+          <div class="step-content">
+            <h3 class="step-title"><span class="highlight">Pokaz i&nbsp;przegląd cennika</span></h3>
+            <p class="step-desc">15–20 minut online. Pokazuję aplikację na żywo, a&nbsp;Ty opowiadasz, jak dziś liczycie zlecenia.</p>
+          </div>
+        </div>
+        <div class="timeline-step">
+          <div class="step-marker"><span class="step-num">02</span></div>
+          <div class="step-content">
+            <h3 class="step-title"><span class="highlight">Konfiguracja pod Twoje stawki</span></h3>
+            <p class="step-desc">Wpisuję Twoje ceny, progi nakładowe i&nbsp;dopłaty. Aplikacja ma wyłącznie te kategorie i&nbsp;grupy, które naprawdę obowiązują w&nbsp;Twojej firmie.</p>
+          </div>
+        </div>
+        <div class="timeline-step">
+          <div class="step-marker"><span class="step-num">03</span></div>
+          <div class="step-content">
+            <h3 class="step-title"><span class="highlight">Start, który przechodzimy wspólnie</span></h3>
+            <p class="step-desc">Uruchamiam narzędzie w&nbsp;przeglądarce i&nbsp;przechodzimy razem przez pierwsze wyceny. Zwykle trwa to kilka dni, zależnie od tego, jak gotowy jest cennik.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="rd-pricing" id="cena">
+        <div class="rd-plan rd-plan--featured">
+          <p class="rd-plan-badge">Program pilotażowy · 3 pierwsze drukarnie</p>
+          <h3 class="rd-plan-name">Pilotaż</h3>
+          <p class="rd-plan-price"><strong>1&nbsp;900&nbsp;zł</strong> wdrożenie<br><strong>149&nbsp;zł</strong> / mies.</p>
+          <ul class="rd-plan-list">
+            <li>Cena abonamentu zablokowana na 12 miesięcy</li>
+            <li>Masz bezpośredni wpływ na kolejne funkcje</li>
+            <li>W&nbsp;zamian: opinia i&nbsp;zgoda na krótkie case study</li>
+          </ul>
+          <a href="#kontakt" class="kw-btn kw-btn--primary kw-btn--block" data-track="naklad_cta_pilot">Zgłoś drukarnię do pilotażu</a>
+        </div>
+        <div class="rd-plan">
+          <p class="rd-plan-badge rd-plan-badge--muted">Standard</p>
+          <h3 class="rd-plan-name">Wdrożenie i&nbsp;abonament</h3>
+          <p class="rd-plan-price">od <strong>2&nbsp;900&nbsp;zł</strong> wdrożenie<br>od <strong>199&nbsp;zł</strong> / mies.</p>
+          <ul class="rd-plan-list">
+            <li>Twoje stawki, progi i&nbsp;wybór kategorii</li>
+            <li>Utrzymanie, aktualizacje i&nbsp;wsparcie w&nbsp;abonamencie</li>
+            <li>Bez umów na 24 miesiące</li>
+          </ul>
+          <a href="#kontakt" class="kw-btn kw-btn--secondary kw-btn--block" data-track="naklad_cta_standard">Umów pokaz</a>
+        </div>
+      </div>
+      <p class="rd-pricing-note">Ceny netto. Nowy typ produktu, którego nie ma w&nbsp;aplikacji, wyceniam osobno jako dodatkowy moduł.</p>
+    </div>
+  </section>
+
+  <!-- ========== KTO ZA TYM STOI ========== -->
+  <section class="about-section rd-about" aria-labelledby="rd-about-title">
+    <div class="container">
+      <p class="rd-eyebrow">Kim właściwie jestem?</p>
+      <h2 class="section-title rd-about-title" id="rd-about-title">Kto za tym stoi?</h2>
+      <div class="about-intro">
+        <div class="about-photo">
+          <img src="assets/images/karol-wyszynski-hero-800.webp"
+               srcset="assets/images/karol-wyszynski-hero-480.webp 480w, assets/images/karol-wyszynski-hero-800.webp 800w, assets/images/karol-wyszynski-hero-1200.webp 1200w"
+               sizes="(max-width: 768px) 240px, 320px"
+               alt="Karol Wyszyński" width="800" height="1000" loading="lazy">
+        </div>
+        <div class="about-bio">
+          <p>Nazywam się Karol Wyszyński. Od 10&nbsp;lat pracuję w&nbsp;grafice i&nbsp;przygotowaniu do druku, więc drukarnię znam od strony pliku, maszyny i&nbsp;klienta przy ladzie.</p>
+          <p>Na początku 2026 roku stanąłem przy ladzie drukarni Raz Dwa i&nbsp;patrzyłem, jak wygląda wycena: papierowy cennik, ręczne liczenie i&nbsp;klient, który czeka. Zlecenie CAD potrafiło zająć godzinę, a&nbsp;pomyłka w&nbsp;cenie kosztowała pieniądze i&nbsp;zaufanie.</p>
+          <p>Przez kolejne miesiące, razem z&nbsp;właścicielką i&nbsp;osobą obsługującą ladę, zamieniłem to w&nbsp;aplikację. Dziś typowa wycena trwa ok. 5&nbsp;minut, a&nbsp;właścicielka sama zmienia ceny w&nbsp;panelu. Tak powstał Nakład.</p>
+          <p><strong>Pracuję sam, więc rozmawiasz bezpośrednio z&nbsp;osobą, która go zbudowała</strong> i&nbsp;która wdroży go u&nbsp;Ciebie.</p>
+          <a href="/portfolio#RazDwa" class="about-linkedin">Zobacz, jak powstał Nakład w&nbsp;drukarni Raz Dwa →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== FAQ ========== -->
+  <section class="services-faq" id="faq" aria-labelledby="rd-faq-title">
+    <div class="container">
+      <h2 class="section-title" id="rd-faq-title">Pytania, które słyszę najczęściej</h2>
+      <div class="faq-items">
+        <details class="faq-item">
+          <summary>Czy mogę wpisać własne ceny papierów, druku, folii i&nbsp;introligatorni?</summary>
+          <p>Tak. Przy wdrożeniu wpisuję Twoje stawki za nakłady, metry kwadratowe, obróbkę i&nbsp;dopłaty. Później zmieniasz je sam w&nbsp;panelu, bez dzwonienia do mnie.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Czy pracownicy poradzą sobie bez długiego szkolenia?</summary>
+          <p>Ekran to kafelki kategorii i&nbsp;koszyk. Nowa osoba ogarnia wycenę i&nbsp;Dokument Odbiorowy w&nbsp;kilkanaście minut, a&nbsp;pierwsze zlecenia przechodzimy razem.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Sprzedaję produkty, których nie widzę w&nbsp;aplikacji. Co wtedy?</summary>
+          <p>Nowe materiały, warianty i&nbsp;rozmiary w&nbsp;istniejących kategoriach dodajesz sam w&nbsp;panelu. Zupełnie nowy typ produktu, z&nbsp;inną logiką liczenia, dobudowuję jako osobny moduł i&nbsp;wyceniam go przed startem.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Ile trwa uruchomienie?</summary>
+          <p>Gdy Twój asortyment pasuje do tego, co aplikacja już umie, zwykle kilka dni. Najwięcej zależy od tego, jak gotowy jest cennik.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Czy klienci też mogą z&nbsp;tego korzystać?</summary>
+          <p>Na start wdrażam narzędzie dla biura obsługi i&nbsp;handlowców. Uproszczony widok wycen dla stałych klientów B2B to możliwa rozbudowa, o&nbsp;której porozmawiamy na pokazie.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Co obejmuje abonament?</summary>
+          <p>Działanie aplikacji, aktualizacje i&nbsp;moje wsparcie, gdy coś trzeba poprawić albo zmienić. Nie ma umów na 24 miesiące.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== KONTAKT ========== -->
+  <section id="kontakt" class="contact-section" aria-labelledby="contact-title">
+    <div class="container">
+      <div class="contact-content">
+        <h2 class="contact-title" id="contact-title">Zobacz, jak Nakład zadziała u&nbsp;Ciebie</h2>
+        <p class="contact-subtitle">Zostaw kontakt. Odezwę się w&nbsp;ciągu 24 godzin i&nbsp;umówimy 15-minutowy pokaz na żywo, bez zobowiązań.</p>
+
+        <div class="contact-form-container">
+          <form id="contactForm" class="contact-form" data-message-prefix="Zapis na pokaz Nakład.">
+            <input type="hidden" name="projectType" value="pokaz-naklad">
+            <div class="form-group hp-field" aria-hidden="true">
+              <label for="website">Strona www</label>
+              <input type="text" id="website" name="website" tabindex="-1" autocomplete="off" />
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="name">Imię*</label>
+                <input type="text" id="name" name="name" placeholder="Jan" autocomplete="given-name" required />
+              </div>
+              <div class="form-group">
+                <label for="company">Nazwa drukarni*</label>
+                <input type="text" id="company" name="company" placeholder="np. Drukarnia Cyfrowa" autocomplete="organization" required />
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="email">Email*</label>
+                <input type="email" id="email" name="email" placeholder="biuro@drukarnia.pl" autocomplete="email" required />
+              </div>
+              <div class="form-group">
+                <label for="phone">Telefon (opcjonalnie)</label>
+                <input type="tel" id="phone" name="phone" placeholder="123 456 789" autocomplete="tel" />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="teamSize">Ile osób u&nbsp;Was robi wyceny?</label>
+              <select id="teamSize" name="teamSize">
+                <option value="">-- wybierz --</option>
+                <option value="1–2 osoby">1–2 osoby</option>
+                <option value="3–5 osób">3–5 osób</option>
+                <option value="6 i więcej osób">6 i&nbsp;więcej osób</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="message">Co dziś zabiera najwięcej czasu w&nbsp;wycenach? (opcjonalnie)</label>
+              <textarea id="message" name="message" rows="4" placeholder="Np. jakie zlecenia liczycie najczęściej. Możesz też przenieść tu wynik z kalkulatora."></textarea>
+            </div>
+
+            <div class="form-group form-group--checkbox">
+              <label class="checkbox-label">
+                <input type="checkbox" id="rodoConsent" name="rodoConsent" required />
+                Zgadzam się na przetwarzanie moich danych w&nbsp;celu umówienia pokazu. <a href="/polityka-prywatnosci">Polityka prywatności</a>.
+              </label>
+            </div>
+
+            <button type="submit" class="submit-btn">
+              <span class="btn-text">Umów 15-minutowy pokaz</span>
+              <span class="btn-loader">Wysyłam...</span>
+            </button>
+            <p class="form-note">Bez spamu i&nbsp;bez newslettera. Tylko odpowiedź w&nbsp;sprawie pokazu.</p>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+  </main>
+
+  <!-- ========== FOOTER ========== -->
+  <!-- partial:footer -->
+<footer class="footer">
+  <div class="container footer-inner">
+    <div class="footer-info">
+      <p class="footer-brand">Karol Wyszyński</p>
+      <p>Product &amp; Delivery Manager</p>
+      <p>Aplikacje, automatyzacje i&nbsp;strony — od analizy procesu po wdrożenie.</p>
+      <a href="mailto:wyszynski.k@onet.pl" class="footer-email">wyszynski.k@onet.pl</a>
+      <div class="footer-social">
+        <a href="https://www.linkedin.com/in/karol-wyszy%C5%84ski-62a844162/" target="_blank" rel="noopener" aria-label="LinkedIn">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+          LinkedIn
+        </a>
+      </div>
+    </div>
+    <div class="footer-links">
+      <a href="/portfolio">Portfolio</a>
+      <a href="/uslugi">Usługi</a>
+      <a href="/#contact">Kontakt</a>
+      <a href="/polityka-prywatnosci">Polityka prywatności</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="container">
+      <p>&copy; 2026 Karol Wyszyński. Wszystkie prawa zastrzeżone.</p>
+    </div>
+  </div>
+</footer>
+<!-- Cloudflare Web Analytics -->
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "84135a4c932e43659936d5a8b0942f0a"}'></script>
+<!-- End Cloudflare Web Analytics -->
+<!-- /partial:footer -->
+
+  <button id="scrollToTop" class="scroll-to-top" aria-label="Wróć na górę">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M12 6L12 18M12 6L7 11M12 6L17 11" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+  </button>
+
+  <!-- Scripts -->
+  <script src="assets/js/nav.js" defer></script>
+  <script src="assets/js/index-scripts.js" defer></script>
+  <script src="assets/js/landing-naklad.js" defer></script>
+</body>
+</html>

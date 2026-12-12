@@ -53,7 +53,7 @@ function initContactForm() {
                 phone: formData.get('phone') || '',
                 company: formData.get('company') || '',
                 projectType: formData.get('projectType') || '',
-                message: formData.get('message'),
+                message: buildMessage(contactForm, formData),
                 website: formData.get('website') || ''
             };
 
@@ -83,6 +83,17 @@ function initContactForm() {
 }
 
 
+
+// Opcjonalny prefiks (data-message-prefix) i pole teamSize (landing /naklad)
+// dopisywane do treści, bo GAS przyjmuje tylko stały zestaw pól i wymaga message.
+function buildMessage(form, formData) {
+    const parts = [
+        form.dataset.messagePrefix || '',
+        formData.get('teamSize') ? `Osoby od wycen: ${formData.get('teamSize')}` : '',
+        (formData.get('message') || '').trim()
+    ];
+    return parts.filter(Boolean).join('\n');
+}
 
 function validateContactForm(form) {
     const requiredFields = form.querySelectorAll('[required]');

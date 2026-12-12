@@ -3098,3 +3098,21 @@ ul.hero-info-icons {
         padding-top: var(--space-6);
     }
 }
+
+/* Link do landingu /naklad pod kartami realizacji */
+.portfolio-new-note {
+    margin: var(--space-8) auto 0;
+    text-align: center;
+    color: var(--color-text-body);
+}
+
+.portfolio-new-note a {
+    color: var(--color-text-accent);
+    font-weight: var(--font-weight-semibold);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.portfolio-new-note a:hover {
+    color: var(--color-text-accent-hover);
+}
