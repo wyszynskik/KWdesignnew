@@ -4124,46 +4124,9 @@ body { overflow-x: hidden; }
 
 /* ========================================
    TOASTMASTERS VISTULA — lejek selekcji (5 rund)
-   Placeholdery .tmv-ph / .tmv-todo są tymczasowe: znikają po wstawieniu
-   zdjęć i danych od Karola, czerwień ma je wyróżnić jako brak.
    ======================================== */
-#case-toastmasters-vistula-pelne .tmv-ph {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  gap: 0.35rem;
-  box-sizing: border-box;
-  width: 100%;
-  padding: 1rem;
-  border: 2px dashed var(--color-text-error);
-  border-radius: 0.75rem;
-  background: #fef2f2;
-  text-align: center;
-}
-#case-toastmasters-vistula-pelne .tmv-ph p { margin: 0; color: var(--color-text-error); }
-#case-toastmasters-vistula-pelne .tmv-ph-label {
-  color: var(--color-text-error);
-  font-weight: 700;
-  font-size: 0.95rem;
-}
-#case-toastmasters-vistula-pelne .tmv-ph-desc,
-#case-toastmasters-vistula-pelne .tmv-ph-file {
-  color: var(--color-text-error);
-  font-size: 0.8rem;
-  line-height: 1.4;
-}
-#case-toastmasters-vistula-pelne .tmv-ph-file { font-family: ui-monospace, monospace; word-break: break-all; }
-#case-toastmasters-vistula-pelne .tmv-todo {
-  color: var(--color-text-error);
-  font-weight: 600;
-}
-
-#case-toastmasters-vistula-pelne .tmv-figure {
-  max-width: 900px;
-  margin: 2rem auto 0;
-}
-#case-toastmasters-vistula-pelne .tmv-figure figcaption,
-#case-toastmasters-vistula-pelne .tmv-winner figcaption {
+#case-toastmasters-vistula-pelne .tmv-winner figcaption,
+#case-toastmasters-vistula-pelne .tmv-variant figcaption {
   margin-top: 0.6rem;
   font-size: 0.875rem;
   color: var(--color-text-subtle);
@@ -4251,10 +4214,49 @@ body { overflow-x: hidden; }
 #case-toastmasters-vistula-pelne .tmv-rejected img:hover { filter: none; opacity: 1; }
 #case-toastmasters-vistula-pelne .tmv-why { font-size: 0.9rem; }
 
-#case-toastmasters-vistula-pelne .tmv-uses { grid-template-columns: repeat(3, 1fr); }
+#case-toastmasters-vistula-pelne .tmv-variants {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem;
+  max-width: 900px;
+  margin: 2rem auto 0;
+}
+#case-toastmasters-vistula-pelne .tmv-variant { margin: 0; }
+#case-toastmasters-vistula-pelne .tmv-variant img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 2 / 1;
+  object-fit: contain;
+  padding: 1.5rem;
+  box-sizing: border-box;
+  border: 1px solid var(--color-border, #e2e8f0);
+  border-radius: 0.75rem;
+  background: #fff;
+  cursor: zoom-in;
+}
+#case-toastmasters-vistula-pelne .tmv-variant--dark img { background: #192857; border-color: #192857; }
+#case-toastmasters-vistula-pelne .tmv-palette {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1.5rem;
+  margin: 1.5rem 0 0;
+  padding: 0;
+  color: var(--color-text-body);
+  font-size: 0.9rem;
+}
+#case-toastmasters-vistula-pelne .tmv-palette li { display: flex; align-items: center; gap: 0.5rem; }
+#case-toastmasters-vistula-pelne .tmv-swatch {
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 50%;
+  border: 1px solid var(--color-border, #e2e8f0);
+}
 
 @media (max-width: 768px) {
   #case-toastmasters-vistula-pelne .tmv-round { padding: 1.25rem; }
   #case-toastmasters-vistula-pelne .tmv-round-body,
-  #case-toastmasters-vistula-pelne .tmv-uses { grid-template-columns: 1fr; }
+  #case-toastmasters-vistula-pelne .tmv-variants { grid-template-columns: 1fr; }
 }
