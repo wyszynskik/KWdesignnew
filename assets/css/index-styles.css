@@ -3177,8 +3177,13 @@ html:not(.reveal-ready) .service-card { opacity: 1; transform: none; }
 }
 /* Nadpisuje globalne podkreślenie linków w akapitach (p a:not(...)); podkreślony jest tylko tytuł. */
 p.hero-fresh a.hero-fresh-link { text-decoration: none; }
+/* Telefon: pod zdjęciem i opisem (decyzja Karola: nie na samej górze). Tablet poziomo i desktop: nad H1. */
 @media (max-width: 768px) {
-    .hero-fresh { margin: var(--space-3) 0 var(--space-4); }
+    .hero-text .hero-fresh {
+        order: 4 !important;
+        align-self: flex-start;
+        margin: var(--space-4) 0 0;
+    }
     .hero-fresh-link { border-radius: var(--radius-2xl); }
 }
 .hero-fresh-title {
