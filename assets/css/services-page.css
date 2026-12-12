@@ -1136,3 +1136,50 @@ a.pricing-card span.card-btn {
     padding: 14px 8px;
     font-size: 0.875rem;
 }
+
+/* ========== Hero /uslugi v2 — styl strony głównej i /naklad ========== */
+.services-hero--v2 {
+    background: #f8fafc;
+    padding: 150px 0 96px;
+}
+
+.services-hero--v2::before,
+.services-hero--v2::after,
+.services-hero--v2 .hero-content::before {
+    display: none;
+}
+
+.services-hero--v2 .hero-title {
+    font-family: var(--font-heading);
+    font-weight: 700;
+    font-size: clamp(2.125rem, 4.6vw, 3.5rem);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    color: var(--color-text-primary);
+    background: none;
+    -webkit-text-fill-color: currentColor;
+    animation: none;
+    margin: 0;
+}
+
+.services-hero--v2 .hero-title-line {
+    display: block;
+}
+
+.services-hero--v2 .hero-title-accent {
+    color: var(--hero-title-accent);
+}
+
+.services-hero--v2 .hero-eyebrow {
+    margin: var(--space-4) 0 var(--space-6);
+}
+
+.services-hero--v2 .services-hero-cta {
+    margin-top: var(--space-8);
+}
+
+@media (max-width: 768px) {
+    .services-hero--v2 {
+        padding: 120px 0 64px;
+    }
+}
