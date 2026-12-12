@@ -1,9 +1,10 @@
 #!/usr/bin/env node
 // Renders assets/data/aktualnosci.json into index.html and portfolio.html
 // between <!-- aktualnosci:NAME --> markers, as static HTML (no JS, no fetch),
-// so the entries are visible to search engines and to the hero "Ostatnia
-// realizacja" line, which reads `#aktualnosci time[datetime]` from the DOM.
-// Empty list = no section at all (the hero line then stays hidden).
+// so the entries are visible to search engines.
+// The index hero also gets a "Nowe: <title>" link to the newest entry, rendered
+// here rather than by JS so it is visible at once and causes no layout shift.
+// Empty list = no section and no hero link.
 //
 // Usage:
 //   node scripts/sync-aktualnosci.js          writes changes to disk
@@ -19,7 +20,7 @@ const DATA_FILE = path.join(ROOT, 'assets/data/aktualnosci.json');
 const STALE_DAYS = 90;
 
 const TARGETS = [
-  { file: 'index.html', marker: 'index', id: 'aktualnosci', limit: 3, reveal: true },
+  { file: 'index.html', marker: 'index', id: 'aktualnosci', limit: 3, reveal: true, hero: true },
   { file: 'portfolio.html', marker: 'portfolio', id: 'aktualnosci-portfolio', limit: 6, reveal: false },
 ];
 
@@ -123,13 +124,28 @@ function renderSection(entries, t) {
   ].join('\n');
 }
 
+function renderHero(entries) {
+  if (!entries.length) return '';
+  const w = entries[0];
+  return [
+    `                <p class="hero-fresh is-ready">`,
+    `                    <a href="#aktualnosci" class="hero-fresh-link" data-track="hero_fresh_aktualnosci">` +
+      `<span class="hero-fresh-dot" aria-hidden="true"></span>` +
+      `<span class="hero-fresh-label">Nowe</span> ` +
+      `<span class="hero-fresh-title">${esc(w.tytul)}</span>` +
+      `<span class="hero-fresh-arrow" aria-hidden="true">→</span></a>`,
+    `                </p>`,
+  ].join('\n');
+}
+
 function replaceBetween(content, name, replacement) {
   const open = `<!-- aktualnosci:${name} -->`;
   const close = `<!-- /aktualnosci:${name} -->`;
   const start = content.indexOf(open);
   const end = content.indexOf(close);
   if (start === -1 || end === -1 || end < start) return null;
-  const inner = replacement ? `\n${replacement}\n` : '\n';
+  const indent = content.slice(content.lastIndexOf('\n', start) + 1, start);
+  const inner = replacement ? `\n${replacement}\n${indent}` : `\n${indent}`;
   return content.slice(0, start + open.length) + inner + content.slice(end);
 }
 
@@ -140,8 +156,12 @@ const changed = [];
 for (const t of TARGETS) {
   const fp = path.join(ROOT, t.file);
   const original = fs.readFileSync(fp, 'utf8');
-  const next = replaceBetween(original, t.marker, renderSection(entries, t));
+  let next = replaceBetween(original, t.marker, renderSection(entries, t));
   if (next === null) fail('brak znaczników <!-- aktualnosci:' + t.marker + ' --> w ' + t.file);
+  if (t.hero) {
+    next = replaceBetween(next, 'hero', renderHero(entries));
+    if (next === null) fail('brak znaczników <!-- aktualnosci:hero --> w ' + t.file);
+  }
   if (next !== original) {
     stale.push(t.file);
     if (!CHECK) {
