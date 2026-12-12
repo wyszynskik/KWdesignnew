@@ -226,6 +226,7 @@ document.addEventListener('DOMContentLoaded', () => {
     'RazDwa': 'projects/razdwa_aplikacja',
     'cyfradruk': 'projects/cyfradruk',
     'KW-Design': 'projects/KW-Design',
+    'toastmasters-vistula': 'projects/toastmasters-vistula',
   };
 
   const viewer = document.getElementById('case-viewer');
