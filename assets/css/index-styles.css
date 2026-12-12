@@ -3333,3 +3333,22 @@ p.hero-fresh a.hero-fresh-link { text-decoration: none; }
 @media (prefers-reduced-motion: reduce) {
     .news-card, .news-card:hover { transition: none; transform: none; }
 }
+
+/* Komunikat po wysłaniu formularza kontaktowego (zostaje na stałe) */
+.form-status {
+  margin-top: var(--space-4);
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-md);
+  border-left: 4px solid currentColor;
+  background: #fff;
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  text-align: left;
+}
+.form-status:focus { outline: 2px solid var(--color-text-accent-on-dark); outline-offset: 2px; }
+.form-status p { margin: 0; color: #1e293b; }
+.form-status .form-status-title { font-weight: 700; color: inherit; margin-bottom: var(--space-1); }
+.form-status--success { color: var(--color-text-success); background: #ecfdf5; }
+.form-status--error { color: var(--color-text-error); background: #fef2f2; }
+.form-status a { color: var(--color-text-error); font-weight: 600; text-decoration: underline; }
+.form-status strong { color: #1e293b; overflow-wrap: anywhere; }
