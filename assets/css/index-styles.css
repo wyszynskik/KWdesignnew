@@ -2883,11 +2883,13 @@ ul.hero-info-icons {
     text-align: left;
 }
 
-/* Portret — bardziej adekwatny asset, kadr zbalansowany z kolumną tekstu */
+/* Portret — bardziej adekwatny asset, kadr zbalansowany z kolumną tekstu.
+   Selektor .hero-image-container img, nie .hero-image img: /portfolio ładuje ten arkusz,
+   a case studies w viewerze też mają .hero-image — tam kadr 5:6 / 1:1 ucinał logo i mockupy. */
 .hero-image-container {
     max-width: 420px;
 }
-.hero-image img {
+.hero-image-container img {
     aspect-ratio: 5 / 6;
     object-fit: cover;
     object-position: center 22%;
@@ -2986,7 +2988,7 @@ ul.hero-info-icons {
         margin: 0 auto !important;
         padding: 8px !important;
     }
-    .hero-image img {
+    .hero-image-container img {
         aspect-ratio: 1 / 1;
         object-fit: cover;
         object-position: center 20%;
@@ -3052,7 +3054,7 @@ ul.hero-info-icons {
     background: transparent;
     padding: 0 !important;
 }
-.hero-image img {
+.hero-image-container img {
     border-radius: var(--radius-3xl) !important;
 }
 
