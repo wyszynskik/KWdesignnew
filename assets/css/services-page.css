@@ -1024,3 +1024,115 @@ span.card-btn {
 .proof-link + .proof-link {
     margin-left: 1.25rem;
 }
+
+/* ========== /uslugi v2: 3 rodzaje współpracy z cenami ========== */
+.card-price {
+    margin: 4px 0 16px;
+    text-align: center;
+    font-family: var(--font-heading);
+    font-size: 1.75rem;
+    font-weight: 700;
+    line-height: 1.2;
+    color: var(--color-text-primary);
+}
+
+.card-price span {
+    font-family: var(--font-primary);
+    font-size: 0.9375rem;
+    font-weight: 500;
+    color: var(--color-text-body);
+}
+
+.pricing-card.featured {
+    border-color: var(--color-text-accent);
+    background: linear-gradient(180deg, rgba(6, 182, 212, 0.06) 0%, #ffffff 60%);
+    box-shadow: 0 12px 40px rgba(14, 116, 144, 0.18);
+}
+
+.popular-badge {
+    position: absolute;
+    top: -14px;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 6px 18px;
+    border-radius: 999px;
+    background: var(--color-text-accent);
+    color: #fff;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    white-space: nowrap;
+    box-shadow: 0 4px 12px rgba(14, 116, 144, 0.3);
+}
+
+a.pricing-card span.card-btn.btn-primary {
+    background: var(--color-text-accent);
+    color: #fff;
+}
+
+a.pricing-card:hover span.card-btn.btn-primary {
+    background: var(--color-text-accent-hover, #155e75);
+}
+
+.pricing-note {
+    margin: 28px auto 0;
+    max-width: 40rem;
+    text-align: center;
+    font-size: 0.875rem;
+    color: var(--color-text-subtle);
+}
+
+/* Dowód: miniatura obok tekstu, bez ucinania kadru */
+@media (min-width: 768px) {
+    .service-proof {
+        display: grid;
+        grid-template-columns: minmax(0, 300px) minmax(0, 1fr);
+        grid-template-rows: auto auto auto auto auto 1fr;
+        column-gap: 28px;
+        align-items: start;
+    }
+
+    .service-proof > * {
+        grid-column: 2;
+    }
+
+    .service-proof .proof-thumb {
+        grid-column: 1;
+        grid-row: 1 / 7;
+        max-height: none;
+        height: auto;
+        margin: 0;
+        border: 1px solid rgba(15, 23, 42, 0.08);
+    }
+
+    .service-proof .proof-label {
+        margin-top: 0;
+    }
+
+    .service-proof .proof-link {
+        justify-self: start;
+        margin-top: 4px;
+    }
+
+    .service-proof .proof-link + .proof-link {
+        margin-left: 0;
+    }
+}
+
+/* Cena, opis i przycisk wyrównane do dołu karty — ceny w jednej linii */
+a.pricing-card .card-price {
+    margin-top: auto;
+    padding-top: 16px;
+}
+
+a.pricing-card span.card-btn {
+    margin-top: 0;
+}
+
+a.pricing-card .card-meta {
+    text-align: center;
+}
+
+a.pricing-card span.card-btn {
+    padding: 14px 8px;
+    font-size: 0.875rem;
+}

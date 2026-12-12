@@ -40,9 +40,9 @@
     },
     "areaServed": "PL",
     "offers": [
-      {"@type": "Offer", "name": "Produkty cyfrowe — aplikacje i strony", "priceCurrency": "PLN", "description": "Wycena indywidualna pod konkretny zakres projektu"},
-      {"@type": "Offer", "name": "Analiza i automatyzacja procesów", "priceCurrency": "PLN", "description": "Wycena indywidualna pod konkretny zakres projektu"},
-      {"@type": "Offer", "name": "Grafika i identyfikacja wizualna", "priceCurrency": "PLN", "description": "Wycena indywidualna pod konkretny zakres projektu"}
+      {"@type": "Offer", "name": "Grafika i identyfikacja wizualna", "priceSpecification": {"@type": "PriceSpecification", "minPrice": 199, "priceCurrency": "PLN"}},
+      {"@type": "Offer", "name": "Analiza i automatyzacja procesów", "priceSpecification": {"@type": "PriceSpecification", "minPrice": 1500, "priceCurrency": "PLN"}},
+      {"@type": "Offer", "name": "Produkty cyfrowe — aplikacje i strony", "priceSpecification": {"@type": "PriceSpecification", "minPrice": 8000, "priceCurrency": "PLN"}}
     ]
   }
   </script>
@@ -129,35 +129,9 @@
   <section class="services-pricing" aria-labelledby="areas-title">
     <div class="container">
       <h2 class="section-title" id="areas-title">Od czego chcesz zacząć?</h2>
-      <p class="section-subtitle">Wybierz to, co brzmi najbardziej znajomo. Jeśli nie wiesz, napisz po prostu, co nie działa.</p>
+      <p class="section-subtitle">Trzy sposoby współpracy, od małego zlecenia po własne narzędzie. Jeśli nie wiesz, co wybrać, napisz po prostu, co nie działa.</p>
 
       <div class="pricing-grid">
-
-        <a href="#produkty" class="pricing-card" id="produkty-cyfrowe-card">
-          <div class="card-header">
-            <div class="card-icon">
-              <img src="assets/images/KW_laptop.svg" alt="" width="48" height="48">
-            </div>
-            <h3 class="card-title">Produkty cyfrowe</h3>
-            <p class="card-subtitle">Gotowe narzędzia nie pasują do tego, jak pracujesz?</p>
-          </div>
-          <p class="card-meta">Aplikacje, strony i&nbsp;sklepy</p>
-          <span class="card-btn btn-secondary">Zobacz, jak pomagam →</span>
-        </a>
-
-        <a href="#automatyzacje" class="pricing-card" id="automatyzacje-card">
-          <div class="card-header">
-            <div class="card-icon">
-              <svg width="48" height="48" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                <path stroke="#0f172a" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0 3.181 3.183a8.25 8.25 0 0 0 13.803-3.7M4.031 9.865a8.25 8.25 0 0 1 13.803-3.7l3.181 3.182m0-4.991v4.99"/>
-              </svg>
-            </div>
-            <h3 class="card-title">Analiza i&nbsp;automatyzacja procesów</h3>
-            <p class="card-subtitle">Robisz to samo kilka razy dziennie?</p>
-          </div>
-          <p class="card-meta">Automaty, kalkulatory, integracje</p>
-          <span class="card-btn btn-secondary">Zobacz, jak pomagam →</span>
-        </a>
 
         <a href="#grafika" class="pricing-card" id="grafika-card">
           <div class="card-header">
@@ -169,19 +143,188 @@
             <h3 class="card-title">Grafika i&nbsp;identyfikacja wizualna</h3>
             <p class="card-subtitle">Każdy materiał wygląda u&nbsp;Ciebie inaczej?</p>
           </div>
-          <p class="card-meta">Logo, druk, grafiki do sieci</p>
-          <span class="card-btn btn-secondary">Zobacz, jak pomagam →</span>
+          <p class="card-price"><span>już od</span> 199&nbsp;zł</p>
+          <p class="card-meta">Logo, druk, sieć, poprawa grafik z&nbsp;AI</p>
+          <span class="card-btn btn-secondary">Zobacz, jakie mam rozwiązanie&nbsp;→</span>
         </a>
 
+        <a href="#automatyzacje" class="pricing-card featured" id="automatyzacje-card">
+          <span class="popular-badge">Najszybszy efekt</span>
+          <div class="card-header">
+            <div class="card-icon">
+              <svg width="48" height="48" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <path stroke="#0f172a" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0 3.181 3.183a8.25 8.25 0 0 0 13.803-3.7M4.031 9.865a8.25 8.25 0 0 1 13.803-3.7l3.181 3.182m0-4.991v4.99"/>
+              </svg>
+            </div>
+            <h3 class="card-title">Analiza i&nbsp;automatyzacja procesów</h3>
+            <p class="card-subtitle">Robisz to samo kilka razy dziennie?</p>
+          </div>
+          <p class="card-price"><span>od</span> 1&nbsp;500&nbsp;zł</p>
+          <p class="card-meta">Automaty, kalkulatory, integracje</p>
+          <span class="card-btn btn-primary">Zobacz, jakie mam rozwiązanie&nbsp;→</span>
+        </a>
+
+        <a href="#produkty" class="pricing-card" id="produkty-cyfrowe-card">
+          <div class="card-header">
+            <div class="card-icon">
+              <img src="assets/images/KW_laptop.svg" alt="" width="48" height="48">
+            </div>
+            <h3 class="card-title">Produkty cyfrowe</h3>
+            <p class="card-subtitle">Gotowe narzędzia nie pasują do tego, jak pracujesz?</p>
+          </div>
+          <p class="card-price"><span>od</span> 8&nbsp;000&nbsp;zł</p>
+          <p class="card-meta">Aplikacje, strony i&nbsp;sklepy</p>
+          <span class="card-btn btn-secondary">Zobacz, jakie mam rozwiązanie&nbsp;→</span>
+        </a>
+      </div>
+      <p class="pricing-note">Kwoty to ceny startowe. Dokładną wycenę podaję po krótkiej rozmowie, zanim cokolwiek zaczniemy.</p>
+    </div>
+  </section>
+
+  <!-- ============ OBSZAR 1: GRAFIKA ============ -->
+  <section class="service service--alt" id="grafika">
+    <div class="container">
+      <div class="service-head">
+        <div class="service-num" aria-hidden="true" data-num="01"></div>
+        <div class="service-title-wrap">
+          <div class="service-eyebrow">Grafika i&nbsp;identyfikacja wizualna</div>
+          <h2 class="service-title">Jeden spójny wygląd, od logo po ulotkę i&nbsp;sklep</h2>
+          <p class="service-lead">Od 10&nbsp;lat pracuję w&nbsp;grafice i&nbsp;przygotowaniu do druku. Wiem, jak projekt ma wyglądać na ekranie i&nbsp;jak ma wyjść z&nbsp;maszyny.</p>
+        </div>
+      </div>
+
+      <div class="blocks">
+        <div class="block">
+          <h3><span class="dot" aria-hidden="true"></span>Rozpoznajesz to?</h3>
+          <ul>
+            <li>Każdy materiał robił ktoś inny i&nbsp;każdy wygląda inaczej</li>
+            <li>Pliki wracają z&nbsp;drukarni do poprawki albo kolory wychodzą nie takie</li>
+            <li>Grafika z&nbsp;AI wygląda nieźle na ekranie, ale nie nadaje się do druku i&nbsp;nie pasuje do marki</li>
+          </ul>
+        </div>
+        <div class="block">
+          <h3><span class="dot" aria-hidden="true"></span>Co z&nbsp;tym robię</h3>
+          <ul>
+            <li>Projektuję logo i&nbsp;identyfikację marki od zera</li>
+            <li>Przygotowuję materiały do druku tak, żeby przeszły bez poprawek</li>
+            <li>Robię grafiki na stronę, do sklepu i&nbsp;social mediów</li>
+            <li>Poprawiam grafiki z&nbsp;AI: wektoryzacja, kolory do druku, spady, spójność z&nbsp;marką</li>
+          </ul>
+        </div>
+        <div class="block">
+          <h3><span class="dot" aria-hidden="true"></span>Z&nbsp;czym zostajesz</h3>
+          <ul>
+            <li>Z&nbsp;kompletem plików w&nbsp;formatach do druku i&nbsp;do sieci</li>
+            <li>Z&nbsp;prostymi zasadami, jak używać znaku i&nbsp;kolorów</li>
+            <li>Z&nbsp;marką, która wszędzie wygląda tak samo</li>
+          </ul>
+        </div>
+        <div class="block muted">
+          <h3><span class="dot" aria-hidden="true"></span>Czego nie robię</h3>
+          <ul>
+            <li>ilustracji artystycznych i&nbsp;animacji 3D</li>
+            <li>produkcji wideo</li>
+            <li>kampanii reklamowych i&nbsp;prowadzenia social mediów</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="service-proof">
+        <span class="proof-label">Tak to wyglądało u&nbsp;producenta</span>
+        <img class="proof-thumb" src="assets/images/karoma/karoma-front-760.webp"
+             srcset="assets/images/karoma/karoma-front-400.webp 400w, assets/images/karoma/karoma-front-760.webp 760w"
+             sizes="(max-width: 767px) 90vw, 300px"
+             width="800" height="682" alt="Karoma — strona główna sklepu" loading="lazy">
+        <p class="proof-desc">Producent narzędzi CNC nie miał spójnego wyglądu ani sprzedaży online. Zrobiłem markę od zera, przeniosłem ją na wszystkie materiały i&nbsp;wdrożyłem sklep gotowy do przyjmowania zamówień od pierwszego dnia.</p>
+        <div class="proof-metrics">
+          <span class="proof-stat"><strong>7 nośników</strong>jedna marka, spójna wszędzie</span>
+          <span class="proof-stat"><strong>Sklep online</strong>gotowy od pierwszego dnia</span>
+        </div>
+        <a href="/portfolio#karoma" class="proof-link">Zobacz, jak to zrobiłem →</a>
+      </div>
+
+      <div class="service-cta">
+        <p class="meta-txt"><b>Już od 199&nbsp;zł</b> · wycena po rozmowie o&nbsp;zakresie</p>
+        <a href="#contact" data-track="cta_quote" data-project-type="grafika">Zapytaj o&nbsp;grafikę</a>
       </div>
     </div>
   </section>
 
-  <!-- ============ OBSZAR 1: PRODUKTY CYFROWE ============ -->
+  <!-- ============ OBSZAR 2: ANALIZA I AUTOMATYZACJA ============ -->
+  <section class="service" id="automatyzacje">
+    <div class="container">
+      <div class="service-head">
+        <div class="service-num" aria-hidden="true" data-num="02"></div>
+        <div class="service-title-wrap">
+          <div class="service-eyebrow">Analiza i&nbsp;automatyzacja procesów</div>
+          <h2 class="service-title">Najpierw sprawdzam, gdzie ucieka czas. Potem to automatyzuję.</h2>
+          <p class="service-lead">To najszybszy sposób, żeby zobaczyć efekt. Oszczędność czasu widać zwykle od razu po starcie.</p>
+        </div>
+      </div>
+
+      <div class="blocks">
+        <div class="block">
+          <h3><span class="dot" aria-hidden="true"></span>Rozpoznajesz to?</h3>
+          <ul>
+            <li>Ta sama wycena, raport albo przepisywanie danych po raz czterdziesty</li>
+            <li>Dane krążą między arkuszami i&nbsp;mailami, a&nbsp;błędy wychodzą na końcu</li>
+            <li>„Wszystko jakoś działa”, ale wolno i&nbsp;nie wiesz, od czego zacząć</li>
+          </ul>
+        </div>
+        <div class="block">
+          <h3><span class="dot" aria-hidden="true"></span>Co z&nbsp;tym robię</h3>
+          <ul>
+            <li>Rozkładam proces na kroki i&nbsp;pokazuję wąskie gardła</li>
+            <li>Mówię wprost, co warto zmienić: aplikacja, automat czy inny sposób pracy</li>
+            <li>Buduję automatyzacje w&nbsp;Google Apps Script i&nbsp;arkuszach, więc koszt utrzymania od razu jest mniejszy</li>
+            <li>Robię kalkulatory, konfiguratory i&nbsp;integracje oparte na Twoim systemie obliczania</li>
+          </ul>
+        </div>
+        <div class="block">
+          <h3><span class="dot" aria-hidden="true"></span>Z&nbsp;czym zostajesz</h3>
+          <ul>
+            <li>Z&nbsp;mapą procesu „przed i&nbsp;po” i&nbsp;listą zmian od najważniejszej</li>
+            <li>Z&nbsp;pomiarem, ile czasu realnie odzyskałeś</li>
+            <li>Z&nbsp;krótką instrukcją dla zespołu i&nbsp;wsparciem przy poprawkach</li>
+          </ul>
+        </div>
+        <div class="block muted">
+          <h3><span class="dot" aria-hidden="true"></span>Czego nie robię</h3>
+          <ul>
+            <li>wdrożeń enterprise RPA typu UiPath</li>
+            <li>integracji na własnej infrastrukturze serwerowej</li>
+            <li>pełnego consultingu strategicznego i&nbsp;audytów z&nbsp;certyfikacją</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="service-proof">
+        <span class="proof-label">Tak to wyglądało w&nbsp;drukarni</span>
+        <img class="proof-thumb" src="assets/images/razdwa/ekran-razdwa-760.webp"
+             srcset="assets/images/razdwa/ekran-razdwa-400.webp 400w, assets/images/razdwa/ekran-razdwa-760.webp 760w, assets/images/razdwa/ekran-razdwa-1140.webp 1140w"
+             sizes="(max-width: 767px) 90vw, 300px"
+             width="1450" height="1306" alt="Raz Dwa Druk — kalkulator wycen" loading="lazy">
+        <p class="proof-desc">Drukarnia liczyła każdą wycenę ręcznie, nawet godzinę na jedno zlecenie. Zbudowałem aplikację z&nbsp;kalkulatorem, koszykiem i&nbsp;eksportem PDF. Dziś wycena zajmuje ok. 5&nbsp;minut, bez kosztów stałych utrzymania. W&nbsp;CyfraDruku podobnie: kontrola pliku przed drukiem z&nbsp;5–20&nbsp;minut spadła do ok. minuty.</p>
+        <div class="proof-metrics">
+          <span class="proof-stat"><strong>~60 → 5 min</strong>czas wyceny jednego zlecenia</span>
+          <span class="proof-stat"><strong>0 zł</strong>koszty stałe utrzymania</span>
+        </div>
+        <a href="/portfolio#RazDwa" class="proof-link">Zobacz, jak to zrobiłem →</a>
+        <a href="/naklad" class="proof-link" data-track="rd_uslugi_proof">Masz drukarnię? Umów 15-minutowy pokaz →</a>
+      </div>
+
+      <div class="service-cta">
+        <p class="meta-txt"><b>Od 1&nbsp;500&nbsp;zł</b> · wycena po krótkiej rozmowie o&nbsp;procesie</p>
+        <a href="#contact" data-track="cta_quote" data-project-type="automatyzacja">Zapytaj o&nbsp;automatyzację</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ OBSZAR 3: PRODUKTY CYFROWE ============ -->
   <section class="service service--alt" id="produkty">
     <div class="container">
       <div class="service-head">
-        <div class="service-num" aria-hidden="true" data-num="01"></div>
+        <div class="service-num" aria-hidden="true" data-num="03"></div>
         <div class="service-title-wrap">
           <div class="service-eyebrow">Produkty cyfrowe</div>
           <h2 class="service-title">Narzędzie albo strona, które pasują do tego, jak naprawdę pracujesz</h2>
@@ -228,7 +371,7 @@
         <span class="proof-label">Tak to wyglądało u&nbsp;klientki</span>
         <img class="proof-thumb" src="assets/images/power-of-mind/powerofmind-front-640.webp"
              srcset="assets/images/power-of-mind/powerofmind-front-400.webp 400w, assets/images/power-of-mind/powerofmind-front-640.webp 640w, assets/images/power-of-mind/powerofmind-front-960.webp 960w"
-             sizes="(max-width: 1023px) 90vw, 360px"
+             sizes="(max-width: 767px) 90vw, 300px"
              width="1144" height="975" alt="Power of Mind — platforma sprzedażowa" loading="lazy">
         <p class="proof-desc">Marka coachingowa potrzebowała platformy sprzedażowej, ale najpierw decyzji, na czym ją zbudować. Sprawdziłem trzy rozwiązania (Webflow, Wix, WordPress) i&nbsp;wybrałem jedno. Klientka prowadzi system sama od pierwszego dnia po wdrożeniu.</p>
         <div class="proof-metrics">
@@ -239,145 +382,8 @@
       </div>
 
       <div class="service-cta">
-        <p class="meta-txt"><b>Większe projekty:</b> zwykle 4–5 miesięcy · od 8&nbsp;000&nbsp;PLN netto</p>
-        <a href="#contact" data-track="cta_quote">Napisz, co chcesz uprościć</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ OBSZAR 2: ANALIZA I AUTOMATYZACJA ============ -->
-  <section class="service" id="automatyzacje">
-    <div class="container">
-      <div class="service-head">
-        <div class="service-num" aria-hidden="true" data-num="02"></div>
-        <div class="service-title-wrap">
-          <div class="service-eyebrow">Analiza i&nbsp;automatyzacja procesów</div>
-          <h2 class="service-title">Najpierw sprawdzam, gdzie ucieka czas. Potem to automatyzuję.</h2>
-          <p class="service-lead">To najszybszy sposób, żeby zobaczyć efekt. Oszczędność czasu widać zwykle od razu po starcie.</p>
-        </div>
-      </div>
-
-      <div class="blocks">
-        <div class="block">
-          <h3><span class="dot" aria-hidden="true"></span>Rozpoznajesz to?</h3>
-          <ul>
-            <li>Ta sama wycena, raport albo przepisywanie danych po raz czterdziesty</li>
-            <li>Dane krążą między arkuszami i&nbsp;mailami, a&nbsp;błędy wychodzą na końcu</li>
-            <li>„Wszystko jakoś działa”, ale wolno i&nbsp;nie wiesz, od czego zacząć</li>
-          </ul>
-        </div>
-        <div class="block">
-          <h3><span class="dot" aria-hidden="true"></span>Co z&nbsp;tym robię</h3>
-          <ul>
-            <li>Rozkładam proces na kroki i&nbsp;pokazuję wąskie gardła</li>
-            <li>Mówię wprost, co warto zmienić: aplikacja, automat czy inny sposób pracy</li>
-            <li>Buduję automatyzacje w&nbsp;Google Apps Script i&nbsp;arkuszach</li>
-            <li>Robię kalkulatory, konfiguratory i&nbsp;integracje oparte na Twojej logice</li>
-          </ul>
-        </div>
-        <div class="block">
-          <h3><span class="dot" aria-hidden="true"></span>Z&nbsp;czym zostajesz</h3>
-          <ul>
-            <li>Z&nbsp;mapą procesu „przed i&nbsp;po” i&nbsp;listą zmian od najważniejszej</li>
-            <li>Z&nbsp;pomiarem, ile czasu realnie odzyskałeś</li>
-            <li>Z&nbsp;krótką instrukcją dla zespołu i&nbsp;wsparciem przy poprawkach</li>
-          </ul>
-        </div>
-        <div class="block muted">
-          <h3><span class="dot" aria-hidden="true"></span>Czego nie robię</h3>
-          <ul>
-            <li>wdrożeń enterprise RPA typu UiPath</li>
-            <li>integracji na własnej infrastrukturze serwerowej</li>
-            <li>pełnego consultingu strategicznego i&nbsp;audytów z&nbsp;certyfikacją</li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="service-proof">
-        <span class="proof-label">Tak to wyglądało w&nbsp;drukarni</span>
-        <img class="proof-thumb" src="assets/images/razdwa/ekran-razdwa-760.webp"
-             srcset="assets/images/razdwa/ekran-razdwa-400.webp 400w, assets/images/razdwa/ekran-razdwa-760.webp 760w, assets/images/razdwa/ekran-razdwa-1140.webp 1140w"
-             sizes="(max-width: 1023px) 90vw, 360px"
-             width="1450" height="1306" alt="Raz Dwa Druk — kalkulator wycen" loading="lazy">
-        <p class="proof-desc">Drukarnia liczyła każdą wycenę ręcznie, nawet godzinę na jedno zlecenie. Zbudowałem aplikację z&nbsp;kalkulatorem, koszykiem i&nbsp;eksportem PDF. Dziś wycena zajmuje ok. 5&nbsp;minut, bez kosztów stałych utrzymania. W&nbsp;CyfraDruku podobnie: kontrola pliku przed drukiem z&nbsp;5–20&nbsp;minut spadła do ok. minuty.</p>
-        <div class="proof-metrics">
-          <span class="proof-stat"><strong>~60 → 5 min</strong>czas wyceny jednego zlecenia</span>
-          <span class="proof-stat"><strong>0 zł</strong>koszty stałe utrzymania</span>
-        </div>
-        <a href="/portfolio#RazDwa" class="proof-link">Zobacz, jak to zrobiłem →</a>
-        <a href="/naklad" class="proof-link" data-track="rd_uslugi_proof">Masz drukarnię? Umów 15-minutowy pokaz →</a>
-      </div>
-
-      <div class="service-cta">
-        <p class="meta-txt"><b>Wycena po krótkiej rozmowie o&nbsp;procesie</b></p>
-        <a href="#contact" data-track="cta_quote">Napisz, co chcesz uprościć</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ OBSZAR 3: GRAFIKA ============ -->
-  <section class="service service--alt" id="grafika">
-    <div class="container">
-      <div class="service-head">
-        <div class="service-num" aria-hidden="true" data-num="03"></div>
-        <div class="service-title-wrap">
-          <div class="service-eyebrow">Grafika i&nbsp;identyfikacja wizualna</div>
-          <h2 class="service-title">Jeden spójny wygląd, od logo po ulotkę i&nbsp;sklep</h2>
-          <p class="service-lead">Przez dziesięć lat robiłem grafikę i&nbsp;przygotowanie do druku. Wiem, jak projekt ma wyglądać na ekranie i&nbsp;jak ma wyjść z&nbsp;maszyny.</p>
-        </div>
-      </div>
-
-      <div class="blocks">
-        <div class="block">
-          <h3><span class="dot" aria-hidden="true"></span>Rozpoznajesz to?</h3>
-          <ul>
-            <li>Każdy materiał robił ktoś inny i&nbsp;każdy wygląda inaczej</li>
-            <li>Pliki wracają z&nbsp;drukarni do poprawki albo kolory wychodzą nie takie</li>
-          </ul>
-        </div>
-        <div class="block">
-          <h3><span class="dot" aria-hidden="true"></span>Co z&nbsp;tym robię</h3>
-          <ul>
-            <li>Projektuję logo i&nbsp;identyfikację marki od zera</li>
-            <li>Przygotowuję materiały do druku tak, żeby przeszły bez poprawek</li>
-            <li>Robię grafiki na stronę, do sklepu i&nbsp;social mediów</li>
-          </ul>
-        </div>
-        <div class="block">
-          <h3><span class="dot" aria-hidden="true"></span>Z&nbsp;czym zostajesz</h3>
-          <ul>
-            <li>Z&nbsp;kompletem plików w&nbsp;formatach do druku i&nbsp;do sieci</li>
-            <li>Z&nbsp;prostymi zasadami, jak używać znaku i&nbsp;kolorów</li>
-            <li>Z&nbsp;marką, która wszędzie wygląda tak samo</li>
-          </ul>
-        </div>
-        <div class="block muted">
-          <h3><span class="dot" aria-hidden="true"></span>Czego nie robię</h3>
-          <ul>
-            <li>ilustracji artystycznych i&nbsp;animacji 3D</li>
-            <li>produkcji wideo</li>
-            <li>kampanii reklamowych i&nbsp;prowadzenia social mediów</li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="service-proof">
-        <span class="proof-label">Tak to wyglądało u&nbsp;producenta</span>
-        <img class="proof-thumb" src="assets/images/karoma/karoma-front-760.webp"
-             srcset="assets/images/karoma/karoma-front-400.webp 400w, assets/images/karoma/karoma-front-760.webp 760w"
-             sizes="(max-width: 1023px) 90vw, 360px"
-             width="800" height="682" alt="Karoma — strona główna sklepu" loading="lazy">
-        <p class="proof-desc">Producent narzędzi CNC nie miał spójnego wyglądu ani sprzedaży online. Zrobiłem markę od zera, przeniosłem ją na wszystkie materiały i&nbsp;wdrożyłem sklep gotowy do przyjmowania zamówień od pierwszego dnia.</p>
-        <div class="proof-metrics">
-          <span class="proof-stat"><strong>7 nośników</strong>jedna marka, spójna wszędzie</span>
-          <span class="proof-stat"><strong>Sklep online</strong>gotowy od pierwszego dnia</span>
-        </div>
-        <a href="/portfolio#karoma" class="proof-link">Zobacz, jak to zrobiłem →</a>
-      </div>
-
-      <div class="service-cta">
-        <p class="meta-txt"><b>Wycena po rozmowie o&nbsp;zakresie</b></p>
-        <a href="#contact" data-track="cta_quote">Napisz, co chcesz uprościć</a>
+        <p class="meta-txt"><b>Od 8&nbsp;000&nbsp;zł</b> · większe projekty trwają zwykle 4–5 miesięcy</p>
+        <a href="#contact" data-track="cta_quote" data-project-type="aplikacja">Zapytaj o&nbsp;swój projekt</a>
       </div>
     </div>
   </section>
@@ -390,7 +396,8 @@
         <li>WordPress · WooCommerce</li>
         <li>Google Apps Script · Google Sheets</li>
         <li>Aplikacje webowe (HTML / CSS / JS)</li>
-        <li>Illustrator · przygotowanie do druku</li>
+        <li>Illustrator · Photoshop · przygotowanie do druku</li>
+        <li>GitHub · Claude</li>
       </ul>
     </div>
   </section>
@@ -399,7 +406,7 @@
   <section id="process" class="process-section" aria-labelledby="how-title">
     <div class="container">
       <h2 class="section-title" id="how-title">
-        <span class="highlight">Jak to wygląda od pierwszej wiadomości</span>
+        <span class="highlight">Jak to wygląda, gdy się zdecydujesz</span>
       </h2>
 
       <div class="process-timeline-compact">
@@ -453,7 +460,7 @@
       <div class="faq-items">
         <details class="faq-item">
           <summary>Ile to będzie kosztować?</summary>
-          <p>To zależy od tego, co trzeba zrobić, dlatego nie mam pakietów z&nbsp;półki. Większe projekty, jak aplikacja czy strona z&nbsp;integracjami, zaczynają się od 8&nbsp;000&nbsp;PLN netto. Automatyzacje i&nbsp;grafika są zwykle dużo mniejsze. Konkretną kwotę podaję po krótkiej rozmowie, zanim cokolwiek zaczniemy.</p>
+          <p>Grafika zaczyna się już od 199&nbsp;zł, automatyzacje od 1&nbsp;500&nbsp;zł, a&nbsp;większe projekty, jak aplikacja czy strona z&nbsp;integracjami, od 8&nbsp;000&nbsp;zł. Każde zlecenie wyceniam osobno: konkretną kwotę podaję po krótkiej rozmowie, zanim cokolwiek zaczniemy.</p>
         </details>
         <details class="faq-item">
           <summary>Ile to potrwa?</summary>
