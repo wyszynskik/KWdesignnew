@@ -10,6 +10,7 @@ document.addEventListener('DOMContentLoaded', function() {
     initScrollToTop();
     initServiceCardsAnimation();
     initHeroTextAnimation();
+    initHeroFresh();
 });
 
 
@@ -332,8 +333,12 @@ function initHeroTextAnimation() {
 }
 
 function initAnimations() {
-    const animatedElements = document.querySelectorAll('.animate-in, .animate-fade-in, .animate-scale-in, .process-item');
+    const animatedElements = document.querySelectorAll('.animate-in, .animate-fade-in, .animate-scale-in, .process-item, .reveal');
     if (typeof IntersectionObserver === 'undefined') return;
+    // Ukrywanie przed pojawieniem się włączamy dopiero tutaj: bez JS / IO / przy reduced motion treść jest widoczna od razu.
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        document.documentElement.classList.add('reveal-ready');
+    }
 
     const observer = new IntersectionObserver((entries, observer) => {
         entries.forEach(entry => {
@@ -474,3 +479,21 @@ function initErrorTracking() {
 }
 
 // ========== ORDER TOOL – Dane Zamówienia ==========
+
+// ========== HERO — „Ostatnia realizacja” z najnowszego wpisu Aktualności ==========
+function initHeroFresh() {
+    const line = document.querySelector('.hero-fresh');
+    if (!line) return;
+    const source = document.querySelector('#aktualnosci time[datetime]');
+    const target = line.querySelector('time');
+    if (!source || !target) return;
+
+    const iso = source.getAttribute('datetime');
+    const date = new Date(iso + 'T12:00:00');
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(iso) || isNaN(date)) return;
+
+    const months = ['styczeń', 'luty', 'marzec', 'kwiecień', 'maj', 'czerwiec', 'lipiec', 'sierpień', 'wrzesień', 'październik', 'listopad', 'grudzień'];
+    target.setAttribute('datetime', iso.slice(0, 7));
+    target.textContent = months[date.getMonth()] + ' ' + date.getFullYear();
+    line.classList.add('is-ready');
+}
