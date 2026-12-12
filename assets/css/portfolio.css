@@ -1151,3 +1151,87 @@ body.portfolio-page #design-archive .section-subtitle {
   color: var(--color-text-accent);
 }
 
+
+/* === HERO KOMPAKTOWY (bez zdjęcia): projekty widoczne na pierwszym ekranie ===
+   Zdjęcie i powitanie są na stronie głównej; tu ekran należy do realizacji. */
+.about-me-section.about-me-section--compact{
+  padding:clamp(150px,19vh,190px) 0 clamp(28px,4vh,44px);
+}
+.about-me-section--compact .about-me-grid{
+  display:block;
+  max-width:1200px;
+}
+.about-me-section--compact .about-me-text{
+  padding:0;
+  max-width:860px;
+  min-height:0;
+  margin:0 auto;
+  text-align:center;
+}
+.about-me-section--compact .about-me-text h1::after{
+  left:50%;
+  transform:translateX(-50%);
+}
+.about-me-section--compact .about-me-text h1{
+  font-size:clamp(1.9rem,3.6vw,3rem);
+  margin-bottom:clamp(24px,3vh,32px);
+}
+.about-me-section--compact .about-me-text .subtitle{
+  font-size:clamp(1.05rem,1.8vw,1.25rem);
+  min-height:0;
+}
+/* Dopóki między hero a projektami nie ma innej sekcji (Aktualności), zmniejsz odstęp. */
+.about-me-section--compact + #portfolio-section{
+  padding-top:48px;
+}
+.about-me-section--compact + #portfolio-section .portfolio-new-grid{
+  margin-top:0;
+}
+@media (max-width:768px){
+  .about-me-section.about-me-section--compact{
+    padding-top:64px !important;
+    padding-bottom:8px !important;
+  }
+  .about-me-section--compact .about-me-text h1{
+    font-size:clamp(1.5rem,6.4vw,2rem) !important;
+  }
+  .about-me-section--compact + #portfolio-section{
+    padding-top:32px;
+  }
+}
+
+/* Karty projektów pojawiają się przy przewijaniu (jak na stronie głównej).
+   Ukrywanie tylko z .reveal-ready (ustawia portfolio.js; nie przy reduced motion).
+   `translate` zamiast `transform`, żeby nie kolidować z hoverem kart. */
+.reveal-ready #portfolio-section .portfolio-new-card{
+  opacity:0;
+  translate:0 28px;
+  transition:
+    all .35s cubic-bezier(.4,0,.2,1),
+    opacity .7s cubic-bezier(.22,1,.36,1) calc(var(--reveal-i,0) * 110ms),
+    translate .7s cubic-bezier(.22,1,.36,1) calc(var(--reveal-i,0) * 110ms);
+}
+.reveal-ready #portfolio-section .portfolio-new-card.is-visible{
+  opacity:1;
+  translate:none;
+}
+@media print{
+  .reveal-ready #portfolio-section .portfolio-new-card{opacity:1;translate:none;}
+}
+
+/* CTA zaraz pod kartami: dla tych, którzy nie znaleźli podobnego projektu. */
+.portfolio-mid-cta{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  justify-content:center;
+  gap:12px 20px;
+  margin:56px 0 0;
+  font-size:1.125rem;
+  font-weight:600;
+  color:var(--color-text-primary);
+  text-align:center;
+}
+@media (max-width:768px){
+  .portfolio-mid-cta{margin-top:40px;flex-direction:column;}
+}

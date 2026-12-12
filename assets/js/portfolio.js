@@ -35,6 +35,23 @@ document.addEventListener('DOMContentLoaded', () => {
   const amiImage = document.querySelector('.about-me-image');
   const isTouchDevice = window.matchMedia('(hover: none), (pointer: coarse)').matches;
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Karty projektów: pojawianie się przy przewijaniu, opóźnienie w obrębie rzędu (3 kolumny).
+  const revealCards = document.querySelectorAll('#portfolio-section .portfolio-new-card');
+  if (revealCards.length && !reducedMotion && 'IntersectionObserver' in window) {
+    document.documentElement.classList.add('reveal-ready');
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add('is-visible');
+        revealObserver.unobserve(entry.target);
+      });
+    }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+    revealCards.forEach((card, i) => {
+      card.style.setProperty('--reveal-i', i % 3);
+      revealObserver.observe(card);
+    });
+  }
   if (amiImage && amiHover && amiHover.dataset.src && isTouchDevice && !reducedMotion) {
     let smileReadyResolve;
     const smileReady = new Promise((resolve) => { smileReadyResolve = resolve; });
