@@ -1616,3 +1616,10 @@ Gałąź `claude/project-thread-x0c90l` od `origin/main` (`3a16b82`). Jeden PR, 
 - Hero /uslugi jak na / i /naklad: tło `hero-bg-animation`, H1 Playfair w 2 liniach (2. w `--hero-title-accent`), eyebrow, przycisk `kw-btn--primary`.
 - Analityka: `assets/js/track.js` wysyła do Umami (`umami.track`; pierwotnie Zaraz, zmienione, bo domena nie jest na DNS Cloudflare) kliknięcia `[data-track]` i `form_submit` (strona + projectType, bez danych osobowych). Bez skryptu Umami nic nie robi. Cloudflare Web Analytics usunięte ze wszystkich stron (partial + strony), zastąpione skryptem Umami (cloud.umami.is, website-id 935977b4-…). Polityka prywatności i CSP w `_headers` zaktualizowane.
 - Wyniki: axe = 0 (/, /uslugi, /naklad); Lighthouse /uslugi Perf 90, A11y 100. Test zdarzeń z atrapą `umami`: naklad_cta_hero, form_submit(pokaz-naklad), cta_quote OK.
+
+## Runda — ożywienie strony głównej (2026-12-12)
+
+- `/`: elementy pod hero (nagłówki, karty realizacji, kroki procesu, FAQ, teaser, kontakt) pojawiają się przy przewijaniu: klasa `.reveal` + istniejący IntersectionObserver (`initAnimations`), opóźnienie kolejnych kart przez `--reveal-i`. Animacja przez `translate`, żeby nie kolidować z hoverami (`transform`).
+- Ukrywanie tylko z `.reveal-ready` na `<html>` (dodaje JS; nie przy `prefers-reduced-motion`). Naprawiony błąd: `.service-card` miały `opacity: 0` także bez JS.
+- Hero: „Ostatnia realizacja: <miesiąc rok>” z pierwszego `#aktualnosci time[datetime]` (kontrakt z wątkiem Aktualności); bez wpisów linia niewidoczna, miejsce zarezerwowane (CLS 0).
+- Wyniki: axe = 0 (1440, 390, z Aktualnościami i bez); Lighthouse mobile /: Perf 97 → 97, A11y 100, LCP 2255 → 2254 ms, CLS 0.
