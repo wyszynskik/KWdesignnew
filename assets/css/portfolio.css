@@ -1165,6 +1165,12 @@ body.portfolio-page #design-archive .section-subtitle {
   padding:0;
   max-width:860px;
   min-height:0;
+  margin:0 auto;
+  text-align:center;
+}
+.about-me-section--compact .about-me-text h1::after{
+  left:50%;
+  transform:translateX(-50%);
 }
 .about-me-section--compact .about-me-text h1{
   font-size:clamp(1.9rem,3.6vw,3rem);
@@ -1174,14 +1180,11 @@ body.portfolio-page #design-archive .section-subtitle {
   font-size:clamp(1.05rem,1.8vw,1.25rem);
   min-height:0;
 }
-.about-me-section--compact .about-me-text .about-me-eyebrow{
-  margin:0 0 12px;
-}
 /* Dopóki między hero a projektami nie ma innej sekcji (Aktualności), zmniejsz odstęp. */
 .about-me-section--compact + #portfolio-section{
   padding-top:48px;
 }
-.about-me-section--compact + #portfolio-section .section-title{
+.about-me-section--compact + #portfolio-section .portfolio-new-grid{
   margin-top:0;
 }
 @media (max-width:768px){
