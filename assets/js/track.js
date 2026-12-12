@@ -1,14 +1,14 @@
 // Zdarzenia analityczne: kliknięcia elementów z [data-track] i wysłany formularz.
-// Wysyła do Cloudflare Zaraz (window.zaraz.track), który Cloudflare wstrzykuje
-// na domenie przepuszczonej przez proxy; bez Zaraza nic nie robi. Bez danych osobowych: tylko nazwa zdarzenia,
+// Wysyła do Umami (window.umami.track), jeśli jego skrypt jest na stronie;
+// bez niego nic nie robi. Bez danych osobowych: tylko nazwa zdarzenia,
 // ścieżka strony i temat formularza (projectType).
 (function () {
     'use strict';
 
     function track(name, data) {
         try {
-            if (window.zaraz && typeof window.zaraz.track === 'function') {
-                window.zaraz.track(name, data);
+            if (window.umami && typeof window.umami.track === 'function') {
+                window.umami.track(name, data);
             }
         } catch (e) { /* analityka nie może psuć strony */ }
     }
