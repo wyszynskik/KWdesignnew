@@ -2,8 +2,8 @@
 // Renders assets/data/aktualnosci.json into index.html and portfolio.html
 // between <!-- aktualnosci:NAME --> markers, as static HTML (no JS, no fetch),
 // so the entries are visible to search engines.
-// The index hero also gets a "Nowe: <title>" link to the newest entry, rendered
-// here rather than by JS so it is visible at once and causes no layout shift.
+// The index hero also gets a thin "Nowo dodane: <title>" bar under the
+// menu, linking straight to the newest entry's case study (or to the section), rendered here rather than by JS so it causes no layout shift.
 // Empty list = no section and no hero link.
 //
 // Usage:
@@ -127,14 +127,18 @@ function renderSection(entries, t) {
 function renderHero(entries) {
   if (!entries.length) return '';
   const w = entries[0];
+  // Prosto do case study (decyzja Karola); sekcja Aktualności tylko gdy wpis nie ma linku.
+  const href = w.link || '#aktualnosci';
+  const ext = href.startsWith('https://') ? ' target="_blank" rel="noopener"' : '';
   return [
-    `                <p class="hero-fresh is-ready">`,
-    `                    <a href="#aktualnosci" class="hero-fresh-link" data-track="hero_fresh_aktualnosci">` +
+    `    <div class="news-bar">`,
+    `        <a href="${esc(href)}" class="news-bar-link" data-track="hero_fresh_aktualnosci"${ext}>` +
       `<span class="hero-fresh-dot" aria-hidden="true"></span>` +
-      `<span class="hero-fresh-label">Nowe</span> ` +
-      `<span class="hero-fresh-title">${esc(w.tytul)}</span>` +
-      `<span class="hero-fresh-arrow" aria-hidden="true">→</span></a>`,
-    `                </p>`,
+      `<span class="news-bar-label">Nowo dodane:</span> ` +
+      `<span class="news-bar-title">${esc(w.tytul)}</span>` +
+      `<span class="news-bar-more">Zobacz</span>` +
+      `<span class="news-bar-arrow" aria-hidden="true">→</span></a>`,
+    `    </div>`,
   ].join('\n');
 }
 

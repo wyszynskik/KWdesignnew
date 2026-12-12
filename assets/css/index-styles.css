@@ -2883,11 +2883,13 @@ ul.hero-info-icons {
     text-align: left;
 }
 
-/* Portret — bardziej adekwatny asset, kadr zbalansowany z kolumną tekstu */
+/* Portret — bardziej adekwatny asset, kadr zbalansowany z kolumną tekstu.
+   Selektor .hero-image-container img, nie .hero-image img: /portfolio ładuje ten arkusz,
+   a case studies w viewerze też mają .hero-image — tam kadr 5:6 / 1:1 ucinał logo i mockupy. */
 .hero-image-container {
     max-width: 420px;
 }
-.hero-image img {
+.hero-image-container img {
     aspect-ratio: 5 / 6;
     object-fit: cover;
     object-position: center 22%;
@@ -2986,7 +2988,7 @@ ul.hero-info-icons {
         margin: 0 auto !important;
         padding: 8px !important;
     }
-    .hero-image img {
+    .hero-image-container img {
         aspect-ratio: 1 / 1;
         object-fit: cover;
         object-position: center 20%;
@@ -3052,7 +3054,7 @@ ul.hero-info-icons {
     background: transparent;
     padding: 0 !important;
 }
-.hero-image img {
+.hero-image-container img {
     border-radius: var(--radius-3xl) !important;
 }
 
@@ -3138,55 +3140,81 @@ html:not(.reveal-ready) .service-card { opacity: 1; transform: none; }
     .reveal-ready .reveal { opacity: 1; translate: none; }
 }
 
-/* ========== HERO — „Nowe: <tytuł>” (najnowszy wpis Aktualności) ==========
-   Statyczny HTML z scripts/sync-aktualnosci.js: widoczny od razu, bez przesunięcia układu.
-   Nad nagłówkiem (order: -1), żeby był na pierwszym ekranie także na telefonie. */
-.hero-fresh {
-    order: -1;
-    max-width: 100%;
-    margin: 0 0 var(--space-3);
+/* ========== PASEK „Nowo dodane: <tytuł>” pod menu (najnowszy wpis Aktualności) ==========
+   Statyczny HTML z scripts/sync-aktualnosci.js. Poza treścią hero (decyzja Karola: pigułka
+   w hero odciągała od przekazu). Nie jest przyklejony: przewija się z hero. */
+.news-bar {
+    position: absolute;
+    top: 94px; /* wysokość stałego .header */
+    left: 0;
+    right: 0;
+    z-index: 4;
+    display: flex;
+    justify-content: center;
+    padding: 0 var(--space-4);
+    background: rgb(255 255 255 / 72%);
+    border-bottom: 1px solid var(--color-border);
     font-size: 0.875rem;
 }
-.hero-fresh-link {
+.news-bar-link {
     display: inline-flex;
     align-items: center;
     gap: var(--space-2);
     max-width: 100%;
-    padding: 6px 14px 6px 10px;
+    min-height: 40px;
     color: var(--color-text-primary);
     text-decoration: none;
-    background: rgb(255 255 255 / 80%);
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-full);
-    box-shadow: var(--shadow-sm);
-    transition: box-shadow var(--transition-normal), border-color var(--transition-normal);
 }
-.hero-fresh-link:hover,
-.hero-fresh-link:focus-visible {
-    border-color: var(--color-primary);
-    box-shadow: var(--shadow-md);
-}
-.hero-fresh-link:focus-visible {
-    outline: 2px solid var(--color-text-accent);
-    outline-offset: 2px;
-}
-.hero-fresh-label {
+.news-bar-label {
     flex: none;
     font-weight: var(--font-weight-bold);
     color: var(--color-text-accent);
 }
-/* Nadpisuje globalne podkreślenie linków w akapitach (p a:not(...)); podkreślony jest tylko tytuł. */
-p.hero-fresh a.hero-fresh-link { text-decoration: none; }
-@media (max-width: 768px) {
-    .hero-fresh { margin: var(--space-3) 0 var(--space-4); }
-    .hero-fresh-link { border-radius: var(--radius-2xl); }
-}
-.hero-fresh-title {
+.news-bar-title {
     min-width: 0;
-    text-align: left;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
     text-decoration: underline;
     text-decoration-color: var(--color-primary);
     text-underline-offset: 3px;
+}
+.news-bar-link:hover .news-bar-title { text-decoration-thickness: 2px; }
+.news-bar-link:focus-visible {
+    outline: 2px solid var(--color-text-accent);
+    outline-offset: 2px;
+    border-radius: var(--radius-sm);
+}
+.news-bar-more {
+    flex: none;
+    margin-left: var(--space-2);
+    font-weight: var(--font-weight-semibold);
+    color: var(--color-text-accent);
+}
+/* Telefon: tytuł w max. 2 liniach zamiast ucinania w jednej. */
+@media (max-width: 640px) {
+    .news-bar-more { display: none; }
+    .news-bar-link { min-height: 56px; padding: var(--space-2) 0; }
+    .news-bar-title {
+        display: -webkit-box;
+        -webkit-box-orient: vertical;
+        -webkit-line-clamp: 2;
+        line-clamp: 2;
+        white-space: normal;
+    }
+}
+.news-bar-arrow {
+    flex: none;
+    transition: transform var(--transition-normal);
+}
+.news-bar-link:hover .news-bar-arrow,
+.news-bar-link:focus-visible .news-bar-arrow { transform: translateX(4px); }
+/* Telefon i tablet pionowo: hero zaczyna się tuż pod menu, więc robimy miejsce na pasek. */
+@media (max-width: 768px) {
+    .hero-section:has(.news-bar) { padding-top: 152px !important; }
+}
+@media (max-width: 640px) {
+    .hero-section:has(.news-bar) { padding-top: 172px !important; }
 }
 .hero-fresh-dot {
     position: relative;
@@ -3216,15 +3244,8 @@ p.hero-fresh a.hero-fresh-link { text-decoration: none; }
     0% { transform: scale(1); opacity: 0.7; }
     100% { transform: scale(2.8); opacity: 0; }
 }
-.hero-fresh-arrow {
-    display: inline-block;
-    margin-left: 4px;
-    transition: transform var(--transition-normal);
-}
-.hero-fresh-link:hover .hero-fresh-arrow,
-.hero-fresh-link:focus-visible .hero-fresh-arrow { transform: translateX(4px); }
 @media (prefers-reduced-motion: reduce) {
-    .hero-fresh { transition: none; }
+    .news-bar-arrow { transition: none; }
     .hero-fresh-dot,
     .hero-fresh-dot::before,
     .hero-fresh-dot::after { animation: none; }
