@@ -1235,3 +1235,18 @@ body.portfolio-page #design-archive .section-subtitle {
 @media (max-width:768px){
   .portfolio-mid-cta{margin-top:40px;flex-direction:column;}
 }
+
+/* Tymczasowy placeholder karty Toastmasters Vistula, do usunięcia po wstawieniu zdjęcia. */
+.card-image-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 720 / 470;
+  padding: 1rem;
+  border: 2px dashed var(--color-text-error);
+  background: #fef2f2;
+  color: var(--color-text-error);
+  font-weight: 700;
+  font-size: 0.85rem;
+  text-align: center;
+}
