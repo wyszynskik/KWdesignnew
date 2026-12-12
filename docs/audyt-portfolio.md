@@ -1569,7 +1569,7 @@ Gałąź `claude/awesome-wozniak-hmoy5e` (restart od `origin/main` po scaleniu #
 
 ---
 
-## Runda — `/uslugi` w ludzkim tonie + landing `/raz-dwa-druk` (2026-12-11)
+## Runda — `/uslugi` w ludzkim tonie + landing `/naklad` (2026-12-11)
 
 Gałąź `claude/project-thread-x0c90l` od `origin/main` (`3a16b82`). Jeden PR, commity per zadanie. Plan i decyzje: obszary jak na `/` (wariant A), landing jako osobna strona produktu, ceny pilotażu i standardu zatwierdzone przez właściciela.
 
@@ -1582,12 +1582,13 @@ Gałąź `claude/project-thread-x0c90l` od `origin/main` (`3a16b82`). Jeden PR, 
 6. **Kontakt** spójny z `/`; w select nowa opcja „Grafika / identyfikacja”.
 7. **Meta, OG, JSON-LD** pod nowe obszary. Usunięty martwy CSS: `.popular-badge`, `.pricing-card.featured`, `.services-comparison`, `.comparison-table*` (grep po HTML/JS = 0).
 
-### Landing `/raz-dwa-druk` (nowy)
+### Landing `/naklad` (nowy)
+- **Nazwa produktu: Nakład** (decyzja właściciela 2026-12-12). Raz Dwa Druk zostaje pierwszym wdrożeniem i dowodem. Treści hero, statystyk, problemów, funkcji, kroków i sekcji „Kto za tym stoi?” wg poprawek właściciela (makieta z 2026-12-12).
 - Struktura z prototypu właściciela: hero → problem → funkcje (prawdziwe zrzuty) → kalkulator oszczędności → dla kogo / kiedy nie → wdrożenie w 3 krokach + cennik (pilotaż 1 900 zł + 149 zł/mies.; standard od 2 900 zł + od 199 zł/mies.) → kto za tym stoi → FAQ → zapis na pokaz.
-- **Na istniejących komponentach:** `services-pricing`/`pricing-card`, `service`/`blocks`, `proof-metrics`, `process-*`, `about-*`, `faq-items`, `contact-*`, `kw-btn`. Nowy `assets/css/landing-razdwa.css` tylko dla hero, galerii, kalkulatora i cennika; wszystko na tokenach, fonty Inter/Playfair lokalne (prototypowy Plus Jakarta Sans usunięty).
+- **Na istniejących komponentach:** `services-pricing`/`pricing-card`, `service`/`blocks`, `proof-metrics`, `process-*`, `about-*`, `faq-items`, `contact-*`, `kw-btn`. Nowy `assets/css/landing-naklad.css` tylko dla hero, galerii, kalkulatora i cennika; wszystko na tokenach, fonty Inter/Playfair lokalne (prototypowy Plus Jakarta Sans usunięty).
 - **Mini-aplikacja z prototypu zastąpiona** prawdziwymi zrzutami + link do demo (`wyszynskik.github.io/RAZDWA`) — bez drugiej kopii logiki cen do utrzymania.
-- **Kalkulator** w `assets/js/landing-razdwa.js` (vanilla, bez inline `onclick`), wynik w `aria-live`. Naprawiony podpis „pełen etat” (zależny od wyniku), oszczędność nigdy < 0. „Wyślij mi ten wynik” wpisuje podsumowanie do formularza.
-- **Formularz** idzie do istniejącego GAS (bez zmian w `gas/`): `company` = nazwa drukarni, `projectType=pokaz-razdwa`. `index-scripts.js`: nowa `buildMessage()` dokleja `data-message-prefix` i `teamSize` do `message` (zgodne wstecz — na `/` i `/uslugi` wynik identyczny).
+- **Kalkulator** w `assets/js/landing-naklad.js` (vanilla, bez inline `onclick`), wynik w `aria-live`. Naprawiony podpis „pełen etat” (zależny od wyniku), oszczędność nigdy < 0. „Wyślij mi ten wynik” wpisuje podsumowanie do formularza.
+- **Formularz** idzie do istniejącego GAS (bez zmian w `gas/`): `company` = nazwa drukarni, `projectType=pokaz-naklad`. `index-scripts.js`: nowa `buildMessage()` dokleja `data-message-prefix` i `teamSize` do `message` (zgodne wstecz — na `/` i `/uslugi` wynik identyczny).
 - Nagłówek/stopka z partiali (`raz-dwa-druk.html` dodany do `PAGES` w `sync-partials.js`). Wpis w `sitemap.xml`. Strona nie jest w menu.
 
 ### Linki do landingu
@@ -1596,8 +1597,8 @@ Gałąź `claude/project-thread-x0c90l` od `origin/main` (`3a16b82`). Jeden PR, 
 - Case study Raz Dwa: dodatkowy przycisk „Masz drukarnię? Umów pokaz”.
 
 ### Definicja done
-- **axe = 0** (axe-core 4.10, WCAG 2.0/2.1 A+AA) na `/uslugi`, `/raz-dwa-druk`, `/` — desktop 1440 i mobile 390.
-- **Lighthouse** (lokalnie, `npm run serve`): `/uslugi` A11y 100, Perf 89–90 = `main` 89–90 (dwa przebiegi, bez regresji); `/raz-dwa-druk` A11y 100, Perf 88, SEO 100, CLS 0,006.
+- **axe = 0** (axe-core 4.10, WCAG 2.0/2.1 A+AA) na `/uslugi`, `/naklad`, `/` — desktop 1440 i mobile 390.
+- **Lighthouse** (lokalnie, `npm run serve`): `/uslugi` A11y 100, Perf 89–90 = `main` 89–90 (dwa przebiegi, bez regresji); `/naklad` A11y 100, Perf 88, SEO 100, CLS 0,006.
 - Formularz landingu: payload przechwycony w Playwright (bez wysyłki do GAS) — pola i treść poprawne. Kalkulator: min/max suwaków sprawdzone.
 - `sync:check` i `sitemap:check` OK.
 - Ryzyko: kwoty na landingu to decyzja biznesowa z 2026-12-11 — przy zmianie trzeba poprawić HTML i JSON-LD (`offers`).

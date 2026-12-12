@@ -84,7 +84,7 @@ function initContactForm() {
 
 
 
-// Opcjonalny prefiks (data-message-prefix) i pole teamSize (landing /raz-dwa-druk)
+// Opcjonalny prefiks (data-message-prefix) i pole teamSize (landing /naklad)
 // dopisywane do treści, bo GAS przyjmuje tylko stały zestaw pól i wymaga message.
 function buildMessage(form, formData) {
     const parts = [
