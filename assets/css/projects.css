@@ -4202,11 +4202,12 @@ body { overflow-x: hidden; }
 }
 #case-toastmasters-vistula-pelne .tmv-round-body {
   display: grid;
-  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-  gap: 1.75rem;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
   align-items: start;
 }
-#case-toastmasters-vistula-pelne .tmv-winner { margin: 0; }
+/* Logo klubu jest poziome (ok. 2,4:1), więc zwycięzca idzie nad opisem, nie obok. */
+#case-toastmasters-vistula-pelne .tmv-winner { margin: 0 auto; width: 100%; max-width: 720px; }
 #case-toastmasters-vistula-pelne .tmv-winner img { width: 100%; height: auto; border-radius: 0.75rem; }
 #case-toastmasters-vistula-pelne .tmv-round-side p {
   color: var(--color-text-body);
@@ -4226,12 +4227,14 @@ body { overflow-x: hidden; }
   margin: 0 0 1rem;
   padding: 0;
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(120px, 160px));
-  gap: 0.75rem;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 1rem;
 }
 /* Odrzucone wersje celowo przygaszone: tło dla zwycięzcy, nie konkurencja. */
 #case-toastmasters-vistula-pelne .tmv-rejected img {
+  display: block;
   width: 100%;
+  border: 1px solid var(--color-border, #e2e8f0);
   height: auto;
   border-radius: 0.5rem;
   filter: grayscale(0.6);
@@ -4248,5 +4251,4 @@ body { overflow-x: hidden; }
   #case-toastmasters-vistula-pelne .tmv-round { padding: 1.25rem; }
   #case-toastmasters-vistula-pelne .tmv-round-body,
   #case-toastmasters-vistula-pelne .tmv-uses { grid-template-columns: 1fr; }
-  #case-toastmasters-vistula-pelne .tmv-rejected { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
