@@ -1614,5 +1614,5 @@ Gałąź `claude/project-thread-x0c90l` od `origin/main` (`3a16b82`). Jeden PR, 
 
 - Stopka (partial + sync): „Grafika, automatyzacje i narzędzia dla firm / Jedna osoba od rozmowy po wdrożenie.”; logo w nagłówku `alt=""` (link ma aria-label); `og:site_name` = „Karol Wyszyński”.
 - Hero /uslugi jak na / i /naklad: tło `hero-bg-animation`, H1 Playfair w 2 liniach (2. w `--hero-title-accent`), eyebrow, przycisk `kw-btn--primary`.
-- Analityka: `assets/js/track.js` wysyła do Umami (`umami.track`; pierwotnie Zaraz, zmienione, bo domena nie jest na DNS Cloudflare) kliknięcia `[data-track]` i `form_submit` (strona + projectType, bez danych osobowych). Bez skryptu Umami nic nie robi. Polityka prywatności uzupełniona.
+- Analityka: `assets/js/track.js` wysyła do Umami (`umami.track`; pierwotnie Zaraz, zmienione, bo domena nie jest na DNS Cloudflare) kliknięcia `[data-track]` i `form_submit` (strona + projectType, bez danych osobowych). Bez skryptu Umami nic nie robi. Cloudflare Web Analytics usunięte ze wszystkich stron (partial + strony), zastąpione skryptem Umami (cloud.umami.is, website-id 935977b4-…). Polityka prywatności i CSP w `_headers` zaktualizowane.
 - Wyniki: axe = 0 (/, /uslugi, /naklad); Lighthouse /uslugi Perf 90, A11y 100. Test zdarzeń z atrapą `umami`: naklad_cta_hero, form_submit(pokaz-naklad), cta_quote OK.
