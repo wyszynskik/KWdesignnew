@@ -3140,7 +3140,7 @@ html:not(.reveal-ready) .service-card { opacity: 1; transform: none; }
     .reveal-ready .reveal { opacity: 1; translate: none; }
 }
 
-/* ========== PASEK „Nowe: <tytuł>” pod menu (najnowszy wpis Aktualności) ==========
+/* ========== PASEK „Właśnie skończyłem: <tytuł>” pod menu (najnowszy wpis Aktualności) ==========
    Statyczny HTML z scripts/sync-aktualnosci.js. Poza treścią hero (decyzja Karola: pigułka
    w hero odciągała od przekazu). Nie jest przyklejony: przewija się z hero. */
 .news-bar {
@@ -3185,6 +3185,24 @@ html:not(.reveal-ready) .service-card { opacity: 1; transform: none; }
     outline-offset: 2px;
     border-radius: var(--radius-sm);
 }
+.news-bar-more {
+    flex: none;
+    margin-left: var(--space-2);
+    font-weight: var(--font-weight-semibold);
+    color: var(--color-text-accent);
+}
+/* Telefon: tytuł w max. 2 liniach zamiast ucinania w jednej. */
+@media (max-width: 640px) {
+    .news-bar-more { display: none; }
+    .news-bar-link { min-height: 56px; padding: var(--space-2) 0; }
+    .news-bar-title {
+        display: -webkit-box;
+        -webkit-box-orient: vertical;
+        -webkit-line-clamp: 2;
+        line-clamp: 2;
+        white-space: normal;
+    }
+}
 .news-bar-arrow {
     flex: none;
     transition: transform var(--transition-normal);
@@ -3194,6 +3212,9 @@ html:not(.reveal-ready) .service-card { opacity: 1; transform: none; }
 /* Telefon i tablet pionowo: hero zaczyna się tuż pod menu, więc robimy miejsce na pasek. */
 @media (max-width: 768px) {
     .hero-section:has(.news-bar) { padding-top: 152px !important; }
+}
+@media (max-width: 640px) {
+    .hero-section:has(.news-bar) { padding-top: 172px !important; }
 }
 .hero-fresh-dot {
     position: relative;

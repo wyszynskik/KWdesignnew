@@ -131,8 +131,9 @@ function renderHero(entries) {
     `    <div class="news-bar">`,
     `        <a href="#aktualnosci" class="news-bar-link" data-track="hero_fresh_aktualnosci">` +
       `<span class="hero-fresh-dot" aria-hidden="true"></span>` +
-      `<span class="news-bar-label">Nowe:</span> ` +
+      `<span class="news-bar-label">Właśnie skończyłem:</span> ` +
       `<span class="news-bar-title">${esc(w.tytul)}</span>` +
+      `<span class="news-bar-more">Zobacz</span>` +
       `<span class="news-bar-arrow" aria-hidden="true">→</span></a>`,
     `    </div>`,
   ].join('\n');
