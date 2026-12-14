@@ -119,7 +119,7 @@
     <!-- Hero Head -->
     <div class="kwcs-hero-head">
       <div class="wrap">
-        <p class="eyebrow">Projekt dostarczony kompleksowo · Aplikacja B2B dla drukarni</p>
+        <p class="eyebrow">Case Study · Aplikacja dla drukarni</p>
         <h1>Raz Dwa Druk<span class="visually-hidden"> — </span><br>aplikacja, dzięki której wycena skróciła się z ok. 60 do ok. 5 minut</h1>
         <p class="sub">
           Zastąpiłem ręczne liczenie i papierowy cennik — aplikacją, która uprościła wycenę, ograniczyła błędy i uporządkowała obsługę zamówień w drukarni.
@@ -204,7 +204,7 @@
         <p>Najtrudniejsze były zlecenia CAD: wiele parametrów, presja czasu i wysoki koszt pomyłki przy obsłudze klienta na miejscu. Ręczna wycena potrafiła zajmować nawet ok. 60 minut.</p>
       </div>
       <div class="ux-decision-box">
-        <h3>Dwóch interesariuszy, dwie różne potrzeby</h3>
+        <h3>Dwie osoby, dwie różne potrzeby</h3>
         <p><strong>Operator (codzienny użytkownik):</strong> potrzebował prostego, szybkiego interfejsu odpornego na błędy. <strong>Właścicielka (decyzje o cenach i budżecie):</strong> potrzebowała kontroli nad cennikiem i możliwości samodzielnej edycji stawek. Pogodzenie tych dwóch perspektyw wyznaczyło zakres projektu.</p>
       </div>
     </div>
@@ -226,7 +226,7 @@
         <ul>
           <li>Analiza procesu wyceny i identyfikacja problemów operacyjnych (obserwacja pracy przy ladzie)</li>
           <li>Zebranie wymagań od właścicielki i operatora oraz spięcie ich w jeden zakres projektu</li>
-          <li>Decyzje o architekturze i zakresie — trade-off: koszt utrzymania vs rozbudowa funkcji</li>
+          <li>Decyzje, co budować, a co odpuścić, żeby utrzymanie było tanie</li>
           <li>Projekt architektury produktu i głównych przepływów użytkownika</li>
           <li>Opracowanie panelu cen i struktury danych</li>
           <li>Implementacja produkcyjna, testy automatyczne logiki cenowej i wdrożenie</li>
@@ -387,17 +387,17 @@
       <div class="ux-decision-box">
         <div class="ux-label">Ryzyko 1</div>
         <h3>Błąd w logice cenowej</h3>
-        <p><strong>Wpływ:</strong> zła cena to realny koszt finansowy i utrata zaufania klienta. <strong>Mitygacja:</strong> pakiet testów automatycznych logiki cenowej, uruchamiany przy każdej zmianie cennika.</p>
+        <p><strong>Czym groziło:</strong> zła cena to strata pieniędzy i zaufania klienta. <strong>Co zrobiłem:</strong> automatyczne testy cen, które uruchamiają się przy każdej zmianie cennika.</p>
       </div>
       <div class="ux-decision-box">
         <div class="ux-label">Ryzyko 2</div>
         <h3>Jakość wycen CAD</h3>
-        <p><strong>Wpływ:</strong> wiele parametrów i wyjątków formatowych przy ręcznym liczeniu dawało największe ryzyko pomyłki wymiarowej. <strong>Mitygacja:</strong> automatyczne rozpoznawanie parametrów pliku i obsługa wyjątków formatowych.</p>
+        <p><strong>Czym groziło:</strong> przy ręcznym liczeniu dużo parametrów i nietypowych formatów, więc najłatwiej o pomyłkę w wymiarach. <strong>Co zrobiłem:</strong> aplikacja sama odczytuje parametry pliku i radzi sobie z nietypowymi formatami.</p>
       </div>
       <div class="ux-decision-box">
         <div class="ux-label">Ryzyko 3</div>
-        <h3>Adopcja przy ladzie</h3>
-        <p><strong>Wpływ:</strong> narzędzie na starszym sprzęcie, pod presją czasu, mogło spowalniać zamiast pomagać. <strong>Mitygacja:</strong> prosty, jednoekranowy interfejs odporny na błędy, dopasowany do starszego sprzętu.</p>
+        <h3>Czy przy ladzie ktoś będzie z tego korzystał</h3>
+        <p><strong>Czym groziło:</strong> na starszym komputerze i w pośpiechu narzędzie mogło spowalniać zamiast pomagać. <strong>Co zrobiłem:</strong> prosty interfejs na jednym ekranie, odporny na pomyłki i szybki nawet na starszym sprzęcie.</p>
       </div>
     </div>
 
