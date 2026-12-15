@@ -1653,8 +1653,21 @@ Gałąź `claude/project-thread-x0c90l` od `origin/main` (`3a16b82`). Jeden PR, 
 
 ## Runda: KW-Design — kolor marki #09003C + reshoot zrzutów (2026-12-14)
 
-Gałąź `feat/kw-design-kolor-marki-zrzuty` od origin/main (PR 177 = 3933595). Commity:
-820dbc1 (kolor+teksty), 58081e0 (8 zrzutów+wymiary), b31ba09 (podpisy/alt/lead), + ten raport.
+Gałąź `feat/kw-design-kolor-marki-zrzuty`, po rebase na świeży `origin/main` = `0e6cc63`
+(zawiera PR 177 oraz #180 — ten ostatni dotknął wyłącznie `sitemap.xml`). Commity (SHA po rebase,
+zmienią się przy squash/rebase-merge):
+`18f97d3` (kolor+teksty), `f427ac7` (8 zrzutów+wymiary), `df5df43` (podpisy/alt/lead),
+`96a4eea` (ten raport), `7928f1d` (sitemap `<lastmod>`), `f094beb` (wyniki Lighthouse) + commit
+porządkujący SHA w tym raporcie.
+
+**Uwaga nt. sitemap:** `<lastmod>` wyliczany jest z daty commita pliku (`git log -1 --format=%cs`).
+Po squash/rebase-merge albo rebase w innym dniu daty się zmieniają — trzeba wtedy ponownie puścić
+`npm run sitemap` i zacommitować (po scaleniu PR 177 wymagało to osobnego PR #180).
+
+**„Final subagent audit" z briefu NIE był uruchamiany.** Zamiast niego wykonano literalny scope-check:
+`git diff --stat origin/main...HEAD` = tylko `KW-Design.html`, `projects.css`, 8× webp,
+`audyt-portfolio.md`, `sitemap.xml`; `git diff -U0 … projects.css` = wszystkie hunki w bloku
+`#case-KW-Design-pelne` (l. 3736+), zero reguł wspólnych / tokens / layout / partials / innych stron.
 
 ### Co zrobiono
 **Kolor (tylko scope `#case-KW-Design-pelne`; tokens.css i reguły wspólne nietknięte):**
@@ -1693,7 +1706,7 @@ dopasowane do aktualnych nazw sekcji („O mnie", „Projekty graficzne") i tre�
   14/14 obrazów naturalWidth>0, wymiary == atrybuty (brak CLS), brak poziomego scrolla, lightbox OK
 - **axe-core WCAG 2 A/AA = 0** na obu adresach × 1366/390
 - **Lighthouse mobile** (`lighthouse@12`, osobny cache poza repo, Chromium Playwrighta; serwer na
-  localhost, gałąź :8787 vs worktree `origin/main` :8788) — porównanie z main:
+  localhost, gałąź :8787 vs worktree `origin/main` :8788; **1 przebieg na stronę**, n=1) — porównanie:
 
   | Metryka | main (0e6cc63) | gałąź | |
   |---|---|---|---|
@@ -1710,9 +1723,12 @@ dopasowane do aktualnych nazw sekcji („O mnie", „Projekty graficzne") i tre�
   throttlingu mobilnego Lighthouse, nie z regresji; rzeczywisty pomiar warto powtórzyć na produkcji.)
 
 ### Do zrobienia przez ownera / ryzyka
-- **2 zrzuty „O mnie" (desktop/mobile) — Karol robi sam.** Sekcja urosła (mobile 880→1574 px) + duży
-  portret; uczciwy zrzut nie mieści się w budżecie +20% nawet przy q0.25. Pliki NIEzmienione (stare).
-  Podpisy już opisują aktualną sekcję „O mnie" (zdjęcie + biografia).
+- **2 zrzuty „O mnie" (desktop/mobile) — NIESPEŁNIONY PUNKT DoD, Karol robi sam.** Sekcja urosła
+  (mobile 880→1574 px) + duży portret; uczciwy zrzut nie mieści się w budżecie +20% nawet przy q0.25.
+  Pliki `index-about-desktop-1440-872w.webp` i `index-about-mobile-390-416w.webp` NIEzmienione (stare).
+  Podpisy/alt/lead już opisują aktualną sekcję „O mnie" (zdjęcie + biografia) — więc **do czasu podmiany
+  przez Karola jest rozjazd podpis↔obraz na tych dwóch zrzutach** (podpis mówi „O mnie", obraz pokazuje
+  jeszcze starą sekcję „Kim jestem"). To nie kosmetyka — to niedomknięty punkt zakresu.
 - **Mockupy w teal do podmiany (grafiki Karola, poza zakresem):** `mockup-social-02-872w.webp` (post
   „w palecie teal") i `mockup-brand-print` (ciemna wizytówka) — nadal turkusowe względem palety marki.
 - **Index/portfolio używają własnych kolorów** (rdzawy akcent hero, niebieski eyebrow, teal przyciski) —
