@@ -1756,3 +1756,41 @@ prywatności (pkt 6) mówiła, że serwis nie oferuje materiałów za e-mail.
 **Weryfikacja:** axe = 0 na `/`, `/narzedzie`, `/polityka-prywatnosci` (1440 i 390). Formularz
 z mockiem GAS: pusty e-mail → błąd pola, SUCCESS → sukces z linkiem PDF, limit → komunikat o limicie,
 inny błąd → komunikat ogólny. Lighthouse nieuruchomiony w kontenerze.
+
+## Runda KW-Design 2 — mockupy brandingu w #09003C + domknięcie zrzutów (2026-12-15)
+
+**Diagnoza (czemu po PR #181 „zdjęcia się niewiele zmieniły”):** prompt rundy 1 wyłączył z zakresu
+`assets/images/kwyszynski/mockups/` jako „grafiki Karola”. To błędne założenie: 4 mockupy wygenerował
+Claude w commicie `a72b60a` (2026-07-29) w palecie teal. PR #181 zmienił tylko CSS, teksty i 8 zrzutów
+strony; papier firmowy, wizytówki i posty social zostały w teal. Do tego 2 zrzuty „O mnie” zostały stare
+(budżet rozmiaru), a zrzut „Projekty graficzne” mobile miał nałożony sticky nagłówek strony.
+
+**Zmiany:**
+- 4 mockupy odtworzone od nowa (HTML + Playwright, sygnet z `KW_DESIGN_LOGO.png` jako maska, fonty
+  Inter z repo): granat #09003C, biel, czerń. Tytuł na wizytówce/profilu: „Product & Delivery Manager”
+  (jak `jobTitle` na `/`, było „Digital Product Designer”). Mockup WWW z aktualnym hero (bez paska
+  „Nowo dodane”, który się zmienia). Te same nazwy plików i wymiary.
+- Zrzuty „O mnie” desktop/mobile z aktualnej sekcji (bez nagłówka strony). Mobile 416×1455 (było 880),
+  ok. 58 KiB (lazy, poniżej pierwszego ekranu): świadomie ponad dawny budżet +20%, bo to jedyny
+  uczciwy zrzut tej sekcji.
+- Zrzuty „Projekty graficzne” desktop/mobile bez nagłówka i przycisku „do góry”.
+- 2 podpisy lightboxa wspominają granat #09003C; `width`/`height` zaktualizowane.
+
+| Plik | przed | po |
+|---|---|---|
+| mockup-brand-print-872w | 7,1 KiB | 8,4 KiB |
+| mockup-web-overview-872w | 21,1 KiB | 22,3 KiB |
+| mockup-social-01-872w | 11,7 KiB | 14,9 KiB |
+| mockup-social-02-872w | 12,6 KiB | 15,8 KiB |
+| index-about-desktop-1440-872w | 10,5 KiB (872×492) | 25,9 KiB (872×423) |
+| index-about-mobile-390-416w | 20,6 KiB (416×880) | 57,7 KiB (416×1455) |
+| portfolio-archive-desktop-1440-872w | 17,8 KiB | 17,5 KiB |
+| portfolio-archive-mobile-390-216w | 13,3 KiB | 15,7 KiB |
+
+**Weryfikacja:** Playwright `/projects/KW-Design` i `/portfolio#KW-Design` @1440/@390: 14/15 obrazów
+`naturalWidth>0`, wymiary == atrybuty, brak poziomego scrolla; axe WCAG 2 A/AA = 0 na 4 kombinacjach.
+Lighthouse nieuruchomiony (obrazy lazy poniżej pierwszego ekranu, LCP bez zmian).
+
+**Poza zakresem:** kolory całej strony (nagłówek strony jest grafitowy #1e293b-ish, nie #09003C), stąd
+mockup WWW pokazuje stan faktyczny. Okładka karty `kwdesign-hero-1180w.webp` zawiera pasek „Nowo dodane”,
+który się zestarzeje.
