@@ -1756,3 +1756,12 @@ prywatności (pkt 6) mówiła, że serwis nie oferuje materiałów za e-mail.
 **Weryfikacja:** axe = 0 na `/`, `/narzedzie`, `/polityka-prywatnosci` (1440 i 390). Formularz
 z mockiem GAS: pusty e-mail → błąd pola, SUCCESS → sukces z linkiem PDF, limit → komunikat o limicie,
 inny błąd → komunikat ogólny. Lighthouse nieuruchomiony w kontenerze.
+
+## Runda KW-Design 2 — zrzuty „O mnie” (2026-12-15)
+
+PR #181 zostawił stare zrzuty „O mnie” (sekcja „Kim jestem”, budżet rozmiaru). Nowe zrzuty z aktualnej
+sekcji, bez nagłówka strony: desktop 872×423 (25,9 KiB, było 872×492 / 10,5 KiB), mobile 416×1455
+(57,7 KiB, było 416×880 / 20,6 KiB; lazy, poniżej pierwszego ekranu). `width`/`height` zaktualizowane.
+
+Odrzucone przez Karola (2026-12-15): odtworzone mockupy brandingu w #09003C („zbyt fioletowe”) oraz
+reszta zmian z tej rundy. Mockupy w `mockups/` i zrzuty „Projekty graficzne” bez zmian.
