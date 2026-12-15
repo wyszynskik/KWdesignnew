@@ -1735,31 +1735,24 @@ dopasowane do aktualnych nazw sekcji („O mnie", „Projekty graficzne") i tre�
   poza zakresem (kolory innych stron). Zrzuty pokazują stan faktyczny. Przyciski CTA w case study
   CELOWO zostają teal (decyzja Karola).
 
-## Runda 2026-12-15 — Voucher (hero, System UI) + Rezultat Voucher/Sir Roger
+## Runda NARZĘDZIE — działający PDF i interaktywna checklista na /narzedzie (2026-12-15)
 
-### Zmiany
-- **Voucher:** resztki usuniętej przez Karola sekcji „System UI” — link w railu (`#voucher-ui`), dwa
-  osierocone `</div>`, komentarz o Montserracie, martwy CSS `.kwcs-ui-system` / `.ui-*` (nikt inny nie używa).
-- **Voucher hero:** mockup max 480 px (było 590–720 px), wyśrodkowany w kolumnie, radius 14 px.
-- **Rezultat (Voucher + Sir Roger):** scoped `#case-voucher-magdy` / `#case-sir-roger`:
-  `.kwcs-result{display:block}` (neutralizuje flex z `portfolio.css`), karty `repeat(3, minmax(0,1fr))`,
-  ≤ 900 px jedna kolumna (max 560 px), ≤ 480 px mniejszy padding.
+**Diagnoza:** `assets/pdf/7-sygnalow-automatyzacja.pdf` nigdy nie trafił do repo (tylko `.gitkeep`).
+`handleLeadMagnet()` w GAS dostawał 404, mail wychodził bez załącznika, link zapasowy w mailu też 404.
+Strona pokazywała sukces. Dodatkowo teaser na `/` obiecywał „bez podawania e-maila”, a polityka
+prywatności (pkt 6) mówiła, że serwis nie oferuje materiałów za e-mail.
 
-### Pomiary (standalone i viewer `/portfolio#…`)
-| Szerokość | Przed | Po |
-|---|---|---|
-| 1440 | standalone 2 + 1 | 3 w rzędzie |
-| 1280 | viewer: karty poza ramką | 3 w rzędzie, w ramce |
-| 1100 / 1024 | 3 | 3 |
-| 900 / 768 / 600 / 390 | 768 i 390: 1 kolumna (900 nie mierzone) | 1 kolumna |
+**Decyzja Karola:** wariant B — formularz e-mail zostaje, PDF dostarczany mailem.
 
-Żadna karta nie wychodzi poza `.kwcs-result` na 8 szerokościach (1440…390).
+- `assets/pdf/7-sygnalow-automatyzacja.pdf` (A4, 2 strony) generowany przez `npm run pdf`
+  (`scripts/build-pdf.js`): 7 sygnałów czytane z `narzedzie.html` (jedno źródło treści), szablon
+  `scripts/pdf/checklista.html`. Po zmianie treści punktów: `npm run pdf` i commit PDF.
+- `/narzedzie`: checkboxy przy sygnałach (cała karta klikalna), licznik i werdykt (0 / 1–2 / 3–4 / 5–7),
+  sekcja „Jak to wygląda w praktyce” (60 → 5 min), w sukcesie zapasowy link do PDF, osobny komunikat
+  przy limicie 15 min z GAS.
+- `/`: teaser bez obietnicy „bez e-maila”. Polityka prywatności: pkt 2 i nowy pkt 6 (checklista PDF).
+- `gas/contact-form.gs` bez zmian (działa po pojawieniu się PDF pod `PDF_URL`).
 
-### A11y / Performance
-- Lighthouse mobile (lokalnie): Voucher A11y 100 / Perf 98 (main 100 / 98), Sir Roger 100 / 98 (main 100 / 98).
-- axe (WCAG 2 A/AA, 1366 i 390): viewer 0. Standalone 1 × `color-contrast` na `.is-active` w railu
-  rozdziałów (#fff na #0284c7, 4,09:1) — istniejący problem railu, poza zakresem tej rundy.
-
-### Poza zakresem (zauważone)
-- Sir Roger hero standalone: obraz `roger-229w.webp` 229×134 px (mały logotyp zamiast mockupu).
-- 900–1024 px standalone (Voucher, Sir Roger): chip „Zakres” wychodzi ~18 px poza viewport (poziomy scroll).
+**Weryfikacja:** axe = 0 na `/`, `/narzedzie`, `/polityka-prywatnosci` (1440 i 390). Formularz
+z mockiem GAS: pusty e-mail → błąd pola, SUCCESS → sukces z linkiem PDF, limit → komunikat o limicie,
+inny błąd → komunikat ogólny. Lighthouse nieuruchomiony w kontenerze.

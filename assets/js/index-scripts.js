@@ -4,6 +4,7 @@ document.addEventListener('DOMContentLoaded', function() {
     initFAQ();
     initContactForm();
     initLeadMagnetForm();
+    initLeadMagnetChecklist();
     initAnimations();
     initScrollEffects();
     initNotifications();
@@ -232,6 +233,33 @@ function setSubmitButtonState(loading, submitBtn, btnText, btnLoader) {
     }
 }
 
+const LM_PDF_URL = '/assets/pdf/7-sygnalow-automatyzacja.pdf';
+
+function initLeadMagnetChecklist() {
+    const result = document.getElementById('lm_result');
+    const countEl = document.getElementById('lm_result_count');
+    const textEl = document.getElementById('lm_result_text');
+    const checks = document.querySelectorAll('.lm-check');
+    if (!result || !countEl || !textEl || !checks.length) return;
+
+    const verdicts = [
+        [0, 'Zaznacz sygnały, które pasują do Twojego procesu.'],
+        [1, 'Obserwuj: proces raczej działa. Wróć do listy, gdy zmieni się skala, zespół albo narzędzia.'],
+        [3, 'Masz kandydata: w tym procesie jest realna strata czasu. Zacznij od jednego, najczęściej powtarzanego kroku.'],
+        [5, 'Warto to policzyć: ręczna praca kosztuje Cię tu najwięcej. Policz godziny w miesiącu, zanim zdecydujesz, co dalej.']
+    ];
+
+    const update = () => {
+        const count = Array.from(checks).filter((c) => c.checked).length;
+        countEl.textContent = String(count);
+        textEl.textContent = verdicts.filter(([min]) => count >= min).pop()[1];
+    };
+
+    checks.forEach((c) => c.addEventListener('change', update));
+    result.hidden = false;
+    update();
+}
+
 function initLeadMagnetForm() {
     const form = document.getElementById('leadMagnetForm');
     if (!form) return;
@@ -281,7 +309,8 @@ function initLeadMagnetForm() {
                         <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#06b6d4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="9 12 11 14 15 10"/></svg>
                         <h2>Gotowe.</h2>
                         <p>Materiał za chwilę trafi na <strong class="lm-success-email"></strong> — sprawdź skrzynkę (i folder spam, gdyby nie dotarł).</p>
-                        <p class="lm-success-sub">Masz konkretny proces do omówienia? <a href="/uslugi">Przejdź do usług →</a></p>
+                        <p>Nie dotarł? <a href="${LM_PDF_URL}" download>Pobierz PDF bezpośrednio</a>.</p>
+                        <p class="lm-success-sub">Masz konkretny proces do omówienia? <a href="/uslugi#contact">Opisz go →</a></p>
                     </div>
                 `;
                 const emailSlot = wrap.querySelector('.lm-success-email');
@@ -298,9 +327,12 @@ function initLeadMagnetForm() {
                     const p = document.createElement('p');
                     p.className = 'lm-error';
                     p.style.cssText = 'color:#dc2626;margin-top:.75rem;font-size:.9rem;';
-                    p.textContent = 'Coś poszło nie tak. Spróbuj ponownie lub napisz bezpośrednio na wyszynski.k@onet.pl.';
                     wrap.appendChild(p);
                 }
+                const errorEl = wrap.querySelector('.lm-error');
+                errorEl.textContent = /already sent/.test(err.message)
+                    ? 'Checklista została już wysłana na ten adres w ciągu ostatnich 15 minut. Sprawdź skrzynkę (także spam).'
+                    : 'Coś poszło nie tak. Spróbuj ponownie lub napisz bezpośrednio na wyszynski.k@onet.pl.';
             }
         }
     });

@@ -2592,6 +2592,118 @@ ul.card-features {
     margin: 0;
 }
 
+/* Interaktywna checklista: cała karta zaznacza checkbox (label rozciągnięty przez ::after) */
+.lm-section-title {
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--color-text-primary);
+    margin: 0 0 6px;
+}
+
+.lm-section-desc {
+    font-size: 0.9rem;
+    color: var(--color-text-light);
+    margin: 0 0 20px;
+}
+
+.lm-point {
+    position: relative;
+}
+
+.lm-check {
+    flex-shrink: 0;
+    width: 22px;
+    height: 22px;
+    margin: 1px 0 0;
+    accent-color: var(--color-brand-strong);
+    cursor: pointer;
+    position: relative;
+    z-index: 1;
+}
+
+.lm-check:focus-visible {
+    outline: 3px solid var(--color-brand-strong);
+    outline-offset: 2px;
+}
+
+.lm-point label.lm-point-num {
+    cursor: pointer;
+}
+
+.lm-point label.lm-point-num::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 12px;
+}
+
+.lm-point:has(.lm-check:checked) {
+    border-color: var(--color-brand-strong);
+    background: rgba(6,182,212,0.06);
+}
+
+.lm-result {
+    margin: -28px 0 0;
+    padding: 20px 24px;
+    border-left: 4px solid var(--color-brand-strong);
+    background: #f8fafc;
+    border-radius: 8px;
+}
+
+.lm-result-count {
+    font-size: 0.85rem;
+    color: var(--color-text-light);
+    margin: 0 0 4px;
+}
+
+.lm-result-count strong {
+    font-size: 1.4rem;
+    color: var(--color-text-primary);
+}
+
+.lm-result-text {
+    font-size: 0.95rem;
+    color: var(--color-text-primary);
+    margin: 0;
+    line-height: 1.6;
+}
+
+/* Przykład z praktyki */
+.lm-proof {
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+    padding: 28px 36px;
+    margin-bottom: 36px;
+}
+
+.lm-proof-title {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--color-text-primary);
+    margin: 0 0 8px;
+}
+
+.lm-proof p {
+    font-size: 0.9rem;
+    color: var(--color-text-light);
+    line-height: 1.6;
+    margin: 0 0 12px;
+}
+
+.lm-proof .lm-proof-stat {
+    color: var(--color-text-primary);
+}
+
+.lm-proof .lm-proof-stat strong {
+    font-size: 1.25rem;
+    margin-right: 6px;
+}
+
+.lm-proof a {
+    color: var(--color-text-accent);
+    font-weight: 600;
+}
+
 /* Form block */
 .lm-form-wrap {
     background: #f8fafc;
@@ -2759,6 +2871,9 @@ ul.card-features {
     }
     .lm-point {
         padding: 18px 16px;
+    }
+    .lm-proof {
+        padding: 24px 20px;
     }
 }
 
