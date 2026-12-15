@@ -1765,3 +1765,21 @@ sekcji, bez nagłówka strony: desktop 872×423 (25,9 KiB, było 872×492 / 10,5
 
 Odrzucone przez Karola (2026-12-15): odtworzone mockupy brandingu w #09003C („zbyt fioletowe”) oraz
 reszta zmian z tej rundy. Mockupy w `mockups/` i zrzuty „Projekty graficzne” bez zmian.
+## Runda PROJEKTY GRAFICZNE — sekcja bez zwijania, karty jak w głównym gridzie (2026-12-15)
+
+Prośba Karola: „wyciągnij projekty archiwalne, przerób na projekty graficzne”, „skasuj ich zwinięcie, mają
+być jak te pierwsze projekty”.
+
+- `/portfolio`: usunięte `<details>`/„Starsze prace graficzne (3)”; nowy podtytuł „Logo, identyfikacja
+  wizualna, druk i opakowania.” (bez „starsze… dla pełnego obrazu”). Grid `portfolio-new-grid` i ten sam
+  kontener co główna sekcja; karty z opisem i 3 cechami (treść na podstawie meta description case studies).
+- `portfolio.css`: usunięte reguły `.archive-details`, `.archive-summary`, `.archive-grid*` i mniejszy
+  rozmiar tytułu; `portfolio.js`: usunięty licznik `.archive-count`. `id="design-archive"` zostaje
+  (stabilny anchor).
+- KW-Design: nowe zrzuty sekcji (desktop 872×679, mobile 216×1292, bez nałożonego nagłówka strony),
+  podpis bez „(starsze prace graficzne)”.
+- Karol (2026-12-15, 20:57): karta Vistula Toastmasters Leaders przeniesiona z głównego gridu do „Projekty
+  graficzne” (pierwsza). Zrzuty sekcji w KW-Design odświeżone (desktop 872×1130, mobile 216×1660).
+- Kolejność kart w „Projekty graficzne” (Karol): kwyszynski, Vistula, Voucher, Sir Roger.
+- Karol (21:00): karta kwyszynski przeniesiona do głównego gridu (stron i aplikacji), ostatnia po Power of Mind. „Projekty graficzne”: Vistula, Voucher, Sir Roger. Nowy zrzut hover karty (788×1474).
+- Karol (21:02): karta kwyszynski = „Strona WWW · Branding”, opis o stronie (HTML/CSS/JS bez frameworków), cechy HTML/CSS/JS, Logo i księga znaku, Dostępność WCAG.

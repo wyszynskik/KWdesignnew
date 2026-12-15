@@ -4,11 +4,6 @@ document.addEventListener('DOMContentLoaded', () => {
     yearSpan.textContent = new Date().getFullYear();
   }
 
-  const archiveCount = document.querySelector('.archive-count');
-  if (archiveCount) {
-    archiveCount.textContent = document.querySelectorAll('.archive-grid .portfolio-new-card').length;
-  }
-
   // Obsługa menu (hamburger) — wspólna dla całej witryny, assets/js/nav.js.
 
   // Wariant hover zdjecia hero: zero fetchu na dotyku (brak hover), prefetch
