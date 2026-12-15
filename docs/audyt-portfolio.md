@@ -1751,7 +1751,7 @@ dopasowane do aktualnych nazw sekcji („O mnie", „Projekty graficzne") i tre�
 | 1440 | standalone 2 + 1 | 3 w rzędzie |
 | 1280 | viewer: karty poza ramką | 3 w rzędzie, w ramce |
 | 1100 / 1024 | 3 | 3 |
-| 900 / 768 / 600 / 390 | 1 (768) / 3 ściśnięte (900) | 1 kolumna |
+| 900 / 768 / 600 / 390 | 768 i 390: 1 kolumna (900 nie mierzone) | 1 kolumna |
 
 Żadna karta nie wychodzi poza `.kwcs-result` na 8 szerokościach (1440…390).
 
