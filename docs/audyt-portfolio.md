@@ -1765,3 +1765,16 @@ sekcji, bez nagłówka strony: desktop 872×423 (25,9 KiB, było 872×492 / 10,5
 
 Odrzucone przez Karola (2026-12-15): odtworzone mockupy brandingu w #09003C („zbyt fioletowe”) oraz
 reszta zmian z tej rundy. Mockupy w `mockups/` i zrzuty „Projekty graficzne” bez zmian.
+## Runda PROJEKTY GRAFICZNE — sekcja bez zwijania, karty jak w głównym gridzie (2026-12-15)
+
+Prośba Karola: „wyciągnij projekty archiwalne, przerób na projekty graficzne”, „skasuj ich zwinięcie, mają
+być jak te pierwsze projekty”.
+
+- `/portfolio`: usunięte `<details>`/„Starsze prace graficzne (3)”; nowy podtytuł „Logo, identyfikacja
+  wizualna, druk i opakowania.” (bez „starsze… dla pełnego obrazu”). Grid `portfolio-new-grid` i ten sam
+  kontener co główna sekcja; karty z opisem i 3 cechami (treść na podstawie meta description case studies).
+- `portfolio.css`: usunięte reguły `.archive-details`, `.archive-summary`, `.archive-grid*` i mniejszy
+  rozmiar tytułu; `portfolio.js`: usunięty licznik `.archive-count`. `id="design-archive"` zostaje
+  (stabilny anchor).
+- KW-Design: nowe zrzuty sekcji (desktop 872×679, mobile 216×1292, bez nałożonego nagłówka strony),
+  podpis bez „(starsze prace graficzne)”.
