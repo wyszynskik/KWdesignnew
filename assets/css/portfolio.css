@@ -1,56 +1,14 @@
-/* === Design Archive (Tier 2 — poza głównym gridem, celowo skromniejsze) === */
+/* === Projekty graficzne (osobna sekcja pod głównym gridem) === */
 .archive-section {
     padding: var(--space-16, 4rem) 0 var(--space-16, 4rem);
 }
 
 .archive-section .archive-title {
-    font-size: 1.75rem;
     margin-bottom: 0.5rem;
 }
 
 .archive-section .archive-note {
     margin-bottom: var(--space-10, 2.5rem);
-}
-
-.archive-details {
-    max-width: 1040px;
-    margin: 0 auto;
-}
-
-.archive-summary {
-    cursor: pointer;
-    font-weight: 600;
-    font-size: 0.95rem;
-    color: var(--color-text-accent);
-    padding: 12px 0;
-    width: fit-content;
-}
-
-.archive-details[open] .archive-summary {
-    margin-bottom: var(--space-6, 1.5rem);
-}
-
-.archive-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-    gap: 32px;
-    max-width: 1040px;
-    margin: 0 auto;
-    justify-content: center;
-}
-
-.archive-grid .card-image-wrapper {
-    padding: 12px;
-}
-
-.archive-grid .card-content {
-    padding: 16px 20px;
-    gap: 4px;
-}
-
-.archive-grid .card-title {
-    font-size: 1.15rem;
-    margin: 0 0 4px 0;
 }
 
 /* === PORTFOLIO PAGE - PREMIUM EDITION 2025 === */
@@ -312,7 +270,8 @@ body.portfolio-page #design-archive .section-subtitle {
   overflow: visible;
 }
 
-.portfolio-section .container {
+.portfolio-section .container,
+.archive-section .container {
   max-width: 1400px;
   margin: 0 auto;
   padding: 0 clamp(32px, 5vw, 60px);
