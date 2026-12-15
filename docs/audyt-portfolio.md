@@ -1781,3 +1781,4 @@ być jak te pierwsze projekty”.
 - Karol (2026-12-15, 20:57): karta Vistula Toastmasters Leaders przeniesiona z głównego gridu do „Projekty
   graficzne” (pierwsza). Zrzuty sekcji w KW-Design odświeżone (desktop 872×1130, mobile 216×1660).
 - Kolejność kart w „Projekty graficzne” (Karol): kwyszynski, Vistula, Voucher, Sir Roger.
+- Karol (21:00): karta kwyszynski przeniesiona do głównego gridu (stron i aplikacji), ostatnia po Power of Mind. „Projekty graficzne”: Vistula, Voucher, Sir Roger. Nowy zrzut hover karty (788×1474).
