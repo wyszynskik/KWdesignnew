@@ -1734,3 +1734,25 @@ dopasowane do aktualnych nazw sekcji („O mnie", „Projekty graficzne") i tre�
 - **Index/portfolio używają własnych kolorów** (rdzawy akcent hero, niebieski eyebrow, teal przyciski) —
   poza zakresem (kolory innych stron). Zrzuty pokazują stan faktyczny. Przyciski CTA w case study
   CELOWO zostają teal (decyzja Karola).
+
+## Runda NARZĘDZIE — działający PDF i interaktywna checklista na /narzedzie (2026-12-15)
+
+**Diagnoza:** `assets/pdf/7-sygnalow-automatyzacja.pdf` nigdy nie trafił do repo (tylko `.gitkeep`).
+`handleLeadMagnet()` w GAS dostawał 404, mail wychodził bez załącznika, link zapasowy w mailu też 404.
+Strona pokazywała sukces. Dodatkowo teaser na `/` obiecywał „bez podawania e-maila”, a polityka
+prywatności (pkt 6) mówiła, że serwis nie oferuje materiałów za e-mail.
+
+**Decyzja Karola:** wariant B — formularz e-mail zostaje, PDF dostarczany mailem.
+
+- `assets/pdf/7-sygnalow-automatyzacja.pdf` (A4, 2 strony) generowany przez `npm run pdf`
+  (`scripts/build-pdf.js`): 7 sygnałów czytane z `narzedzie.html` (jedno źródło treści), szablon
+  `scripts/pdf/checklista.html`. Po zmianie treści punktów: `npm run pdf` i commit PDF.
+- `/narzedzie`: checkboxy przy sygnałach (cała karta klikalna), licznik i werdykt (0 / 1–2 / 3–4 / 5–7),
+  sekcja „Jak to wygląda w praktyce” (60 → 5 min), w sukcesie zapasowy link do PDF, osobny komunikat
+  przy limicie 15 min z GAS.
+- `/`: teaser bez obietnicy „bez e-maila”. Polityka prywatności: pkt 2 i nowy pkt 6 (checklista PDF).
+- `gas/contact-form.gs` bez zmian (działa po pojawieniu się PDF pod `PDF_URL`).
+
+**Weryfikacja:** axe = 0 na `/`, `/narzedzie`, `/polityka-prywatnosci` (1440 i 390). Formularz
+z mockiem GAS: pusty e-mail → błąd pola, SUCCESS → sukces z linkiem PDF, limit → komunikat o limicie,
+inny błąd → komunikat ogólny. Lighthouse nieuruchomiony w kontenerze.
