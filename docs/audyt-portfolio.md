@@ -1780,3 +1780,4 @@ być jak te pierwsze projekty”.
   podpis bez „(starsze prace graficzne)”.
 - Karol (2026-12-15, 20:57): karta Vistula Toastmasters Leaders przeniesiona z głównego gridu do „Projekty
   graficzne” (pierwsza). Zrzuty sekcji w KW-Design odświeżone (desktop 872×1130, mobile 216×1660).
+- Kolejność kart w „Projekty graficzne” (Karol): kwyszynski, Vistula, Voucher, Sir Roger.
