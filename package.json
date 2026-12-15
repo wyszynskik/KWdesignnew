@@ -22,6 +22,7 @@
     "sync:check": "node scripts/sync-partials.js --check && node scripts/sync-aktualnosci.js --check",
     "sitemap": "node scripts/update-sitemap.js",
     "sitemap:check": "node scripts/update-sitemap.js --check",
+    "pdf": "node scripts/build-pdf.js",
     "verify:cad": "node scripts/verify_cad.js",
     "verify:phase2": "node scripts/verify_phase2.js",
     "verify:razdwa": "node scripts/verify_razdwa.js",

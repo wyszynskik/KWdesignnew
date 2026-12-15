@@ -79,65 +79,77 @@
                 <div class="lm-body">
 
                     <section aria-labelledby="signals-title">
-                    <h2 id="signals-title" class="visually-hidden">Sprawdź sygnały w swoim procesie</h2>
+                    <h2 id="signals-title" class="lm-section-title">Zaznacz, co pasuje do Twojego procesu</h2>
+                    <p class="lm-section-desc">Pomyśl o&nbsp;jednym procesie, np. wycenie, zamówieniu albo raporcie.</p>
                     <ul class="lm-points">
                         <li class="lm-point">
-                            <span class="lm-point-num">01</span>
+                            <input type="checkbox" class="lm-check" id="sig_01" aria-labelledby="sig_01_t">
+                            <label for="sig_01" class="lm-point-num">01</label>
                             <div class="lm-point-text">
-                                <h3>Robisz to samo więcej niż trzy razy w tygodniu — i za każdym razem od nowa.</h3>
+                                <h3 id="sig_01_t">Robisz to samo więcej niż trzy razy w tygodniu — i za każdym razem od nowa.</h3>
                                 <p>Brak szablonu lub narzędzia to sygnał, że proces można skrócić albo zlecić automatowi.</p>
                             </div>
                         </li>
                         <li class="lm-point">
-                            <span class="lm-point-num">02</span>
+                            <input type="checkbox" class="lm-check" id="sig_02" aria-labelledby="sig_02_t">
+                            <label for="sig_02" class="lm-point-num">02</label>
                             <div class="lm-point-text">
-                                <h3>Błędy pojawiają się przy przepisywaniu danych między systemami.</h3>
+                                <h3 id="sig_02_t">Błędy pojawiają się przy przepisywaniu danych między systemami.</h3>
                                 <p>Kopiowanie ręczne między arkuszem, e-mailem i systemem to klasyczne miejsce na automatyczny przepływ danych między narzędziami.</p>
                             </div>
                         </li>
                         <li class="lm-point">
-                            <span class="lm-point-num">03</span>
+                            <input type="checkbox" class="lm-check" id="sig_03" aria-labelledby="sig_03_t">
+                            <label for="sig_03" class="lm-point-num">03</label>
                             <div class="lm-point-text">
-                                <h3>Wycena, raport lub zamówienie zajmuje za dużo czasu, bo każdy robi to inaczej.</h3>
+                                <h3 id="sig_03_t">Wycena, raport lub zamówienie zajmuje za dużo czasu, bo każdy robi to inaczej.</h3>
                                 <p>Brak ustandaryzowanego narzędzia oznacza, że czas i jakość zależą od konkretnej osoby — nie od procesu.</p>
                             </div>
                         </li>
                         <li class="lm-point">
-                            <span class="lm-point-num">04</span>
+                            <input type="checkbox" class="lm-check" id="sig_04" aria-labelledby="sig_04_t">
+                            <label for="sig_04" class="lm-point-num">04</label>
                             <div class="lm-point-text">
-                                <h3>Nowa osoba długo uczy się, jak wykonać ten sam proces.</h3>
+                                <h3 id="sig_04_t">Nowa osoba długo uczy się, jak wykonać ten sam proces.</h3>
                                 <p>Jeśli proces żyje w głowach, a nie w systemie, każda zmiana w zespole resetuje sprawność operacyjną.</p>
                             </div>
                         </li>
                         <li class="lm-point">
-                            <span class="lm-point-num">05</span>
+                            <input type="checkbox" class="lm-check" id="sig_05" aria-labelledby="sig_05_t">
+                            <label for="sig_05" class="lm-point-num">05</label>
                             <div class="lm-point-text">
-                                <h3>Dane żyją w plikach, mailach i notatkach — a nie w jednym miejscu.</h3>
+                                <h3 id="sig_05_t">Dane żyją w plikach, mailach i notatkach — a nie w jednym miejscu.</h3>
                                 <p>Rozproszenie danych to objaw braku przepływu. Automatyzacja zaczyna się od spięcia źródeł.</p>
                             </div>
                         </li>
                         <li class="lm-point">
-                            <span class="lm-point-num">06</span>
+                            <input type="checkbox" class="lm-check" id="sig_06" aria-labelledby="sig_06_t">
+                            <label for="sig_06" class="lm-point-num">06</label>
                             <div class="lm-point-text">
-                                <h3>Masz poczucie, że to da się zrobić szybciej — ale nie wiesz od czego zacząć.</h3>
+                                <h3 id="sig_06_t">Masz poczucie, że to da się zrobić szybciej — ale nie wiesz od czego zacząć.</h3>
                                 <p>Wiesz, że proces można skrócić, ale nie masz kryteriów wyboru pierwszej zmiany.</p>
                             </div>
                         </li>
                         <li class="lm-point">
-                            <span class="lm-point-num">07</span>
+                            <input type="checkbox" class="lm-check" id="sig_07" aria-labelledby="sig_07_t">
+                            <label for="sig_07" class="lm-point-num">07</label>
                             <div class="lm-point-text">
-                                <h3>Zespół regularnie traci czas na znanym zadaniu, ale nikt nie jest właścicielem usprawnienia.</h3>
+                                <h3 id="sig_07_t">Zespół regularnie traci czas na znanym zadaniu, ale nikt nie jest właścicielem usprawnienia.</h3>
                                 <p>Problem jest znany, ale nikt go nie rozwiązuje — zwykle brakuje właściciela zadania, nie świadomości problemu.</p>
                             </div>
                         </li>
                     </ul>
+                    <div class="lm-result" id="lm_result" aria-live="polite" hidden>
+                        <p class="lm-result-count"><strong id="lm_result_count">0</strong> z&nbsp;7 sygnałów</p>
+                        <p class="lm-result-text" id="lm_result_text">Zaznacz sygnały, które pasują do Twojego procesu.</p>
+                    </div>
                     </section>
 
                     <!-- Form block -->
                     <div class="lm-form-wrap" aria-live="polite">
                         <div class="lm-form-header">
                             <h2 class="lm-form-title">Zapisz tę checklistę jako PDF</h2>
-                            <p class="lm-form-desc">Podaj e-mail — wyślę Ci tę checklistę w PDF, żeby łatwo było do niej wrócić albo przejść po punktach z zespołem.</p>
+                            <p class="lm-form-desc">Podaj e-mail — wyślę Ci tę checklistę w&nbsp;PDF, żeby łatwo było do niej wrócić albo przejść po punktach z&nbsp;zespołem. W&nbsp;PDF dodatkowo: jak czytać wynik, od czego zacząć w&nbsp;3&nbsp;krokach i&nbsp;miejsce na notatki.</p>
                         </div>
                         <form id="leadMagnetForm" class="lm-form" novalidate>
                             <label for="lm_email" class="lm-label">Adres e-mail</label>
@@ -162,6 +174,14 @@
                     </div>
 
                 </div>
+
+                <!-- Przykład z praktyki -->
+                <aside class="lm-proof" aria-labelledby="lm-proof-title">
+                    <h2 id="lm-proof-title" class="lm-proof-title">Jak to wygląda w&nbsp;praktyce</h2>
+                    <p>Drukarnia liczyła każdą wycenę ręcznie, a&nbsp;najtrudniejsze zlecenia nawet godzinę. Po wdrożeniu kalkulatora najtrudniejsza wycena trwa ok. 5&nbsp;minut.</p>
+                    <p class="lm-proof-stat"><strong>60 → 5 min</strong> najtrudniejsza wycena</p>
+                    <a href="/portfolio#RazDwa">Zobacz, jak to zrobiłem →</a>
+                </aside>
 
                 <!-- Back link -->
                 <p class="lm-back">
