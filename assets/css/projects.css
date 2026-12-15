@@ -2005,145 +2005,6 @@ body.lightbox-open {
 }
 
 /* ==========================================================================
-   UI DESIGN SYSTEM SECTION  (.kwcs-ui-system)
-   Reusable across all case studies — project colors via CSS custom props:
-   --ui-primary, --ui-secondary, --ui-primary-hover, --ui-primary-active,
-   --ui-bg-light, --ui-font-heading, --ui-font-body
-   ========================================================================== */
-
-.kwcs-ui-system {
-  background: #f8fafc;
-  border-top: 1px solid #e2e8f0;
-}
-
-.kwcs-ui-system h2 {
-  text-align: center;
-  font-family: var(--font-heading, serif);
-  font-size: clamp(1.75rem, 4vw, 2.5rem);
-  color: var(--color-text-primary);
-  margin-bottom: 0.5rem;
-}
-
-.ui-system-intro {
-  text-align: center;
-  color: var(--color-text-subtle);
-  font-size: 1rem;
-  max-width: 580px;
-  margin: 0 auto 3rem;
-  line-height: 1.7;
-}
-
-.ui-system-block {
-  background: #fff;
-  border: 1px solid #e2e8f0;
-  border-radius: 1.25rem;
-  padding: 2rem 2.5rem;
-  margin-bottom: 1.5rem;
-}
-
-.ui-block-title {
-  font-size: 0.7rem;
-  font-weight: 700;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--color-text-accent);
-  margin-bottom: 1.5rem;
-  padding-bottom: 0.75rem;
-  border-bottom: 1px solid #f1f5f9;
-  display: block;
-  font-family: inherit;
-}
-
-/* ── Color palette ────────────────────── */
-.ui-color-grid {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 1.25rem;
-  align-items: flex-start;
-}
-
-.ui-swatch {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.4rem;
-}
-
-.ui-swatch-color {
-  width: 72px;
-  height: 72px;
-  border-radius: 0.875rem;
-  border: 1px solid rgba(0, 0, 0, 0.06);
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.07);
-}
-
-.ui-swatch-name {
-  font-size: 0.775rem;
-  font-weight: 600;
-  color: var(--color-text-body);
-  text-align: center;
-}
-
-.ui-swatch-hex {
-  font-size: 0.7rem;
-  font-family: 'Courier New', monospace;
-  color: var(--color-text-subtle);
-}
-
-/* ── Typography scale ─────────────────── */
-.ui-type-scale {
-  display: flex;
-  flex-direction: column;
-  gap: 0;
-}
-
-.ui-type-row {
-  display: flex;
-  align-items: baseline;
-  gap: 2rem;
-  padding: 1rem 0;
-  border-bottom: 1px solid #f1f5f9;
-}
-.ui-type-row:last-child { border-bottom: none; }
-
-.ui-type-meta {
-  min-width: 185px;
-  flex-shrink: 0;
-}
-
-.ui-type-label {
-  font-size: 0.7rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: var(--color-text-subtle);
-  display: block;
-  margin-bottom: 0.15rem;
-}
-
-.ui-type-spec {
-  font-size: 0.775rem;
-  color: var(--color-text-subtle);
-  font-family: 'Courier New', monospace;
-  display: block;
-}
-
-.ui-type-sample { color: var(--color-text-primary); line-height: 1.25; }
-.ui-type-sample.is-h1 { font-size: 2.5rem; font-weight: 700; font-family: var(--ui-font-heading, var(--font-heading, serif)); }
-.ui-type-sample.is-h2 { font-size: 1.875rem; font-weight: 700; font-family: var(--ui-font-heading, var(--font-heading, serif)); }
-.ui-type-sample.is-h3 { font-size: 1.25rem; font-weight: 600; }
-.ui-type-sample.is-body { font-size: 1rem; line-height: 1.7; color: var(--color-text-body); }
-.ui-type-sample.is-caption { font-size: 0.8125rem; color: var(--color-text-subtle); }
-
-@media (max-width: 640px) {
-  .ui-system-block { padding: 1.5rem; }
-  .ui-type-row { flex-direction: column; gap: 0.25rem; }
-  .ui-type-meta { min-width: unset; }
-  .ui-type-sample.is-h1 { font-size: 1.75rem; }
-  .ui-type-sample.is-h2 { font-size: 1.375rem; }
-}
-
-/* ==========================================================================
    CONTRIBUTION SECTION  (.kwcs-contribution)
    Shows explicit designer/PM role breakdown per project
    ========================================================================== */
@@ -3197,9 +3058,9 @@ body.lightbox-open .razdwa-chapter-rail { display: none; }
 
 /* ========================================
    #CASE-VOUCHER-MAGDY — layout: kompensacja fixed railu (spis rozdziałów)
-   Analogicznie do #case-sir-roger. Trzy sekcje mają kolorowe tło i wymagają
-   kompensacji full-bleed: .kwcs-logo-section (gradient), .kwcs-contribution
-   (gradient), .kwcs-ui-system (#f8fafc).
+   Analogicznie do #case-sir-roger. Dwie sekcje mają kolorowe tło i wymagają
+   kompensacji full-bleed: .kwcs-logo-section (gradient) i .kwcs-contribution
+   (gradient).
    ======================================== */
 #case-voucher-magdy {
   max-width: none !important;
@@ -3210,8 +3071,7 @@ body.lightbox-open .razdwa-chapter-rail { display: none; }
 @media (min-width: 1280px) {
   #case-voucher-magdy { padding-left: 216px; padding-right: 216px; --wrap-max: 1240px; }
   #case-voucher-magdy > .kwcs-logo-section,
-  #case-voucher-magdy > .kwcs-contribution,
-  #case-voucher-magdy > .kwcs-ui-system {
+  #case-voucher-magdy > .kwcs-contribution {
     margin-left: -216px;
     margin-right: -216px;
     padding-left: calc(216px + 1rem);
@@ -3221,8 +3081,7 @@ body.lightbox-open .razdwa-chapter-rail { display: none; }
 @media (min-width: 1101px) and (max-width: 1279px) {
   #case-voucher-magdy { padding-left: 184px; padding-right: 184px; --wrap-max: 1120px; }
   #case-voucher-magdy > .kwcs-logo-section,
-  #case-voucher-magdy > .kwcs-contribution,
-  #case-voucher-magdy > .kwcs-ui-system {
+  #case-voucher-magdy > .kwcs-contribution {
     margin-left: -184px;
     margin-right: -184px;
     padding-left: calc(184px + 1rem);
@@ -3231,6 +3090,72 @@ body.lightbox-open .razdwa-chapter-rail { display: none; }
 }
 @media (max-width: 1100px) {
   #case-voucher-magdy { padding-left: 0; }
+}
+
+/* Hero Vouchera: mockup wypełnia cały kadr (szare tło zdjęcia), więc przy
+   pełnej szerokości kolumny wyglądał na większy niż hero innych projektów. */
+#case-voucher-magdy .kwcs-hero-body .hero-image {
+  display: flex;
+  justify-content: center;
+}
+#case-voucher-magdy .kwcs-hero-body .hero-image .cover {
+  display: block;
+  width: 100%;
+  max-width: 480px;
+  height: auto;
+  border-radius: 14px;
+}
+
+/* Hero Sir Roger: jedyny plik logo ma 229 px — w viewerze był rozciągany do
+   590–650 px (rozmyty), standalone stał w naturalnym rozmiarze. Jeden rozmiar
+   w obu widokach, wyśrodkowany obok chipów. */
+#case-sir-roger .kwcs-hero-body .hero-image {
+  display: flex;
+  justify-content: center;
+  align-self: center;
+}
+#case-sir-roger .kwcs-hero-body .hero-image .cover {
+  display: block;
+  width: 100%;
+  max-width: 300px;
+  height: auto;
+  border-radius: 12px;
+  box-shadow: 0 16px 40px -24px rgba(15, 23, 42, 0.35);
+}
+
+/* Rezultat (Voucher, Sir Roger): portfolio.css robi z .kwcs-result flex,
+   a .result-cards ma minmax(280px) — w viewerze karty wychodziły poza ramkę,
+   standalone dawały układ 2 + 1. Stałe 3 kolumny, które się kurczą (minmax 0),
+   ≤ 900 px jedna kolumna. */
+#case-voucher-magdy .kwcs-result,
+#case-sir-roger .kwcs-result {
+  display: block;
+  max-width: 1100px;
+}
+#case-voucher-magdy .result-cards,
+#case-sir-roger .result-cards {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem;
+  max-width: none;
+}
+#case-voucher-magdy .result-card,
+#case-sir-roger .result-card {
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+@media (max-width: 900px) {
+  #case-voucher-magdy .result-cards,
+  #case-sir-roger .result-cards {
+    grid-template-columns: 1fr;
+    max-width: 560px;
+  }
+}
+@media (max-width: 480px) {
+  #case-voucher-magdy .kwcs-result,
+  #case-sir-roger .kwcs-result {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
 }
 
 /* Rezultat bez pływającej karty — zdejmujemy tło/radius/shadow/max-width,
