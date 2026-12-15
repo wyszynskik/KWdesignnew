@@ -1782,3 +1782,4 @@ być jak te pierwsze projekty”.
   graficzne” (pierwsza). Zrzuty sekcji w KW-Design odświeżone (desktop 872×1130, mobile 216×1660).
 - Kolejność kart w „Projekty graficzne” (Karol): kwyszynski, Vistula, Voucher, Sir Roger.
 - Karol (21:00): karta kwyszynski przeniesiona do głównego gridu (stron i aplikacji), ostatnia po Power of Mind. „Projekty graficzne”: Vistula, Voucher, Sir Roger. Nowy zrzut hover karty (788×1474).
+- Karol (21:02): karta kwyszynski = „Strona WWW · Branding”, opis o stronie (HTML/CSS/JS bez frameworków), cechy HTML/CSS/JS, Logo i księga znaku, Dostępność WCAG.
