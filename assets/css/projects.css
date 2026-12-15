@@ -3106,6 +3106,23 @@ body.lightbox-open .razdwa-chapter-rail { display: none; }
   border-radius: 14px;
 }
 
+/* Hero Sir Roger: jedyny plik logo ma 229 px — w viewerze był rozciągany do
+   590–650 px (rozmyty), standalone stał w naturalnym rozmiarze. Jeden rozmiar
+   w obu widokach, wyśrodkowany obok chipów. */
+#case-sir-roger .kwcs-hero-body .hero-image {
+  display: flex;
+  justify-content: center;
+  align-self: center;
+}
+#case-sir-roger .kwcs-hero-body .hero-image .cover {
+  display: block;
+  width: 100%;
+  max-width: 300px;
+  height: auto;
+  border-radius: 12px;
+  box-shadow: 0 16px 40px -24px rgba(15, 23, 42, 0.35);
+}
+
 /* Rezultat (Voucher, Sir Roger): portfolio.css robi z .kwcs-result flex,
    a .result-cards ma minmax(280px) — w viewerze karty wychodziły poza ramkę,
    standalone dawały układ 2 + 1. Stałe 3 kolumny, które się kurczą (minmax 0),
