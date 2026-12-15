@@ -3092,6 +3092,55 @@ body.lightbox-open .razdwa-chapter-rail { display: none; }
   #case-voucher-magdy { padding-left: 0; }
 }
 
+/* Hero Vouchera: mockup wypełnia cały kadr (szare tło zdjęcia), więc przy
+   pełnej szerokości kolumny wyglądał na większy niż hero innych projektów. */
+#case-voucher-magdy .kwcs-hero-body .hero-image {
+  display: flex;
+  justify-content: center;
+}
+#case-voucher-magdy .kwcs-hero-body .hero-image .cover {
+  display: block;
+  width: 100%;
+  max-width: 480px;
+  height: auto;
+  border-radius: 14px;
+}
+
+/* Rezultat (Voucher, Sir Roger): portfolio.css robi z .kwcs-result flex,
+   a .result-cards ma minmax(280px) — w viewerze karty wychodziły poza ramkę,
+   standalone dawały układ 2 + 1. Stałe 3 kolumny, które się kurczą (minmax 0),
+   ≤ 900 px jedna kolumna. */
+#case-voucher-magdy .kwcs-result,
+#case-sir-roger .kwcs-result {
+  display: block;
+  max-width: 1100px;
+}
+#case-voucher-magdy .result-cards,
+#case-sir-roger .result-cards {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem;
+  max-width: none;
+}
+#case-voucher-magdy .result-card,
+#case-sir-roger .result-card {
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+@media (max-width: 900px) {
+  #case-voucher-magdy .result-cards,
+  #case-sir-roger .result-cards {
+    grid-template-columns: 1fr;
+    max-width: 560px;
+  }
+}
+@media (max-width: 480px) {
+  #case-voucher-magdy .kwcs-result,
+  #case-sir-roger .kwcs-result {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+}
+
 /* Rezultat bez pływającej karty — zdejmujemy tło/radius/shadow/max-width,
    żeby sekcja była pełnowymiarowa i centrowała treść w tej samej kolumnie
    .wrap co reszta sekcji (spójne wyśrodkowanie). text-align:center zostaje.
