@@ -1648,3 +1648,89 @@ Gałąź `claude/project-thread-x0c90l` od `origin/main` (`3a16b82`). Jeden PR, 
 - /uslugi „0 zł za serwer” zamiast „0 zł kosztów stałych utrzymania”; FAQ /naklad „Co obejmuje abonament?” zgodnie z tekstem zatwierdzonym przez Karola (aplikacja na koncie klienta, abonament = aktualizacje i wsparcie).
 - Kontrast: aktywny link menu w przewiniętym nagłówku na desktopie miał 4,18:1 (błąd istniejący na main, wychodził w axe dopiero po przewinięciu). Tło `.header.scrolled` 0,88 → 0,94 krycia (≈4,9:1).
 - Wyniki: axe = 0 (/, /uslugi, /naklad, /portfolio; 1366 i 390, po przewinięciu całej strony).
+
+---
+
+## Runda: KW-Design — kolor marki #09003C + reshoot zrzutów (2026-12-14)
+
+Gałąź `feat/kw-design-kolor-marki-zrzuty`, po rebase na świeży `origin/main` = `0e6cc63`
+(zawiera PR 177 oraz #180 — ten ostatni dotknął wyłącznie `sitemap.xml`). Commity (SHA po rebase,
+zmienią się przy squash/rebase-merge):
+`18f97d3` (kolor+teksty), `f427ac7` (8 zrzutów+wymiary), `df5df43` (podpisy/alt/lead),
+`96a4eea` (ten raport), `7928f1d` (sitemap `<lastmod>`), `f094beb` (wyniki Lighthouse) + commit
+porządkujący SHA w tym raporcie.
+
+**Uwaga nt. sitemap:** `<lastmod>` wyliczany jest z daty commita pliku (`git log -1 --format=%cs`).
+Po squash/rebase-merge albo rebase w innym dniu daty się zmieniają — trzeba wtedy ponownie puścić
+`npm run sitemap` i zacommitować (po scaleniu PR 177 wymagało to osobnego PR #180).
+
+**„Final subagent audit" z briefu NIE był uruchamiany.** Zamiast niego wykonano literalny scope-check:
+`git diff --stat origin/main...HEAD` = tylko `KW-Design.html`, `projects.css`, 8× webp,
+`audyt-portfolio.md`, `sitemap.xml`; `git diff -U0 … projects.css` = wszystkie hunki w bloku
+`#case-KW-Design-pelne` (l. 3736+), zero reguł wspólnych / tokens / layout / partials / innych stron.
+
+### Co zrobiono
+**Kolor (tylko scope `#case-KW-Design-pelne`; tokens.css i reguły wspólne nietknięte):**
+- override tokenów akcentu na granat `#09003c`; `--color-text-accent-on-dark=#fff` (ciemne tła → biały akcent)
+- scoped override reguł wspólnych z hardkodem cyan/sky renderujących się w KW-Design:
+  `.section-divider::after`, `.ux-decision-box`/`.ux-context` border-left,
+  `.contribution-cell--solo` border-top, `.razdwa-chapter-link.is-active`, `.razdwa-summary` wash,
+  `.razdwa-quote`, `.kwcs-cta--ghost`
+- `theme-color` meta `#06b6d4` → `#09003C`
+- weryfikacja runtime-skanem hue: 0 niebieskich akcentów poza przyciskami CTA
+
+**Teksty o palecie:** Decyzja 2 „Czerń, biel i granat #09003C"; „Co dalej"; caption mockupu
+(usunięto „teal"); **l.544 „Niebieski akcent…" → granat — poza listą miejsc, wymuszone przez `grep=0`.**
+
+**Zrzuty (8 z 10 od nowa):** hero ×3, Projekty graficzne desktop/mobile, karta-hover (z NOWYM hero
+w thumbnailu — przechwycona po podmianie hero, zweryfikowana wizualnie), 2 stopki. Podpisy/alt/lead
+dopasowane do aktualnych nazw sekcji („O mnie", „Projekty graficzne") i treści.
+
+### Tabela zrzutów (rozmiar przed → po; wszystkie WebP)
+| plik | wymiary | przed B | po B | jakość |
+|---|---|---|---|---|
+| kwdesign-hero-1180w (LCP) | 1180×770 | 32776 | 27970 | q0.72 |
+| index-hero-desktop-872w | 872×569 | 21328 | 23550 | q0.8 |
+| index-hero-mobile-272w | 272×660 | 18206 | 18062 | q0.8 |
+| portfolio-archive-desktop-872w | 872×464 | 20872 | 18194 | q0.8 |
+| portfolio-archive-mobile-216w | 216×892 | 11880 | 13614 | q0.72 |
+| portfolio-archive-card-hover | 788×805 | 34890 | 27320 | q0.8 |
+| index-footer-872w | 872×208 | 5136 | 5820 | q0.72 |
+| portfolio-footer-872w | 872×208 | 4050 | 4616 | q0.4 |
+| **suma 8** | | 149138 | **139146 (−6.7%)** | |
+
+### Weryfikacja
+- `grep -in "niebiesk|teal|turkus|cyan|#06b6d4" projects/KW-Design.html` = **0**
+- lint (eslint+stylelint): 0 błędów (1 ostrzeżenie eslint w nietkniętym JS); sync:check OK
+- Playwright (standalone `/projects/KW-Design` + viewer `/portfolio#KW-Design`, @1440/@390):
+  14/14 obrazów naturalWidth>0, wymiary == atrybuty (brak CLS), brak poziomego scrolla, lightbox OK
+- **axe-core WCAG 2 A/AA = 0** na obu adresach × 1366/390
+- **Lighthouse mobile** (`lighthouse@12`, osobny cache poza repo, Chromium Playwrighta; serwer na
+  localhost, gałąź :8787 vs worktree `origin/main` :8788; **1 przebieg na stronę**, n=1) — porównanie:
+
+  | Metryka | main (0e6cc63) | gałąź | |
+  |---|---|---|---|
+  | Accessibility | 100 | **100** | cel ✓ |
+  | Performance | 87 | **87** | bez regresji ✓ |
+  | FCP | 2,9 s | 2,9 s | |
+  | LCP | 3,3 s | 3,3 s | |
+  | TBT | 0 ms | 0 ms | |
+  | CLS | 0,038 | 0,038 | |
+
+  A11y = 100 (0 błędów w audytach a11y Lighthouse), Performance identyczny — **brak regresji**.
+  (Wersja KW-Design na `origin/main` jest bajt w bajt równa bazie gałęzi: PR #180 zmienił tylko
+  `sitemap.xml`, więc baseline main = stan „przed" tej rundy. FCP/LCP ~2,9–3,3 s wynikają z symulowanego
+  throttlingu mobilnego Lighthouse, nie z regresji; rzeczywisty pomiar warto powtórzyć na produkcji.)
+
+### Do zrobienia przez ownera / ryzyka
+- **2 zrzuty „O mnie" (desktop/mobile) — NIESPEŁNIONY PUNKT DoD, Karol robi sam.** Sekcja urosła
+  (mobile 880→1574 px) + duży portret; uczciwy zrzut nie mieści się w budżecie +20% nawet przy q0.25.
+  Pliki `index-about-desktop-1440-872w.webp` i `index-about-mobile-390-416w.webp` NIEzmienione (stare).
+  Podpisy/alt/lead już opisują aktualną sekcję „O mnie" (zdjęcie + biografia) — więc **do czasu podmiany
+  przez Karola jest rozjazd podpis↔obraz na tych dwóch zrzutach** (podpis mówi „O mnie", obraz pokazuje
+  jeszcze starą sekcję „Kim jestem"). To nie kosmetyka — to niedomknięty punkt zakresu.
+- **Mockupy w teal do podmiany (grafiki Karola, poza zakresem):** `mockup-social-02-872w.webp` (post
+  „w palecie teal") i `mockup-brand-print` (ciemna wizytówka) — nadal turkusowe względem palety marki.
+- **Index/portfolio używają własnych kolorów** (rdzawy akcent hero, niebieski eyebrow, teal przyciski) —
+  poza zakresem (kolory innych stron). Zrzuty pokazują stan faktyczny. Przyciski CTA w case study
+  CELOWO zostają teal (decyzja Karola).
