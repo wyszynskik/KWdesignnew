@@ -1778,3 +1778,5 @@ być jak te pierwsze projekty”.
   (stabilny anchor).
 - KW-Design: nowe zrzuty sekcji (desktop 872×679, mobile 216×1292, bez nałożonego nagłówka strony),
   podpis bez „(starsze prace graficzne)”.
+- Karol (2026-12-15, 20:57): karta Vistula Toastmasters Leaders przeniesiona z głównego gridu do „Projekty
+  graficzne” (pierwsza). Zrzuty sekcji w KW-Design odświeżone (desktop 872×1130, mobile 216×1660).
