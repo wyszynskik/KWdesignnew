@@ -1692,9 +1692,22 @@ dopasowane do aktualnych nazw sekcji („O mnie", „Projekty graficzne") i tre�
 - Playwright (standalone `/projects/KW-Design` + viewer `/portfolio#KW-Design`, @1440/@390):
   14/14 obrazów naturalWidth>0, wymiary == atrybuty (brak CLS), brak poziomego scrolla, lightbox OK
 - **axe-core WCAG 2 A/AA = 0** na obu adresach × 1366/390
-- **Lighthouse: NIE uruchomiony lokalnie** — `npx` padł na uszkodzonym locku npm cache (ECOMPROMISED),
-  nie na stronie. Do potwierdzenia w CI/produkcji. Przesłanki: axe=0 (A11y), waga strony −6.7% i LCP
-  hero mniejszy (Performance bez spadku).
+- **Lighthouse mobile** (`lighthouse@12`, osobny cache poza repo, Chromium Playwrighta; serwer na
+  localhost, gałąź :8787 vs worktree `origin/main` :8788) — porównanie z main:
+
+  | Metryka | main (0e6cc63) | gałąź | |
+  |---|---|---|---|
+  | Accessibility | 100 | **100** | cel ✓ |
+  | Performance | 87 | **87** | bez regresji ✓ |
+  | FCP | 2,9 s | 2,9 s | |
+  | LCP | 3,3 s | 3,3 s | |
+  | TBT | 0 ms | 0 ms | |
+  | CLS | 0,038 | 0,038 | |
+
+  A11y = 100 (0 błędów w audytach a11y Lighthouse), Performance identyczny — **brak regresji**.
+  (Wersja KW-Design na `origin/main` jest bajt w bajt równa bazie gałęzi: PR #180 zmienił tylko
+  `sitemap.xml`, więc baseline main = stan „przed" tej rundy. FCP/LCP ~2,9–3,3 s wynikają z symulowanego
+  throttlingu mobilnego Lighthouse, nie z regresji; rzeczywisty pomiar warto powtórzyć na produkcji.)
 
 ### Do zrobienia przez ownera / ryzyka
 - **2 zrzuty „O mnie" (desktop/mobile) — Karol robi sam.** Sekcja urosła (mobile 880→1574 px) + duży
