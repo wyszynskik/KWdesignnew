@@ -1783,3 +1783,13 @@ być jak te pierwsze projekty”.
 - Kolejność kart w „Projekty graficzne” (Karol): kwyszynski, Vistula, Voucher, Sir Roger.
 - Karol (21:00): karta kwyszynski przeniesiona do głównego gridu (stron i aplikacji), ostatnia po Power of Mind. „Projekty graficzne”: Vistula, Voucher, Sir Roger. Nowy zrzut hover karty (788×1474).
 - Karol (21:02): karta kwyszynski = „Strona WWW · Branding”, opis o stronie (HTML/CSS/JS bez frameworków), cechy HTML/CSS/JS, Logo i księga znaku, Dostępność WCAG.
+
+## Runda NAKŁAD — raport PDF zamiast Dokumentu Odbiorowego (2026-12-28)
+
+„Dokument Odbiorowy” w aplikacji to protokół odbioru wdrożenia u Raz Dwa. Klient drukarni dostaje raport PDF,
+więc `/naklad` obiecywał coś, czego program nie robi.
+
+- `naklad.html`: raport PDF w pięciu miejscach (opis w JSON-LD, „Brzmi znajomo?”, nagłówek i punkt
+  w „Co jest w środku”, FAQ o szkoleniu).
+
+**Weryfikacja:** axe = 0 (1440 i 390), bez poziomego scrolla, `sync:check`, `sitemap:check` i lint OK.
