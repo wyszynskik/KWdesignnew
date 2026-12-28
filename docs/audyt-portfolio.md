@@ -1793,3 +1793,13 @@ więc `/naklad` obiecywał coś, czego program nie robi.
   w „Co jest w środku”, FAQ o szkoleniu).
 
 **Weryfikacja:** axe = 0 (1440 i 390), bez poziomego scrolla, `sync:check`, `sitemap:check` i lint OK.
+
+## Runda NAKŁAD — demo pod /demo (2026-12-28)
+
+- `demo/`: gotowy build z repo razdwa (`npm run build:demo`, PR razdwa #363). Fikcyjna drukarnia, wymyślone
+  ceny, bez zapisu zamówień, panel cen bez PIN-u, noindex. Nie edytować ręcznie.
+- `naklad.html`: „Otwórz demo” prowadzi do `/demo/` zamiast do aplikacji Raz Dwa.
+- `scripts/serve_kwdesign.js`: podgląd lokalny otwiera `index.html` w podkatalogach, tak jak GitHub Pages.
+
+**Weryfikacja:** axe = 0 na `/naklad` i `/demo/` (1440 i 390), Lighthouse Accessibility = 100 na obu.
+Demo nie wysyła żadnych żądań poza własną domenę.

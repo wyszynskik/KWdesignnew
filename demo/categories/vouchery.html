@@ -1,0 +1,140 @@
+<div class="category-view">
+    <div class="view-header">
+        <h2>Vouchery</h2>
+    </div>
+
+    <div class="calculator-form card">
+        <div class="form-group">
+            <label>Zadruk:</label>
+            <div class="toggle-group">
+                <label class="toggle-btn">
+                    <input type="radio" name="v-sides" value="single" checked>
+                    <span>Jednostronne</span>
+                </label>
+                <label class="toggle-btn">
+                    <input type="radio" name="v-sides" value="double">
+                    <span>Dwustronne</span>
+                </label>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label for="v-format">Format:</label>
+            <select id="v-format" class="form-control">
+                <option value="DL">DL</option>
+                <option value="A4" selected>A4</option>
+                <option value="A5">A5</option>
+                <option value="A6">A6</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="v-paper">Papier:</label>
+            <select id="v-paper" class="form-control">
+                <optgroup label="Kreda (standard)">
+                    <option value="kreda_130">130g Kreda</option>
+                    <option value="kreda_170">170g Kreda</option>
+                    <option value="kreda_200" selected>200g Kreda</option>
+                    <option value="kreda_250">250g Kreda</option>
+                    <option value="kreda_300">300g Kreda</option>
+                    <option value="kreda_350">350g Kreda</option>
+                </optgroup>
+                <optgroup label="Satyna">
+                    <option value="satyna_130">130g Satyna</option>
+                    <option value="satyna_170">170g Satyna</option>
+                    <option value="satyna_200">200g Satyna</option>
+                    <option value="satyna_250">250g Satyna</option>
+                    <option value="satyna_300">300g Satyna</option>
+                    <option value="satyna_350">350g Satyna</option>
+                </optgroup>
+                <optgroup label="Premium">
+                    <option value="modigliani">Modigliani</option>
+                </optgroup>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="v-qty">Ilość (szt):</label>
+            <input type="number" id="v-qty" class="form-control" min="1" step="1" placeholder="ilość" inputmode="numeric">
+            <div class="hint">Minimum 1 szt.</div>
+            <div id="v-qty-hint" class="ghost-hint"></div>
+        </div>
+
+        <div class="form-group">
+            <label style="display: flex; align-items: center; gap: 8px; cursor: pointer;">
+                <input type="checkbox" id="v-envelope-enabled">
+                Dodaj koperty
+            </label>
+        </div>
+
+        <div id="v-envelope-fields" class="form-group" style="display: none; margin-top: -4px; padding: 10px; border: 1px dashed #cfd8e3; border-radius: 8px; background: rgba(15, 23, 42, 0.02);">
+            <label for="v-envelope-type">Rodzaj koperty:</label>
+            <select id="v-envelope-type" class="form-control" style="margin-bottom: 8px;">
+                <option value="a">Koperta A</option>
+                <option value="b">Koperta B</option>
+                <option value="c">Koperta C</option>
+                <option value="d">Koperta D</option>
+                <option value="e">Koperta E</option>
+                <option value="f">Koperta F</option>
+                <option value="g">Koperta G</option>
+            </select>
+
+            <label for="v-envelope-qty">Ilość kopert (szt):</label>
+            <input type="number" id="v-envelope-qty" class="form-control" min="1" step="1" placeholder="ilość" inputmode="numeric">
+        </div>
+
+        <div class="form-group" data-region="options"></div>
+        <div class="form-actions">
+            <button id="v-add-to-cart" class="btn-success is-disabled" aria-disabled="true">DODAJ DO KOSZYKA</button>
+            <div id="v-add-to-cart-fallback-hint" class="ghost-hint"></div>
+        </div>
+    </div>
+
+    <div id="v-result-display" class="result-display card" style="display:none">
+        <div class="result-row total">
+            <span>SUMA ZA WSZYSTKO:</span>
+            <span id="v-total-price" class="price-value">-</span>
+        </div>
+        <hr>
+        <div class="result-row">
+            <span>Cena bazowa:</span>
+            <span id="v-base-price" class="price-unit">-</span>
+        </div>
+        <div id="v-modifiers-row" class="result-row" style="display: none;">
+            <span>Dopłaty:</span>
+            <span id="v-modifiers-total">-</span>
+        </div>
+        <div id="v-envelope-summary-row" class="result-row" style="display: none;">
+            <span id="v-envelope-summary-label">Koperty:</span>
+            <span id="v-envelope-summary-value">-</span>
+        </div>
+        <div id="v-tier-hint" class="hint" style="color: #555;"></div>
+        <div id="v-express-hint" class="express-hint" style="display: none;">
+            W tym dopłata EXPRESS +<span data-rate-key="modifier-express" data-rate-default="0.2">20</span>%
+        </div>
+        <div id="v-satin-hint" class="modifier-hint" style="display: none;">
+            W tym dopłata SATYNA +<span data-rate-key="modifier-satyna" data-rate-default="0.12">12</span>%
+        </div>
+        <div id="v-modigliani-hint" class="modifier-hint" style="display: none;">
+            W tym dopłata MODIGLIANI +<span data-rate-key="modifier-modigliani" data-rate-default="0.2">20</span>% od ceny satyny
+        </div>
+    </div>
+
+    <div id="v-breakdown-display" class="card" style="display: none; margin-top: 16px;">
+        <h3 style="margin: 0 0 12px 0; font-size: 16px;">Jak liczona jest cena</h3>
+        <div id="v-breakdown-lines" style="display: grid; gap: 8px; font-size: 14px; line-height: 1.45; color:#334155;"></div>
+    </div>
+
+    <div class="cennik-table pricing-legend">
+        <div class="legend-head">
+            <div>
+                <h4 id="v-legend-title">CENNIK VOUCHERY A4 jednostronne</h4>
+            </div>
+        </div>
+        <table>
+            <thead><tr><th>Ilość (szt)</th><th>Cena</th></tr></thead>
+            <tbody id="v-legend-rows"></tbody>
+        </table>
+    </div>
+</div>
+

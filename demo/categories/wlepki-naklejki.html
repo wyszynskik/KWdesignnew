@@ -1,0 +1,350 @@
+﻿<div class="category-view" id="wlepki-view">
+    <div class="view-header">
+        <h2>Wlepki / Naklejki</h2>
+    </div>
+
+    <div class="calculator-form card">
+        <div class="form-group">
+            <label for="wlepki-mode">Tryb wyceny:</label>
+            <select id="wlepki-mode" class="form-control">
+                <option value="m2">Wlepki / naklejki (m²)</option>
+                <option value="szt">Folia/Papier samoprzylepne (szt)</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="wlepki-group">Rodzaj:</label>
+            <select id="wlepki-group" class="form-control">
+                <option value="" disabled selected>— wybierz rodzaj —</option>
+            </select>
+            <div id="wlepki-group-hint" class="ghost-hint"></div>
+        </div>
+
+        <div class="form-group" id="wlepki-piece-group" style="display:none;">
+            <label for="wlepki-piece-table">Tabela sztukowa:</label>
+            <select id="wlepki-piece-table" class="form-control">
+                <option value="" disabled selected>— wybierz typ —</option>
+            </select>
+            <div id="wlepki-piece-table-hint" class="ghost-hint"></div>
+
+            <div id="wlepki-piece-paper-group" style="display:none; margin-top: 12px;">
+                <label>Wykończenie papieru:</label>
+                <div class="checkbox-group" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-top: 6px;">
+                    <label class="wlepki-option">
+                        <input type="checkbox" value="mat" class="wlepki-piece-paper wlepki-option-input">
+                        <span class="wlepki-option-text">Papier mat</span>
+                    </label>
+                    <label class="wlepki-option">
+                        <input type="checkbox" value="blysk" class="wlepki-piece-paper wlepki-option-input">
+                        <span class="wlepki-option-text">Papier błysk</span>
+                    </label>
+                </div>
+                <div id="wlepki-piece-paper-hint" class="ghost-hint"></div>
+            </div>
+
+            <div id="wlepki-piece-foil-group" style="display:none; margin-top: 12px;">
+                <label>Rodzaj folii:</label>
+                <div class="checkbox-group" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-top: 6px;">
+                    <label class="wlepki-option">
+                        <input type="checkbox" value="biala" class="wlepki-piece-foil wlepki-option-input">
+                        <span class="wlepki-option-text">Folia biała</span>
+                    </label>
+                    <label class="wlepki-option">
+                        <input type="checkbox" value="transparentna" class="wlepki-piece-foil wlepki-option-input">
+                        <span class="wlepki-option-text">Folia transparentna</span>
+                    </label>
+                </div>
+                <div id="wlepki-piece-foil-hint" class="ghost-hint"></div>
+            </div>
+
+            <label for="wlepki-piece-qty">Ilość (szt):</label>
+            <input type="number" id="wlepki-piece-qty" class="form-control" min="1" step="1" placeholder="ilość" inputmode="numeric">
+            <small class="form-text">Dostępne progi: 1-10, 15, 20, 25, 30 szt.</small>
+            <div id="wlepki-piece-qty-hint" class="ghost-hint"></div>
+        </div>
+
+        <div class="form-group" id="wlepki-area-foil-group" style="display:none;">
+            <label>Kolor folii:</label>
+            <div class="checkbox-group" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-top: 10px;">
+                <label class="wlepki-option">
+                    <input type="checkbox" value="biala" class="wlepki-area-foil wlepki-option-input">
+                    <span class="wlepki-option-text">Folia biała</span>
+                </label>
+                <label class="wlepki-option">
+                    <input type="checkbox" value="transparentna" class="wlepki-area-foil wlepki-option-input">
+                    <span class="wlepki-option-text">Folia transparentna</span>
+                </label>
+            </div>
+            <div id="wlepki-area-foil-hint" class="ghost-hint"></div>
+        </div>
+
+        <div class="form-group" id="wlepki-area-foil-finish-group" style="display:none;">
+            <label>Wykończenie folii:</label>
+            <div class="checkbox-group" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-top: 10px;">
+                <label class="wlepki-option">
+                    <input type="checkbox" value="mat" class="wlepki-area-foil-finish wlepki-option-input">
+                    <span class="wlepki-option-text">Mat</span>
+                </label>
+                <label class="wlepki-option">
+                    <input type="checkbox" value="blysk" class="wlepki-area-foil-finish wlepki-option-input">
+                    <span class="wlepki-option-text">Błysk</span>
+                </label>
+            </div>
+            <div id="wlepki-area-foil-finish-hint" class="ghost-hint"></div>
+        </div>
+
+        <div class="form-group" id="wlepki-area-group">
+            <label for="wlepki-area">Powierzchnia (m2):</label>
+            <input type="number" id="wlepki-area" class="form-control" value="1" min="0.1" step="0.1">
+            <small class="form-text">Minimalnie 1m2 (minimalka).</small>
+            <div id="wlepki-area-hint" class="ghost-hint"></div>
+        </div>
+
+        <div class="form-group modifiers-list" id="wlepki-modifiers-group" data-region="options">
+            <label>Opcje dodatkowe:</label>
+            <div class="checkbox-group" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-top: 10px;">
+                <label class="wlepki-option">
+                    <input type="checkbox" value="mocny_klej" class="wlepki-mod wlepki-option-input" data-option-key="wlepki-modifier-mocny-klej">
+                    <span class="wlepki-option-text">Mocny klej <strong class="wlepki-option-price">(+<span data-rate-key="wlepki-modifier-mocny-klej" data-rate-default="0.12">12</span>%)</strong></span>
+                </label>
+                <label class="wlepki-option">
+                    <input type="checkbox" value="arkusze" class="wlepki-mod wlepki-option-input" data-option-key="wlepki-modifier-arkusze">
+                    <span class="wlepki-option-text">Cięte na arkusze <strong class="wlepki-option-price">(+<span data-rate-fixed="wlepki-modifier-arkusze" data-rate-default="3">3,00</span> zł/m²)</strong></span>
+                </label>
+                <label class="wlepki-option">
+                    <input type="checkbox" value="pojedyncze" class="wlepki-mod wlepki-option-input" data-option-key="wlepki-modifier-pojedyncze">
+                    <span class="wlepki-option-text">Cięte na pojedyncze <strong class="wlepki-option-price">(+<span data-rate-fixed="wlepki-modifier-pojedyncze" data-rate-default="8">8,00</span> zł/m²)</strong></span>
+                </label>
+            </div>
+            <small class="form-text" style="display: block; margin-top: 10px;">Najpierw liczona jest cena bazowa za m², potem dopłaty (np. +<span data-rate-key="wlepki-modifier-mocny-klej" data-rate-default="0.12">12</span>%, +<span data-rate-fixed="wlepki-modifier-arkusze" data-rate-default="3">3,00</span> zł/m²).</small>
+        </div>
+
+        <div class="form-actions">
+            <button id="btn-add-to-cart" class="btn-success is-disabled" aria-disabled="true">DODAJ DO KOSZYKA</button>
+            <div id="btn-add-to-cart-fallback-hint" class="ghost-hint"></div>
+        </div>
+    </div>
+
+    <div id="wlepki-result" class="result-display card" style="display:none" data-region="summary">
+        <div class="result-row total">
+            <span>SUMA ZA WSZYSTKO:</span>
+            <span id="total-price" class="price-value">0,00 zł</span>
+        </div>
+    </div>
+
+    <div id="wlepki-breakdown-display" class="card" style="display: none; margin-top: 16px;">
+        <h3 style="margin: 0 0 12px 0; font-size: 16px;">Jak liczona jest cena</h3>
+        <div id="wlepki-breakdown-lines" style="display: grid; gap: 8px; font-size: 14px; line-height: 1.45; color:#334155;"></div>
+    </div>
+
+        <div class="cennik-table pricing-legend" id="wlepki-cennik-panel" aria-live="polite">
+            <div class="legend-head">
+                <div>
+                    <h4>CENNIK WLEPKI / NAKLEJKI</h4>
+                    <p class="legend-subtitle">Cena zależy od wybranego rodzaju, powierzchni lub ilości oraz opcji dodatkowych.</p>
+                </div>
+            </div>
+            <div class="legend-badges">
+                <span class="legend-badge"><strong>Uwaga:</strong> Końcowa cena uwzględnia wybrane dopłaty (np. mocny klej, cięcie<span data-express-only>, EXPRESS</span>).</span>
+            </div>
+            <div id="wlepki-cennik-m2" class="wlepki-cennik-mode">
+                <div style="margin-bottom: 18px;">
+                    <div class="wlepki-cennik-block">
+                        <h5>Wlepki po obrysie (Folia Biała/Trans) — zł/m²</h5>
+                        <table class="wlepki-cennik-table">
+                            <thead>
+                                <tr><th>Zakres</th><th>Cena</th></tr>
+                            </thead>
+                            <tbody></tbody>
+                        </table>
+                    </div>
+                    <div class="wlepki-cennik-block">
+                        <h5>Wlepki po obrysie — Polipropylen (zł/m²)</h5>
+                        <table class="wlepki-cennik-table">
+                            <thead>
+                                <tr><th>Zakres</th><th>Cena</th></tr>
+                            </thead>
+                            <tbody></tbody>
+                        </table>
+                    </div>
+                </div>
+                <div style="margin-bottom: 18px;">
+                    <div class="wlepki-cennik-block">
+                        <h5>Folia Biała / Transparentna (standard) — zł/m²</h5>
+                        <table class="wlepki-cennik-table">
+                            <thead>
+                                <tr><th>Zakres</th><th>Cena</th></tr>
+                            </thead>
+                            <tbody></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+            <div id="wlepki-cennik-szt" class="wlepki-cennik-mode" style="display:none;">
+                <div class="wlepki-cennik-block" data-piece-table="papier-sra3">
+                    <h5>Papier SRA3 (papier z klejem mat/błysk)</h5>
+                    <table class="wlepki-cennik-table">
+                        <thead>
+                            <tr><th>Ilość (szt)</th><th>Cena</th></tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+                <div class="wlepki-cennik-block" data-piece-table="folia-sra3" style="display:none;">
+                    <h5>Folia SRA3 (folia biała / bezbarwna)</h5>
+                    <table class="wlepki-cennik-table">
+                        <thead>
+                            <tr><th>Ilość (szt)</th><th>Cena</th></tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+                <div class="wlepki-cennik-block" data-piece-table="plotowane-papier" style="display:none;">
+                    <h5>Plotowane + cięte na sztuki (papier)</h5>
+                    <table class="wlepki-cennik-table">
+                        <thead>
+                            <tr><th>Ilość (szt)</th><th>Cena</th></tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+                <div class="wlepki-cennik-block" data-piece-table="plotowane-folia" style="display:none;">
+                    <h5>Plotowane + cięte na sztuki (folia)</h5>
+                    <table class="wlepki-cennik-table">
+                        <thead>
+                            <tr><th>Ilość (szt)</th><th>Cena</th></tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+</div>
+
+<style>
+    #wlepki-view .checkbox-group {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 12px;
+        margin-top: 10px;
+    }
+
+    #wlepki-view .wlepki-option {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        min-height: 52px;
+        padding: 12px 14px;
+        background: var(--surface);
+        border: 1px solid rgba(0, 100, 148, 0.18);
+        border-radius: 10px;
+        cursor: pointer;
+        transition: background 0.2s, border-color 0.2s, box-shadow 0.2s, transform 0.2s;
+        color: var(--text-primary);
+    }
+
+    #wlepki-view .wlepki-option:hover {
+        background: var(--surface-alt) !important;
+        border-color: rgba(0, 100, 148, 0.35);
+        box-shadow: 0 4px 12px rgba(0, 100, 148, 0.08);
+    }
+
+    #wlepki-view .wlepki-option:has(input:checked) {
+        background: rgba(0, 100, 148, 0.10) !important;
+        border: 1px solid var(--primary);
+        box-shadow: inset 0 0 0 1px rgba(0, 100, 148, 0.08);
+    }
+
+    #wlepki-view .wlepki-option-input {
+        width: 18px;
+        height: 18px;
+        margin: 0;
+        cursor: pointer;
+        accent-color: var(--primary);
+        flex: 0 0 auto;
+    }
+
+    #wlepki-view .wlepki-option-text {
+        color: var(--text-primary);
+        font-weight: 500;
+    }
+
+    #wlepki-view .wlepki-option-price {
+        color: var(--primary);
+        font-weight: 700;
+    }
+
+    #wlepki-view .checkbox-group label:hover {
+        background: var(--surface-alt) !important;
+    }
+
+    #wlepki-view .wlepki-cennik-panel {
+        position: relative;
+        margin-top: 20px;
+        padding: 14px;
+        border-radius: 12px;
+        border: 1px solid rgba(0, 100, 148, 0.24);
+        background: color-mix(in srgb, var(--surface-alt) 88%, white 12%);
+        box-shadow: 0 4px 14px rgba(0, 59, 92, 0.08);
+    }
+
+    #wlepki-view .wlepki-cennik-panel h4 {
+        margin: 0 0 10px;
+        font-size: 13px;
+        text-transform: uppercase;
+        letter-spacing: .04em;
+        color: var(--primary);
+    }
+
+    #wlepki-view .wlepki-cennik-block + .wlepki-cennik-block {
+        margin-top: 12px;
+    }
+
+    #wlepki-view .wlepki-cennik-block h5 {
+        margin: 0 0 6px;
+        font-size: 13px;
+        color: var(--text-primary);
+    }
+
+    #wlepki-view .wlepki-cennik-table {
+        width: 100%;
+        border-collapse: collapse;
+        background: var(--surface);
+        border-radius: 8px;
+        overflow: hidden;
+    }
+
+    #wlepki-view .wlepki-cennik-table th,
+    #wlepki-view .wlepki-cennik-table td {
+        padding: 7px 9px;
+        border-bottom: 1px solid rgba(0, 100, 148, 0.12);
+        font-size: 12px;
+        text-align: left;
+    }
+
+    #wlepki-view .wlepki-cennik-table th {
+        color: var(--text-secondary);
+        font-weight: 700;
+    }
+
+    #wlepki-view .wlepki-cennik-table tbody tr:last-child td {
+        border-bottom: 0;
+    }
+
+    #wlepki-view .wlepki-cennik-note {
+        margin: 10px 0 0;
+        font-size: 11px;
+        color: var(--text-secondary);
+        font-style: italic;
+    }
+    
+    @media (max-width: 768px) {
+        #wlepki-view .checkbox-group {
+            grid-template-columns: 1fr !important;
+        }
+
+        #wlepki-view .wlepki-cennik-panel {
+            padding: 12px;
+        }
+    }
+</style>

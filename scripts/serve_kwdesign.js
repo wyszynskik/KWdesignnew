@@ -22,7 +22,7 @@ http.createServer((req, res) => {
   let url = decodeURIComponent(req.url.split('?')[0]);
   // strip /KWdesignnew prefix
   url = url.replace(/^\/KWdesignnew/, '');
-  if (!url || url === '/') url = '/index.html';
+  if (!url || url.endsWith('/')) url = (url || '/') + 'index.html';
   const file = path.join(BASE, url.replace(/\//g, path.sep));
 
   fs.readFile(file, (err, data) => {
