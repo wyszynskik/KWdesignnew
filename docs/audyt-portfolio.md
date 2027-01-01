@@ -1783,3 +1783,25 @@ być jak te pierwsze projekty”.
 - Kolejność kart w „Projekty graficzne” (Karol): kwyszynski, Vistula, Voucher, Sir Roger.
 - Karol (21:00): karta kwyszynski przeniesiona do głównego gridu (stron i aplikacji), ostatnia po Power of Mind. „Projekty graficzne”: Vistula, Voucher, Sir Roger. Nowy zrzut hover karty (788×1474).
 - Karol (21:02): karta kwyszynski = „Strona WWW · Branding”, opis o stronie (HTML/CSS/JS bez frameworków), cechy HTML/CSS/JS, Logo i księga znaku, Dostępność WCAG.
+
+## Runda NAKŁAD — podsumowanie PDF zamiast Dokumentu Odbiorowego (2026-12-28)
+
+„Dokument Odbiorowy” w aplikacji to protokół odbioru wdrożenia u Raz Dwa. Klient drukarni dostaje podsumowanie,
+więc `/naklad` obiecywał coś, czego program nie robi.
+
+- `naklad.html`: podsumowanie do druku lub PDF w pięciu miejscach (opis w JSON-LD, „Brzmi znajomo?”, nagłówek i punkt
+  w „Co jest w środku”, FAQ o szkoleniu).
+
+**Weryfikacja:** axe = 0 (1440 i 390), bez poziomego scrolla, `sync:check`, `sitemap:check` i lint OK.
+- Sformułowanie pasuje do aplikacji Raz Dwa (raport PDF) i do testengine (wydruk z przeglądarki, także do PDF),
+  który jest nowym wzorem Nakładu (decyzja Karola, 2027-01-01).
+- `scripts/serve_kwdesign.js`: podgląd lokalny otwiera `index.html` w podkatalogach, tak jak GitHub Pages.
+
+## Runda NAKŁAD — demo testengine pod /demo (2027-01-01)
+
+- `demo/`: gotowy build testengine 1.4.0, klient „Drukarnia Przykładowa” (zmyślone ceny, demo niczego nie wysyła,
+  noindex). Nie edytować ręcznie, podmieniać cały katalog.
+- `naklad.html`: „Otwórz demo” prowadzi do `/demo/` zamiast do aplikacji Raz Dwa.
+
+**Weryfikacja:** axe = 0 na `/naklad` i na czterech ekranach demo (1440 i 390), Lighthouse Accessibility = 100
+na obu adresach. Demo działa też offline i nie wysyła żądań poza własną domenę.

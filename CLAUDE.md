@@ -10,6 +10,9 @@ zostawione na wypadek zmiany hostingu.
 ## Mapa stron
 `/`, `/uslugi`, `/portfolio`, `/narzedzie` (noindex), `/polityka-prywatnosci`,
 `/404.html`, `/projects/<slug>` (7 case studies, patrz niżej).
+`/demo/` (noindex) to gotowy build demo Nakładu z prywatnego repo testengine
+(`npm run build -- drukarnia-przykladowa`, kopia `dist/drukarnia-przykladowa/`).
+Nie edytuj ręcznie, podmieniaj cały katalog.
 
 ## Viewer case studies
 `/portfolio` wczytuje case study przez hash (`#slug`) i AJAX-em wstrzykuje
