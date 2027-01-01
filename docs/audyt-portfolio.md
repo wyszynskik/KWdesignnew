@@ -1796,3 +1796,12 @@ więc `/naklad` obiecywał coś, czego program nie robi.
 - Sformułowanie pasuje do aplikacji Raz Dwa (raport PDF) i do testengine (wydruk z przeglądarki, także do PDF),
   który jest nowym wzorem Nakładu (decyzja Karola, 2027-01-01).
 - `scripts/serve_kwdesign.js`: podgląd lokalny otwiera `index.html` w podkatalogach, tak jak GitHub Pages.
+
+## Runda NAKŁAD — demo testengine pod /demo (2027-01-01)
+
+- `demo/`: gotowy build testengine 1.4.0, klient „Drukarnia Przykładowa” (zmyślone ceny, demo niczego nie wysyła,
+  noindex). Nie edytować ręcznie, podmieniać cały katalog.
+- `naklad.html`: „Otwórz demo” prowadzi do `/demo/` zamiast do aplikacji Raz Dwa.
+
+**Weryfikacja:** axe = 0 na `/naklad` i na czterech ekranach demo (1440 i 390), Lighthouse Accessibility = 100
+na obu adresach. Demo działa też offline i nie wysyła żądań poza własną domenę.
