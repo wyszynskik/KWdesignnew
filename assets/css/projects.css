@@ -272,6 +272,7 @@
 }
 
 .hero-buttons-vertical .kwcs-chip {
+  box-sizing: border-box;
   min-width: auto;
   width: 100%;
 }
@@ -2413,8 +2414,8 @@ body.lightbox-open {
   outline-offset: 2px;
 }
 .razdwa-chapter-link.is-active {
-  background: #0284c7;
-  border-color: #0284c7;
+  background: #0369a1;
+  border-color: #0369a1;
   color: var(--color-text-inverse);
   font-weight: 600;
 }
@@ -2527,7 +2528,7 @@ body.lightbox-open {
   .razdwa-chapter-rail {
     left: 12px;
     right: 12px;
-    top: 82px;
+    top: 104px; /* pod .header (94–96 px) */
     transform: none;
     width: auto;
     max-width: none;
@@ -2862,7 +2863,11 @@ body.lightbox-open .razdwa-chapter-rail { display: none; }
   background: #f8fafc;
   border-bottom: 1px solid #e2e8f0;
   padding: 0.75rem 1rem;
-  margin-top: 70px; /* odsunięcie pod sticky .header (layout.css, min-height: 70px) */
+  margin-top: 96px; /* realna wysokość sticky .header */
+}
+/* ≤1100 px: pod .header leży jeszcze stały pasek rozdziałów */
+@media (max-width: 1100px) {
+  .kwcs-breadcrumb { margin-top: 160px; }
 }
 .kwcs-breadcrumb .wrap {
   max-width: 1300px;
@@ -3461,7 +3466,11 @@ body.lightbox-open .razdwa-chapter-rail { display: none; }
 }
 
 /* Globalny bezpiecznik przed poziomym przewijaniem */
-body { overflow-x: hidden; }
+body { overflow-x: hidden; font-family: var(--font-primary); }
+/* Długie słowa (np. „ExtendScript”) nie rozpychają strony na 320 px */
+.features-list li { overflow-wrap: anywhere; }
+/* Kotwice rozdziałów nie chowają się pod .header i paskiem rozdziałów */
+html { scroll-padding-top: 6rem; }
 
 /* ========================================
    PROJECT PREV/NEXT NAVIGATION
@@ -4153,7 +4162,7 @@ body { overflow-x: hidden; }
   gap: 1rem;
 }
 /* Odrzucone wersje celowo przygaszone: tło dla zwycięzcy, nie konkurencja. */
-#case-toastmasters-vistula-pelne .tmv-accepted { grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
+#case-toastmasters-vistula-pelne .tmv-accepted { grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr)); }
 #case-toastmasters-vistula-pelne .tmv-accepted img {
   display: block;
   width: 100%;
