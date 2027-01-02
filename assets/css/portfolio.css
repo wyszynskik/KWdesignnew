@@ -1009,7 +1009,7 @@ body.portfolio-page #design-archive .section-subtitle {
 
 .cta-section p {
   font-size: clamp(1rem, 2vw, 1.15rem);
-  color: var(--color-text-subtle);
+  color: #cbd5e1;
   line-height: 1.7;
   margin-bottom: 40px;
 }
@@ -1050,8 +1050,10 @@ body.portfolio-page #design-archive .section-subtitle {
   color: var(--color-text-footer);
 }
 
-.cta-secondary a {
-  color: var(--color-text-footer);
+/* :not() podbija specyficzność ponad `p a:not(...)` z tokens.css (kolor na jasne tło) */
+.cta-section .cta-secondary a:not([class*="btn"]),
+.cta-section .cta-secondary a:not([class*="btn"]):hover {
+  color: #cbd5e1;
   text-decoration: underline;
 }
 
