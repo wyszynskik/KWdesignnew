@@ -1805,3 +1805,10 @@ więc `/naklad` obiecywał coś, czego program nie robi.
 
 **Weryfikacja:** axe = 0 na `/naklad` i na czterech ekranach demo (1440 i 390), Lighthouse Accessibility = 100
 na obu adresach. Demo działa też offline i nie wysyła żądań poza własną domenę.
+
+## Runda NAKŁAD — termin uruchomienia (2027-01-02)
+
+- `naklad.html`: „kilka dni” → „do 2 tygodni od pełnego cennika” w kroku 03 i w FAQ (decyzja Karola, zgodnie
+  z planem testengine).
+
+**Weryfikacja:** axe = 0 (1440 i 390), bez poziomego scrolla, `sync:check` i `sitemap:check` OK.
