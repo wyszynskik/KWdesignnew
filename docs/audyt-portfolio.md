@@ -1824,3 +1824,10 @@ Zakres: wszystkie strony i case studies (standalone i viewer) w 13 rozmiarach, C
 
 **Uwaga do testów:** axe pomija tekst na gradientach i sekcje z `content-visibility`, więc dwa pierwsze błędy
 przechodziły jako „axe = 0”. Takie miejsca trzeba oglądać na zrzutach.
+
+## Runda NAKŁAD — termin uruchomienia (2027-01-02)
+
+- `naklad.html`: „kilka dni” → „do 2 tygodni od pełnego cennika” w kroku 03 i w FAQ (decyzja Karola, zgodnie
+  z planem testengine).
+
+**Weryfikacja:** axe = 0 (1440 i 390), bez poziomego scrolla, `sync:check` i `sitemap:check` OK.
