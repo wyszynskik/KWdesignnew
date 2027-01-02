@@ -1342,6 +1342,10 @@ section {
   font-weight: 400;
   cursor: pointer;
 }
+.form-group--checkbox .checkbox-label a {
+  color: #fff;
+  text-decoration: underline;
+}
 .form-group--checkbox input[type="checkbox"] {
   flex: 0 0 auto;
   width: 18px;

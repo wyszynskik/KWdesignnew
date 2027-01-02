@@ -1805,3 +1805,22 @@ więc `/naklad` obiecywał coś, czego program nie robi.
 
 **Weryfikacja:** axe = 0 na `/naklad` i na czterech ekranach demo (1440 i 390), Lighthouse Accessibility = 100
 na obu adresach. Demo działa też offline i nie wysyła żądań poza własną domenę.
+
+## Runda URZĄDZENIA — przegląd 320–1920 px, grafiki KW-Design (2027-01-01)
+
+Zakres: wszystkie strony i case studies (standalone i viewer) w 13 rozmiarach, Chromium. Safari/iOS niesprawdzone.
+
+- **Formularze (`/`, `/uslugi`, `/naklad`):** link „Polityka prywatności” przy zgodzie miał kontrast 1,0–1,4,
+  teraz biały i podkreślony. Treść zgody w jednym `<span>`, żeby flex nie dzielił jej na kolumny.
+- **`/portfolio`, dolne CTA:** tekst i linki #cbd5e1 (było 2,6–3,2:1). Reguła `p a:not(...)` z `tokens.css`
+  nadpisywała kolor na ciemnym tle.
+- **Case studies standalone:** font Inter (wcześniej systemowy, bo `index-styles.css` nie jest tam ładowany),
+  kafelki hero bez wystawania przy 820–1024 px, pasek rozdziałów i okruszki pod nagłówkiem, kotwice rozdziałów
+  nie chowają się pod nagłówkiem, aktywny rozdział #0369a1 (było 4,09:1), brak przewijania w bok przy 320 px
+  (Toastmasters, CyfraDruk). Raz Dwa: usunięty `aria-label` niezgodny z widocznym tekstem przycisku.
+- **Stopka:** © 2027.
+- **KW-Design:** mockup strony z obecnym hero, tytuł „Product & Delivery Manager” na wizytówce i profilu, aktualne
+  zdjęcie w obrazku OG, zrzuty stopek z nowym rokiem. Kolory mockupów bez zmian.
+
+**Uwaga do testów:** axe pomija tekst na gradientach i sekcje z `content-visibility`, więc dwa pierwsze błędy
+przechodziły jako „axe = 0”. Takie miejsca trzeba oglądać na zrzutach.
